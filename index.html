@@ -1102,13 +1102,9 @@
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.375rem;">
             <label id="phraseLabelTitle" for="phraseTextInput" style="font-size:0.875rem;font-weight:700;">Button Label</label>
             <div style="display:flex;flex-wrap:wrap;gap:0.375rem;">
-              <button id="insertParam1Btn" type="button"
+              <button id="insertNextParamBtn" type="button"
                 style="padding:0.25rem 0.625rem;border-radius:0.75rem;background:var(--teal-50);border:1px solid var(--teal-300);color:var(--teal-800);font-size:0.75rem;font-weight:800;">
-                + Insert {1}
-              </button>
-              <button id="insertParam2Btn" type="button"
-                style="padding:0.25rem 0.625rem;border-radius:0.75rem;background:var(--teal-50);border:1px solid var(--teal-300);color:var(--teal-800);font-size:0.75rem;font-weight:800;">
-                + Insert {2}
+                + Insert Parameter {1}
               </button>
             </div>
           </div>
@@ -1277,7 +1273,7 @@
             editTitle: 'Edit Button',
             labelTitle: 'Button Label',
             labelPlaceholder: 'e.g., My {1} is painful.',
-            insertParam: '+ Insert {p}',
+            insertParam: '+ Insert Parameter {p}',
             paramHelper: 'Tip: Use {1}, {2} to create sub-level option lists (e.g., "My {1} is painful.").',
             paramEditorTitle: 'Options for {p}',
             optIconLabel: 'Icon (Opt.)',
@@ -1431,7 +1427,7 @@
             editTitle: '編輯按鈕',
             labelTitle: '按鈕文字',
             labelPlaceholder: '例如：我個{1}好痛。',
-            insertParam: '+ 插入 {p}',
+            insertParam: '+ 插入參數 {p}',
             paramHelper: '提示：使用 {1}、{2} 建立子選項清單（例如：「我個{1}好痛」）。',
             paramEditorTitle: '{p} 嘅選項清單',
             optIconLabel: '圖示（選填）',
@@ -1585,7 +1581,7 @@
             editTitle: '编辑按钮',
             labelTitle: '按钮文字',
             labelPlaceholder: '例如：我的{1}很疼。',
-            insertParam: '+ 插入 {p}',
+            insertParam: '+ 插入参数 {p}',
             paramHelper: '提示：使用 {1}、{2} 创建子选项列表（例如：“我的{1}很疼”）。',
             paramEditorTitle: '{p} 的选项列表',
             optIconLabel: '图标（选填）',
@@ -1739,7 +1735,7 @@
             editTitle: 'Editar Botón',
             labelTitle: 'Etiqueta del Botón',
             labelPlaceholder: 'Ej: Me duele {1}.',
-            insertParam: '+ Insertar {p}',
+            insertParam: '+ Insertar parámetro {p}',
             paramHelper: 'Consejo: Usa {1}, {2} para crear listas de opciones.',
             paramEditorTitle: 'Opciones para {p}',
             optIconLabel: 'Icono (Opc.)',
@@ -1893,7 +1889,7 @@
             editTitle: 'Modifier le Bouton',
             labelTitle: 'Libellé du Bouton',
             labelPlaceholder: "Ex : J'ai mal {1}.",
-            insertParam: '+ Insérer {p}',
+            insertParam: '+ Insérer paramètre {p}',
             paramHelper: 'Astuce : Utilisez {1}, {2} pour créer des sous-options.',
             paramEditorTitle: 'Options pour {p}',
             optIconLabel: 'Icône (Opt.)',
@@ -2047,7 +2043,7 @@
             editTitle: 'ボタンを編集',
             labelTitle: '表示ラベル',
             labelPlaceholder: '例：{1}が痛いです。',
-            insertParam: '+ {p} を挿入',
+            insertParam: '+ パラメータ {p} を挿入',
             paramHelper: 'ヒント：{1}、{2} を使うと選択肢リストが作れます。',
             paramEditorTitle: '{p} の選択肢',
             optIconLabel: 'アイコン(任意)',
@@ -2201,7 +2197,7 @@
             editTitle: '버튼 편집',
             labelTitle: '버튼 이름',
             labelPlaceholder: '예: {1}이(가) 아파요.',
-            insertParam: '+ {p} 삽입',
+            insertParam: '+ 매개변수 {p} 삽입',
             paramHelper: '팁: {1}, {2}를 넣으면 하위 선택 목록이 생성됩니다.',
             paramEditorTitle: '{p} 옵션 목록',
             optIconLabel: '아이콘(선택)',
@@ -2480,8 +2476,7 @@
         phraseForm: $('phraseForm'),
         editingPhraseId: $('editingPhraseId'),
         phraseLabelTitle: $('phraseLabelTitle'),
-        insertParam1Btn: $('insertParam1Btn'),
-        insertParam2Btn: $('insertParam2Btn'),
+        insertNextParamBtn: $('insertNextParamBtn'),
         phraseTextInput: $('phraseTextInput'),
         paramHelperText: $('paramHelperText'),
         phraseFormError: $('phraseFormError'),
@@ -3250,8 +3245,7 @@
         // Phrase Modal
         el.phraseLabelTitle.textContent = tr.phraseModal.labelTitle;
         el.phraseTextInput.placeholder = tr.phraseModal.labelPlaceholder;
-        el.insertParam1Btn.textContent = tr.phraseModal.insertParam.replace('{p}', '{1}');
-        el.insertParam2Btn.textContent = tr.phraseModal.insertParam.replace('{p}', '{2}');
+        updateInsertParamBtn();
         el.paramHelperText.textContent = tr.phraseModal.paramHelper;
         el.phraseSpokenTitle.textContent = tr.phraseModal.spokenTitle;
         el.phraseSpokenInput.placeholder = tr.phraseModal.spokenPlaceholder;
@@ -3569,14 +3563,17 @@
       function renderEmojiPicker() {
         el.emojiPickerGrid.innerHTML = '';
         CURATED_EMOJIS.forEach((emoji) => {
+          const isSelected = selectedEmoji === emoji;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.textContent = emoji;
-          const isSelected = emoji === selectedEmoji;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.style.cssText = isSelected
-            ? 'height:44px;border-radius:0.75rem;font-size:1.5rem;background:var(--teal-100);border:2px solid var(--teal-500);display:flex;align-items:center;justify-content:center;'
-            : 'height:44px;border-radius:0.75rem;font-size:1.5rem;background:var(--bg-surface-alt);border:2px solid transparent;display:flex;align-items:center;justify-content:center;';
-
+            ? 'min-height:44px;border-radius:0.75rem;font-size:1.35rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--teal-500);background:var(--teal-50);box-shadow:0 0 0 2px rgba(20,184,166,0.22);'
+            : 'min-height:44px;border-radius:0.75rem;font-size:1.35rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--border-color);background:var(--bg-surface);';
+          if (isSelected && settings.darkMode) {
+            btn.style.background = 'rgba(19, 78, 74, 0.45)';
+          }
           btn.addEventListener('click', () => {
             selectedEmoji = emoji;
             renderEmojiPicker();
@@ -3585,7 +3582,23 @@
         });
       }
 
+      function getNextParamNumber() {
+        const existing = extractParamKeys(el.phraseTextInput.value, el.phraseSpokenInput.value).map(Number);
+        let next = 1;
+        while (existing.includes(next)) {
+          next += 1;
+        }
+        return next;
+      }
+
+      function updateInsertParamBtn() {
+        if (!el.insertNextParamBtn) return;
+        const nextNum = getNextParamNumber();
+        el.insertNextParamBtn.textContent = t().phraseModal.insertParam.replace('{p}', `{${nextNum}}`);
+      }
+
       function renderParamEditors() {
+        updateInsertParamBtn();
         const paramKeys = extractParamKeys(el.phraseTextInput.value, el.phraseSpokenInput.value);
         el.paramEditorsContainer.innerHTML = '';
 
@@ -4021,9 +4034,9 @@
           el.saveNewCategoryBtn.click();
         }
       });
-
-      el.insertParam1Btn.addEventListener('click', () => insertPlaceholderAtCursor('{1}'));
-      el.insertParam2Btn.addEventListener('click', () => insertPlaceholderAtCursor('{2}'));
+      el.insertNextParamBtn.addEventListener('click', () => {
+        insertPlaceholderAtCursor(`{${getNextParamNumber()}}`);
+      });
       el.phraseTextInput.addEventListener('input', renderParamEditors);
       el.phraseSpokenInput.addEventListener('input', renderParamEditors);
 
