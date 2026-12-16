@@ -4186,14 +4186,20 @@
       }
 
       function buildServiceWorkerCode() {
-        return `/* CareSpeak Offline Service Worker (sw.js) */
-const CACHE_NAME = 'carespeak-pwa-v1';
+        return `/* CareSpeak Offline Service Worker (sw.js) — Network-First for Latest HTML + Offline Fallback */
+const CACHE_NAME = 'carespeak-pwa-v2';
 const APP_SHELL = ['./', './carespeak.html', './index.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(APP_SHELL.map((url) => cache.add(url)))
+      Promise.allSettled(
+        APP_SHELL.map((url) =>
+          fetch(new Request(url, { cache: 'no-cache' })).then((res) => {
+            if (res && res.ok) return cache.put(url, res);
+          })
+        )
+      )
     )
   );
   self.skipWaiting();
@@ -4210,16 +4216,42 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const acceptHeader = event.request.headers.get('accept') || '';
+  const isHtmlRequest = event.request.mode === 'navigate' || acceptHeader.includes('text/html');
+
+  if (isHtmlRequest) {
+    // Network-First: always fetch latest HTML when online, fall back to cache when offline
+    event.respondWith(
+      fetch(new Request(event.request, { cache: 'no-cache' }))
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(event.request)
+            .then((matched) => matched || caches.match('./carespeak.html') || caches.match('./index.html') || caches.match('./'))
+        )
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for non-HTML assets
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => caches.match('./carespeak.html') || caches.match('./'));
+      const networkFetch = fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
     })
   );
 });
@@ -4281,20 +4313,43 @@ self.addEventListener('fetch', (event) => {
         // 2. Cache current document in Cache Storage when on HTTP(S)
         try {
           if ('caches' in window && /^https?:$/.test(window.location.protocol)) {
-            const cache = await caches.open('carespeak-pwa-v1');
-            await cache.add(window.location.href).catch(() => {});
+            const cache = await caches.open('carespeak-pwa-v2');
+            const freshRes = await fetch(new Request(window.location.href, { cache: 'no-cache' })).catch(() => null);
+            if (freshRes && freshRes.ok) {
+              await cache.put(window.location.href, freshRes);
+            }
           }
         } catch (err) {
           // Ignore if Cache Storage is unavailable in sandboxed iframe
         }
 
-        // 3. Register sw.js automatically when hosted on HTTPS or localhost
+        // 3. Register sw.js with updateViaCache: 'none' and auto-check for updates
         try {
           if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-            const reg = await navigator.serviceWorker.register('./sw.js');
+            const hadController = Boolean(navigator.serviceWorker.controller);
+            let refreshing = false;
+
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              if (!hadController || refreshing) return;
+              refreshing = true;
+              window.location.reload();
+            });
+
+            const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
             if (reg) {
               isServiceWorkerActive = true;
               updateOfflineStatusUI();
+              reg.update().catch(() => {});
+
+              // Re-check for server updates when resuming the installed PWA or reconnecting
+              document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                  reg.update().catch(() => {});
+                }
+              });
+              window.addEventListener('online', () => {
+                reg.update().catch(() => {});
+              });
             }
           }
         } catch (err) {
