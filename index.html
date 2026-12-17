@@ -3047,6 +3047,64 @@
       // -----------------------------------------------------------------------
       // 7. SPEECH SYNTHESIS (TTS), VOICE SELECTION & CALL NURSE
       // -----------------------------------------------------------------------
+      const CANTONESE_NAME_RE = /cantonese|粵語|粤语|sin-?ji|hiumaan|hiugaai|wanlung|danny|tracy|hong\s*kong|香港/i;
+
+      function normalizeLangTag(lang) {
+        return String(lang || '').replace(/_/g, '-').toLowerCase().trim();
+      }
+
+      function isCantoneseVoice(voice) {
+        const lang = normalizeLangTag(voice.lang);
+        const name = String(voice.name || '');
+        if (
+          lang === 'zh-hk' ||
+          lang === 'zh-hant-hk' ||
+          lang === 'yue' ||
+          lang.startsWith('yue-') ||
+          lang.startsWith('zh-yue')
+        ) {
+          return true;
+        }
+        return CANTONESE_NAME_RE.test(name);
+      }
+
+      /**
+       * Scores how well a browser voice matches the target language.
+       * Prevents Cantonese (zh-HK) from falsely matching Mandarin (zh-CN/zh-TW)
+       * and handles underscore locales like zh_HK / yue_HK on Android/iOS.
+       */
+      function scoreVoiceForLanguage(voice, targetCode) {
+        const target = normalizeLangTag(targetCode);
+        const vLang = normalizeLangTag(voice.lang);
+        const isLocal = Boolean(voice.localService);
+
+        // Dedicated Cantonese matching: never fall back to Mandarin voices
+        if (target === 'zh-hk') {
+          if (!isCantoneseVoice(voice)) return 0;
+          const exactHk = vLang === 'zh-hk' || vLang === 'yue-hk' || vLang === 'zh-hant-hk' || vLang === 'yue-hant-hk';
+          return (exactHk ? 100 : 85) + (isLocal ? 10 : 0);
+        }
+
+        // Dedicated Mandarin matching: exclude Cantonese voices
+        if (target === 'zh-cn') {
+          if (isCantoneseVoice(voice)) return 0;
+          if (vLang === 'zh-cn' || vLang === 'zh-hans-cn' || vLang === 'zh-hans' || vLang.startsWith('cmn')) {
+            return 100 + (isLocal ? 10 : 0);
+          }
+          if (vLang === 'zh' || vLang === 'zh-sg' || vLang === 'zh-tw' || vLang === 'zh-hant-tw') {
+            return 75 + (isLocal ? 10 : 0);
+          }
+          return 0;
+        }
+
+        const targetPrefix = target.split('-')[0];
+        if (vLang === target) return 100 + (isLocal ? 10 : 0);
+        if (vLang === targetPrefix || vLang.startsWith(targetPrefix + '-')) {
+          return 70 + (isLocal ? 10 : 0);
+        }
+        return 0;
+      }
+
       function loadVoices() {
         if (!('speechSynthesis' in window)) return;
         try {
@@ -3060,30 +3118,21 @@
       function populateVoiceSelect() {
         if (!el.voiceSelect) return;
         const sm = t().settingsModal;
-        const targetLang = settings.language.toLowerCase();
-        const targetPrefix = targetLang.split('-')[0];
 
         const matched = [];
         const others = [];
 
         availableVoices.forEach((v) => {
-          const vLang = (v.lang || '').toLowerCase();
-          if (vLang === targetLang || vLang.startsWith(targetPrefix + '-') || vLang === targetPrefix) {
-            matched.push(v);
+          const score = scoreVoiceForLanguage(v, settings.language);
+          if (score > 0) {
+            matched.push({ voice: v, score });
           } else {
             others.push(v);
           }
         });
 
-        // Sort matched voices: exact locale first, then offline/local voices first
-        matched.sort((a, b) => {
-          const aExact = (a.lang || '').toLowerCase() === targetLang ? 1 : 0;
-          const bExact = (b.lang || '').toLowerCase() === targetLang ? 1 : 0;
-          if (aExact !== bExact) return bExact - aExact;
-          const aLocal = a.localService ? 1 : 0;
-          const bLocal = b.localService ? 1 : 0;
-          return bLocal - aLocal;
-        });
+        // Sort matched voices by highest relevance score (exact locale + offline first)
+        matched.sort((a, b) => b.score - a.score);
 
         el.voiceSelect.innerHTML = '';
 
@@ -3102,7 +3151,7 @@
           });
         };
 
-        appendVoices(matched);
+        appendVoices(matched.map((item) => item.voice));
         if (others.length > 0 && matched.length > 0) {
           const divider = document.createElement('option');
           divider.disabled = true;
@@ -3132,17 +3181,18 @@
           if (exactSaved) return exactSaved;
         }
 
-        const targetLang = settings.language.toLowerCase();
-        const targetPrefix = targetLang.split('-')[0];
+        let bestVoice = null;
+        let bestScore = 0;
 
-        // Prefer exact locale + offline, then exact locale, then language prefix + offline, then language prefix
-        return (
-          availableVoices.find((v) => (v.lang || '').toLowerCase() === targetLang && v.localService) ||
-          availableVoices.find((v) => (v.lang || '').toLowerCase() === targetLang) ||
-          availableVoices.find((v) => (v.lang || '').toLowerCase().startsWith(targetPrefix) && v.localService) ||
-          availableVoices.find((v) => (v.lang || '').toLowerCase().startsWith(targetPrefix)) ||
-          null
-        );
+        availableVoices.forEach((v) => {
+          const score = scoreVoiceForLanguage(v, settings.language);
+          if (score > bestScore) {
+            bestScore = score;
+            bestVoice = v;
+          }
+        });
+
+        return bestVoice;
       }
 
       function stopSpeaking() {
