@@ -213,6 +213,80 @@
       font-size: calc(2.1rem * var(--font-scale));
       line-height: 1.1;
     }
+    .phrase-card-img {
+      width: calc(3.1rem * var(--font-scale));
+      height: calc(3.1rem * var(--font-scale));
+      max-width: 100%;
+      border-radius: 0.875rem;
+      object-fit: cover;
+      border: 2px solid rgba(15, 23, 42, 0.08);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+    html.dark .phrase-card-img {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .speaking-icon-img {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.625rem;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: block;
+    }
+    .custom-icon-upload-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.75rem;
+      border-radius: 1rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      margin-bottom: 0.625rem;
+    }
+    .custom-icon-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-width: 0;
+    }
+    .custom-icon-preview-img {
+      width: 3.25rem;
+      height: 3.25rem;
+      border-radius: 0.75rem;
+      object-fit: cover;
+      border: 2px solid var(--teal-500);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+    .transfer-status-msg {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.875rem;
+      margin-top: 0.5rem;
+    }
+    .transfer-status-msg.success {
+      background: var(--emerald-50);
+      color: #065f46;
+      border: 1px solid var(--emerald-300);
+    }
+    html.dark .transfer-status-msg.success {
+      background: rgba(6, 78, 59, 0.45);
+      color: #6ee7b7;
+      border-color: #047857;
+    }
+    .transfer-status-msg.error {
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-300);
+    }
+    html.dark .transfer-status-msg.error {
+      background: rgba(136, 19, 55, 0.45);
+      color: #fda4af;
+      border-color: #be123c;
+    }
     .scaled-card-label {
       font-size: calc(1.05rem * var(--font-scale));
       line-height: 1.3;
@@ -929,6 +1003,10 @@
       .phrase-card-btn { padding: 1.25rem; gap: 0.625rem; }
       .scaled-call-nurse { font-size: calc(1.75rem * var(--font-scale)); }
       .scaled-card-icon { font-size: calc(2.45rem * var(--font-scale)); }
+      .phrase-card-img {
+        width: calc(3.6rem * var(--font-scale));
+        height: calc(3.6rem * var(--font-scale));
+      }
       .scaled-card-label { font-size: calc(1.15rem * var(--font-scale)); }
       .scaled-speaking-text { font-size: calc(1.4rem * var(--font-scale)); }
       .scaled-option-icon { font-size: calc(2.05rem * var(--font-scale)); }
@@ -1363,7 +1441,7 @@
             <button id="pitchHighBtn" type="button" class="seg-btn">Higher (1.2×)</button>
           </div>
           <p id="settingsPitchHint" class="wrap-anywhere" style="font-size:0.75rem;color:var(--text-muted);margin-top:0.375rem;">
-            Lower pitch helps create a deeper voice if your device only has a female voice installed.
+            Lower pitch helps create a deeper voice if only a female voice is installed.
           </p>
         </section>
 
@@ -1377,18 +1455,42 @@
           </div>
         </section>
 
-        <!-- 6. Display / Theme -->
-        <section style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;border-radius:1rem;background:var(--bg-surface-alt);border:1px solid var(--border-color);">
+        <!-- 6. Night / Dark Mode -->
+        <section style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.875rem 1rem;border-radius:1rem;background:var(--bg-surface-alt);border:1px solid var(--border-color);">
           <div style="min-width:0;">
-            <h3 id="settingsThemeHeading" style="font-size:1rem;font-weight:800;">Night / Dark Mode</h3>
-            <p id="settingsThemeDesc" style="font-size:0.8rem;color:var(--text-muted);margin-top:0.125rem;">Easier on the eyes in dimly lit hospital rooms.</p>
+            <h3 id="settingsThemeHeading" style="font-size:0.95rem;font-weight:800;">Night / Dark Mode</h3>
+            <p id="settingsThemeDesc" class="wrap-anywhere" style="font-size:0.78rem;color:var(--text-muted);margin-top:0.125rem;">
+              Easier on the eyes in dimly lit hospital rooms.
+            </p>
           </div>
           <button id="settingsThemeToggle" type="button" role="switch" aria-checked="false" aria-labelledby="settingsThemeHeading" class="switch-btn">
-            <span id="settingsThemeKnob" class="switch-knob"></span>
+            <span id="settingsThemeKnob" class="switch-knob" aria-hidden="true"></span>
           </button>
         </section>
 
-        <!-- 7. Data Management -->
+        <!-- 7. Share & Backup (JSON Export / Import) -->
+        <section style="padding-top:0.75rem;border-top:1px solid var(--border-color);display:flex;flex-direction:column;gap:0.625rem;">
+          <div style="min-width:0;">
+            <h3 id="settingsShareHeading" style="font-size:0.95rem;font-weight:800;">Share &amp; Backup (JSON)</h3>
+            <p id="settingsShareDesc" class="wrap-anywhere" style="font-size:0.78rem;color:var(--text-muted);margin-top:0.125rem;">
+              Export your buttons, categories, and custom images to share or back up, or import a JSON file.
+            </p>
+          </div>
+          <div class="modal-actions-row" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button id="exportJsonBtn" type="button" class="btn-header-primary" style="min-height:46px;padding:0.5rem 1rem;">
+              <span aria-hidden="true">📤</span>
+              <span id="exportJsonLabel">Export JSON</span>
+            </button>
+            <button id="importJsonBtn" type="button" class="btn-header-secondary" style="min-height:46px;padding:0.5rem 1rem;">
+              <span aria-hidden="true">📥</span>
+              <span id="importJsonLabel">Import JSON</span>
+            </button>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" aria-hidden="true" tabindex="-1" />
+          </div>
+          <p id="dataTransferStatus" role="status" aria-live="polite" class="transfer-status-msg hidden wrap-anywhere"></p>
+        </section>
+
+        <!-- 8. Data Management -->
         <section style="padding-top:0.75rem;border-top:1px solid var(--border-color);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
           <div style="min-width:0;flex:1 1 200px;">
             <h3 id="settingsDataHeading" style="font-size:0.875rem;font-weight:800;">Data Management</h3>
@@ -1472,7 +1574,25 @@
         </div>
 
         <div>
-          <span id="phraseIconTitle" style="display:block;font-size:0.875rem;font-weight:700;margin-bottom:0.5rem;">Choose an Icon</span>
+          <span id="phraseIconTitle" style="display:block;font-size:0.875rem;font-weight:700;margin-bottom:0.5rem;">Choose an Icon or Upload Image</span>
+          <div class="custom-icon-upload-bar">
+            <div id="phraseImagePreviewWrap" class="custom-icon-preview-box hidden">
+              <img id="phraseImagePreview" src="" alt="Custom icon preview" class="custom-icon-preview-img" />
+              <button id="removePhraseImageBtn" type="button"
+                style="min-height:40px;padding:0.375rem 0.75rem;border-radius:0.75rem;background:var(--rose-100);border:1px solid var(--rose-300);color:var(--rose-700);font-size:0.8rem;font-weight:700;">
+                Remove Image
+              </button>
+            </div>
+            <button id="uploadIconBtn" type="button" class="btn-header-secondary" style="min-height:44px;padding:0.5rem 0.875rem;">
+              <span aria-hidden="true">🖼️</span>
+              <span id="uploadIconLabel">Upload Image</span>
+            </button>
+            <input id="phraseImageInput" type="file" accept="image/*" class="hidden" aria-hidden="true" tabindex="-1" />
+            <span id="phraseImageHint" class="wrap-anywhere" style="font-size:0.75rem;color:var(--text-muted);flex:1 1 140px;">
+              Or pick an emoji below. Images are auto-resized and included in JSON exports.
+            </span>
+          </div>
+          <p id="phraseImageError" role="alert" aria-live="assertive" class="hidden" style="font-size:0.75rem;font-weight:600;color:var(--rose-600);margin-bottom:0.5rem;"></p>
           <div id="emojiPickerGrid" class="grid-6-col sm:grid-8-col" style="gap:0.5rem;max-height:10rem;overflow-y:auto;padding:0.25rem;"></div>
         </div>
 
@@ -1502,6 +1622,24 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- IMPORT JSON CHOICE MODAL (MERGE VS REPLACE)                           -->
+  <!-- ===================================================================== -->
+  <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-panel" style="max-width:min(440px, 100%);padding:1.5rem;gap:1rem;overflow-y:auto;overflow-x:hidden;">
+      <h3 id="importModalTitle" style="font-size:1.125rem;font-weight:800;">Import Buttons</h3>
+      <p id="importModalSummary" class="wrap-anywhere" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.5;"></p>
+      <div class="modal-actions-row" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0.625rem;padding-top:0.5rem;">
+        <button id="importCancelBtn" type="button" class="btn-header-secondary">Cancel</button>
+        <button id="importReplaceBtn" type="button"
+          style="min-height:44px;padding:0.5rem 1rem;border-radius:1rem;background:var(--rose-600);color:#fff;font-weight:700;font-size:0.875rem;">
+          Replace All
+        </button>
+        <button id="importMergeBtn" type="button" class="btn-header-primary" style="min-height:44px;padding:0.5rem 1rem;">
+          Merge
+        </button>
+      </div>
+    </div>
+  </div>
   <!-- APPLICATION LOGIC                                                     -->
   <!-- ===================================================================== -->
   <script>
@@ -1597,9 +1735,25 @@
             fast: 'Fast (1.2x)',
             theme: 'Night / Dark Mode',
             themeDesc: 'Easier on the eyes in dimly lit hospital rooms.',
+            shareHeading: 'Share & Backup (JSON)',
+            shareDesc: 'Export your buttons, categories, and custom images to share or back up, or import a JSON file.',
+            exportJson: 'Export JSON',
+            importJson: 'Import JSON',
+            exportSuccess: 'Exported {buttons} buttons ({images} custom images) to JSON.',
+            importSuccessMerge: 'Merged {buttons} buttons and {categories} categories.',
+            importSuccessReplace: 'Replaced board with {buttons} buttons and {categories} categories.',
+            importInvalidFile: 'Invalid file. Please choose a valid CareSpeak JSON export file.',
+            importStorageFull: 'Storage limit reached. Try using fewer or smaller custom images.',
             data: 'Data Management',
             dataDesc: 'Restore original phrases and remove custom buttons.',
             reset: 'Reset to Defaults'
+          },
+          importModal: {
+            title: 'Import Buttons from JSON',
+            summary: 'Found {buttons} buttons ({images} custom images) and {categories} custom categories. Choose Merge to keep your current buttons, or Replace All to overwrite them.',
+            merge: 'Merge',
+            replace: 'Replace All',
+            cancel: 'Cancel'
           },
           phraseModal: {
             addTitle: 'Add Custom Button',
@@ -1621,7 +1775,12 @@
             newCatPlaceholder: 'Category name...',
             newCatSave: 'Add',
             newCatErrorEmpty: 'Please enter a category name.',
-            iconTitle: 'Choose an Icon',
+            iconTitle: 'Choose an Icon or Upload Image',
+            uploadImage: 'Upload Image',
+            changeImage: 'Change Image',
+            removeImage: 'Remove Image',
+            imageHint: 'Or pick an emoji below. Images are auto-resized and included in JSON exports.',
+            imageError: 'Could not read that image. Please choose a JPG, PNG, or WebP image.',
             cancel: 'Cancel',
             save: 'Save Button',
             errorEmpty: 'Please enter a label for the button.'
@@ -1779,9 +1938,25 @@
             fast: '快 (1.2x)',
             theme: '夜間 / 深色模式',
             themeDesc: '喺昏暗病房內更護眼舒適。',
+            shareHeading: '分享與備份 (JSON)',
+            shareDesc: '匯出你嘅按鈕、分類同自訂圖片作分享或備份，或匯入 JSON 檔案。',
+            exportJson: '匯出 JSON',
+            importJson: '匯入 JSON',
+            exportSuccess: '已匯出 {buttons} 個按鈕（包含 {images} 張自訂圖片）。',
+            importSuccessMerge: '已合併 {buttons} 個按鈕及 {categories} 個分類。',
+            importSuccessReplace: '已取代為 {buttons} 個按鈕及 {categories} 個分類。',
+            importInvalidFile: '檔案格式無效，請選擇有效嘅 CareSpeak JSON 檔案。',
+            importStorageFull: '儲存空間已滿，請減少自訂圖片數量或重試。',
             data: '資料管理',
             dataDesc: '重設所有預設語句並清除自訂按鈕。',
             reset: '重設為預設值'
+          },
+          importModal: {
+            title: '從 JSON 匯入按鈕',
+            summary: '搵到 {buttons} 個按鈕（{images} 張自訂圖片）及 {categories} 個自訂分類。揀「合併」會保留現有按鈕，揀「全部取代」會覆蓋現有內容。',
+            merge: '合併',
+            replace: '全部取代',
+            cancel: '取消'
           },
           phraseModal: {
             addTitle: '新增自訂按鈕',
@@ -1803,7 +1978,12 @@
             newCatPlaceholder: '輸入新分類名稱...',
             newCatSave: '新增',
             newCatErrorEmpty: '請輸入分類名稱。',
-            iconTitle: '選擇圖示',
+            iconTitle: '選擇圖示或上載圖片',
+            uploadImage: '上載圖片',
+            changeImage: '更換圖片',
+            removeImage: '移除圖片',
+            imageHint: '或於下方揀選 Emoji。圖片會自動壓縮並連同 JSON 一併匯出。',
+            imageError: '無法讀取圖片，請選擇 JPG、PNG 或 WebP 格式。',
             cancel: '取消',
             save: '儲存按鈕',
             errorEmpty: '請輸入按鈕文字。'
@@ -1961,9 +2141,25 @@
             fast: '快速 (1.2x)',
             theme: '夜间 / 深色模式',
             themeDesc: '在昏暗病房中保护眼睛。',
+            shareHeading: '分享与备份 (JSON)',
+            shareDesc: '导出您的按钮、分类和自定义图片用于分享或备份，或导入 JSON 文件。',
+            exportJson: '导出 JSON',
+            importJson: '导入 JSON',
+            exportSuccess: '已导出 {buttons} 个按钮（含 {images} 张自定义图片）。',
+            importSuccessMerge: '已合并 {buttons} 个按钮和 {categories} 个分类。',
+            importSuccessReplace: '已替换为 {buttons} 个按钮和 {categories} 个分类。',
+            importInvalidFile: '文件无效，请选择有效的 CareSpeak JSON 导出文件。',
+            importStorageFull: '存储空间已满，请尝试减少自定义图片数量。',
             data: '数据管理',
             dataDesc: '恢复默认短语并清除自定义按钮。',
             reset: '恢复默认设置'
+          },
+          importModal: {
+            title: '从 JSON 导入按钮',
+            summary: '发现 {buttons} 个按钮（{images} 张自定义图片）和 {categories} 个自定义分类。选择“合并”保留现有按钮，或选择“全部替换”覆盖当前内容。',
+            merge: '合并',
+            replace: '全部替换',
+            cancel: '取消'
           },
           phraseModal: {
             addTitle: '添加自定义按钮',
@@ -1985,7 +2181,12 @@
             newCatPlaceholder: '输入新分类名称...',
             newCatSave: '添加',
             newCatErrorEmpty: '请输入分类名称。',
-            iconTitle: '选择图标',
+            iconTitle: '选择图标或上传图片',
+            uploadImage: '上传图片',
+            changeImage: '更换图片',
+            removeImage: '移除图片',
+            imageHint: '或在下方选择表情。图片会自动压缩并包含在 JSON 导出中。',
+            imageError: '无法读取图片，请选择 JPG、PNG 或 WebP 图片。',
             cancel: '取消',
             save: '保存按钮',
             errorEmpty: '请输入按钮文字。'
@@ -2143,9 +2344,25 @@
             fast: 'Rápida (1.2x)',
             theme: 'Modo Nocturno / Oscuro',
             themeDesc: 'Más cómodo para habitaciones con poca luz.',
+            shareHeading: 'Compartir y Respaldar (JSON)',
+            shareDesc: 'Exporta tus botones, categorías e imágenes para compartir o respaldar, o importa un archivo JSON.',
+            exportJson: 'Exportar JSON',
+            importJson: 'Importar JSON',
+            exportSuccess: 'Se exportaron {buttons} botones ({images} imágenes) a JSON.',
+            importSuccessMerge: 'Se combinaron {buttons} botones y {categories} categorías.',
+            importSuccessReplace: 'Tablero reemplazado con {buttons} botones y {categories} categorías.',
+            importInvalidFile: 'Archivo no válido. Selecciona un archivo JSON de CareSpeak.',
+            importStorageFull: 'Límite de almacenamiento alcanzado. Intenta usar menos imágenes.',
             data: 'Gestión de Datos',
             dataDesc: 'Restaurar frases originales y eliminar botones propios.',
             reset: 'Restablecer Valores'
+          },
+          importModal: {
+            title: 'Importar Botones (JSON)',
+            summary: 'Se encontraron {buttons} botones ({images} imágenes) y {categories} categorías. Elige Combinar para mantener tus botones o Reemplazar Todo.',
+            merge: 'Combinar',
+            replace: 'Reemplazar Todo',
+            cancel: 'Cancelar'
           },
           phraseModal: {
             addTitle: 'Añadir Botón',
@@ -2167,7 +2384,12 @@
             newCatPlaceholder: 'Nombre de la categoría...',
             newCatSave: 'Añadir',
             newCatErrorEmpty: 'Escribe un nombre de categoría.',
-            iconTitle: 'Elige un Icono',
+            iconTitle: 'Elige un Icono o Sube una Imagen',
+            uploadImage: 'Subir Imagen',
+            changeImage: 'Cambiar Imagen',
+            removeImage: 'Quitar Imagen',
+            imageHint: 'O elige un emoji abajo. Las imágenes se comprimen y se incluyen al exportar JSON.',
+            imageError: 'No se pudo leer la imagen. Elige un archivo JPG, PNG o WebP.',
             cancel: 'Cancelar',
             save: 'Guardar',
             errorEmpty: 'Por favor, escribe una etiqueta.'
@@ -2325,9 +2547,25 @@
             fast: 'Rapide (1.2x)',
             theme: 'Mode Nuit / Sombre',
             themeDesc: 'Plus doux pour les yeux dans une chambre sombre.',
+            shareHeading: 'Partager et Sauvegarder (JSON)',
+            shareDesc: 'Exportez vos boutons, catégories et images personnalisées, ou importez un fichier JSON.',
+            exportJson: 'Exporter JSON',
+            importJson: 'Importer JSON',
+            exportSuccess: '{buttons} boutons ({images} images) exportés en JSON.',
+            importSuccessMerge: '{buttons} boutons et {categories} catégories fusionnés.',
+            importSuccessReplace: 'Tableau remplacé par {buttons} boutons et {categories} catégories.',
+            importInvalidFile: 'Fichier invalide. Veuillez choisir un fichier JSON CareSpeak valide.',
+            importStorageFull: 'Stockage plein. Essayez avec moins d’images personnalisées.',
             data: 'Gestion des Données',
             dataDesc: 'Restaurer les phrases par défaut et effacer les ajouts.',
             reset: 'Réinitialiser'
+          },
+          importModal: {
+            title: 'Importer depuis JSON',
+            summary: '{buttons} boutons ({images} images) et {categories} catégories trouvés. Choisissez Fusionner ou Tout remplacer.',
+            merge: 'Fusionner',
+            replace: 'Tout remplacer',
+            cancel: 'Annuler'
           },
           phraseModal: {
             addTitle: 'Ajouter un Bouton',
@@ -2349,7 +2587,12 @@
             newCatPlaceholder: 'Nom de la catégorie...',
             newCatSave: 'Ajouter',
             newCatErrorEmpty: 'Veuillez saisir un nom de catégorie.',
-            iconTitle: 'Choisir une Icône',
+            iconTitle: 'Choisir une Icône ou Importer une Image',
+            uploadImage: 'Importer Image',
+            changeImage: 'Changer Image',
+            removeImage: 'Supprimer Image',
+            imageHint: 'Ou choisissez un emoji ci-dessous. Les images sont redimensionnées et incluses dans le JSON.',
+            imageError: 'Impossible de lire cette image. Choisissez un fichier JPG, PNG ou WebP.',
             cancel: 'Annuler',
             save: 'Enregistrer',
             errorEmpty: 'Veuillez saisir un libellé.'
@@ -2507,9 +2750,25 @@
             fast: '速い (1.2x)',
             theme: 'ナイト / ダークモード',
             themeDesc: '暗い病室でも目に優しい画面にします。',
+            shareHeading: '共有・バックアップ (JSON)',
+            shareDesc: 'ボタン・カテゴリー・カスタム画像をJSONで書き出して共有したり、読み込んだりできます。',
+            exportJson: 'JSON を書き出す',
+            importJson: 'JSON を読み込む',
+            exportSuccess: '{buttons} 個のボタン（画像 {images} 件）を JSON に書き出しました。',
+            importSuccessMerge: '{buttons} 個のボタンと {categories} 個のカテゴリーを統合しました。',
+            importSuccessReplace: '{buttons} 個のボタンと {categories} 個のカテゴリーに置き換えました。',
+            importInvalidFile: '無効なファイルです。CareSpeak の JSON ファイルを選択してください。',
+            importStorageFull: '保存容量の上限に達しました。カスタム画像を減らしてお試しください。',
             data: 'データ管理',
             dataDesc: '初期フレーズに戻し、カスタムボタンを削除します。',
             reset: '初期状態に戻す'
+          },
+          importModal: {
+            title: 'JSON から読み込む',
+            summary: '{buttons} 個のボタン（画像 {images} 件）と {categories} 個のカテゴリーが見つかりました。既存のボタンを残す場合は「統合」、置き換える場合は「すべて置換」を選んでください。',
+            merge: '統合する',
+            replace: 'すべて置換',
+            cancel: 'キャンセル'
           },
           phraseModal: {
             addTitle: 'ボタンを追加',
@@ -2531,7 +2790,12 @@
             newCatPlaceholder: 'カテゴリー名を入力...',
             newCatSave: '追加',
             newCatErrorEmpty: 'カテゴリー名を入力してください。',
-            iconTitle: 'アイコンを選択',
+            iconTitle: 'アイコン選択 または 画像をアップロード',
+            uploadImage: '画像をアップロード',
+            changeImage: '画像を変更',
+            removeImage: '画像を削除',
+            imageHint: '下の絵文字も選べます。画像は自動リサイズされ JSON 書き出しに含まれます。',
+            imageError: '画像を読み込めませんでした。JPG / PNG / WebP を選択してください。',
             cancel: 'キャンセル',
             save: '保存',
             errorEmpty: '表示ラベルを入力してください。'
@@ -2689,9 +2953,25 @@
             fast: '빠르게 (1.2x)',
             theme: '야간 / 다크 모드',
             themeDesc: '어두운 병실에서 눈의 피로를 줄여줍니다.',
+            shareHeading: '공유 및 백업 (JSON)',
+            shareDesc: '버튼, 카테고리, 사용자 이미지를 JSON 파일로 내보내 공유하거나 가져올 수 있습니다.',
+            exportJson: 'JSON 내보내기',
+            importJson: 'JSON 가져오기',
+            exportSuccess: '버튼 {buttons}개(이미지 {images}개)를 JSON으로 내보냈습니다.',
+            importSuccessMerge: '버튼 {buttons}개와 카테고리 {categories}개를 병합했습니다.',
+            importSuccessReplace: '버튼 {buttons}개와 카테고리 {categories}개로 교체했습니다.',
+            importInvalidFile: '유효하지 않은 파일입니다. CareSpeak JSON 파일을 선택하세요.',
+            importStorageFull: '저장 공간이 부족합니다. 사용자 이미지를 줄여 다시 시도하세요.',
             data: '데이터 관리',
             dataDesc: '기본 문구를 복원하고 추가한 버튼을 삭제합니다.',
             reset: '기본값으로 재설정'
+          },
+          importModal: {
+            title: 'JSON에서 버튼 가져오기',
+            summary: '버튼 {buttons}개(이미지 {images}개)와 카테고리 {categories}개를 찾았습니다. 기존 버튼을 유지하려면 "병합", 덮어쓰려면 "모두 교체"를 선택하세요.',
+            merge: '병합',
+            replace: '모두 교체',
+            cancel: '취소'
           },
           phraseModal: {
             addTitle: '버튼 추가',
@@ -2713,7 +2993,12 @@
             newCatPlaceholder: '카테고리 이름...',
             newCatSave: '추가',
             newCatErrorEmpty: '카테고리 이름을 입력해 주세요.',
-            iconTitle: '아이콘 선택',
+            iconTitle: '아이콘 선택 또는 이미지 업로드',
+            uploadImage: '이미지 업로드',
+            changeImage: '이미지 변경',
+            removeImage: '이미지 삭제',
+            imageHint: '아래 이모지를 선택할 수도 있습니다. 이미지는 자동 크기 조정되어 JSON에 포함됩니다.',
+            imageError: '이미지를 읽을 수 없습니다. JPG, PNG 또는 WebP 파일을 선택하세요.',
             cancel: '취소',
             save: '저장',
             errorEmpty: '버튼 이름을 입력해 주세요.'
@@ -2856,10 +3141,12 @@
       let activeSpeakingId = null;
       let speechRequestId = 0;
       let selectedEmoji = '💬';
+      let selectedImageIcon = '';
       let selectedModalCategory = 'custom';
       let selectedNewCatColor = 'teal';
       let availableVoices = [];
       let pendingConfirmCallback = null;
+      let pendingImportData = null;
       let audioCtx = null;
       let silentBypassAudio = null;
       let chimeAudio = null;
@@ -3001,6 +3288,14 @@
         settingsThemeDesc: $('settingsThemeDesc'),
         settingsThemeToggle: $('settingsThemeToggle'),
         settingsThemeKnob: $('settingsThemeKnob'),
+        settingsShareHeading: $('settingsShareHeading'),
+        settingsShareDesc: $('settingsShareDesc'),
+        exportJsonBtn: $('exportJsonBtn'),
+        exportJsonLabel: $('exportJsonLabel'),
+        importJsonBtn: $('importJsonBtn'),
+        importJsonLabel: $('importJsonLabel'),
+        importJsonInput: $('importJsonInput'),
+        dataTransferStatus: $('dataTransferStatus'),
         settingsDataHeading: $('settingsDataHeading'),
         settingsDataDesc: $('settingsDataDesc'),
         resetDefaultsBtn: $('resetDefaultsBtn'),
@@ -3029,6 +3324,14 @@
         newCategoryColorGrid: $('newCategoryColorGrid'),
         newCategoryError: $('newCategoryError'),
         phraseIconTitle: $('phraseIconTitle'),
+        phraseImagePreviewWrap: $('phraseImagePreviewWrap'),
+        phraseImagePreview: $('phraseImagePreview'),
+        removePhraseImageBtn: $('removePhraseImageBtn'),
+        uploadIconBtn: $('uploadIconBtn'),
+        uploadIconLabel: $('uploadIconLabel'),
+        phraseImageInput: $('phraseImageInput'),
+        phraseImageHint: $('phraseImageHint'),
+        phraseImageError: $('phraseImageError'),
         emojiPickerGrid: $('emojiPickerGrid'),
         cancelModalBtn: $('cancelModalBtn'),
         savePhraseBtn: $('savePhraseBtn'),
@@ -3038,7 +3341,15 @@
         confirmTitle: $('confirmTitle'),
         confirmMessage: $('confirmMessage'),
         confirmCancelBtn: $('confirmCancelBtn'),
-        confirmActionBtn: $('confirmActionBtn')
+        confirmActionBtn: $('confirmActionBtn'),
+
+        // Import Choice Modal
+        importModal: $('importModal'),
+        importModalTitle: $('importModalTitle'),
+        importModalSummary: $('importModalSummary'),
+        importCancelBtn: $('importCancelBtn'),
+        importReplaceBtn: $('importReplaceBtn'),
+        importMergeBtn: $('importMergeBtn')
       };
 
       // -----------------------------------------------------------------------
@@ -3177,6 +3488,70 @@
         return CATEGORY_STYLES.custom.card;
       }
 
+      function isSafeImageDataUrl(val) {
+        return typeof val === 'string' && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(val);
+      }
+
+      /**
+       * Resizes and compresses an uploaded image file to a compact base64 Data URL
+       * so it stores cleanly in localStorage and exports smoothly inside JSON files.
+       */
+      function compressImageFileToDataUrl(file, maxDim = 192) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type || !file.type.startsWith('image/')) {
+            reject(new Error('Invalid image file'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('File read failed'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Image decode failed'));
+            img.onload = () => {
+              try {
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (!w || !h) {
+                  reject(new Error('Invalid dimensions'));
+                  return;
+                }
+                if (w > maxDim || h > maxDim) {
+                  const ratio = Math.min(maxDim / w, maxDim / h);
+                  w = Math.max(1, Math.round(w * ratio));
+                  h = Math.max(1, Math.round(h * ratio));
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                  reject(new Error('Canvas unavailable'));
+                  return;
+                }
+                ctx.clearRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+
+                // Preserve transparency for PNG/WebP, otherwise use compact JPEG
+                const usePng = file.type === 'image/png' || file.type === 'image/webp';
+                let dataUrl = usePng
+                  ? canvas.toDataURL('image/webp', 0.85)
+                  : canvas.toDataURL('image/jpeg', 0.82);
+
+                // Fallback if browser doesn't support image/webp canvas encoding
+                if (usePng && !dataUrl.startsWith('data:image/webp')) {
+                  dataUrl = canvas.toDataURL('image/png');
+                }
+                resolve(dataUrl);
+              } catch (err) {
+                reject(err);
+              }
+            };
+            img.src = String(reader.result || '');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
       // -----------------------------------------------------------------------
       // 5. LOCAL STORAGE PERSISTENCE
       // -----------------------------------------------------------------------
@@ -3184,6 +3559,7 @@
         return DEFAULT_PHRASE_DEFS.map((def) => ({
           id: def.id,
           icon: def.icon,
+          imageIcon: '',
           category: def.category,
           isDefault: true,
           customText: false,
@@ -3204,8 +3580,10 @@
       function savePhrases() {
         try {
           localStorage.setItem(STORAGE_KEYS.PHRASES, JSON.stringify(phrases));
+          return true;
         } catch (err) {
           console.error('Failed to save phrases:', err);
+          return false;
         }
       }
 
@@ -3583,7 +3961,7 @@
         updateSpeakingHighlight();
       }
 
-      function speakPhrase(spokenText, displayText, icon = '🔊', cardId = null) {
+      function speakPhrase(spokenText, displayText, icon = '🔊', cardId = null, imageIcon = '') {
         const textToSpeak = String(spokenText || '').trim();
         if (!textToSpeak) return;
 
@@ -3591,7 +3969,11 @@
         const currentReqId = speechRequestId;
 
         activeSpeakingId = cardId;
-        el.nowSpeakingIcon.textContent = icon || '🔊';
+        if (isSafeImageDataUrl(imageIcon)) {
+          el.nowSpeakingIcon.innerHTML = `<img src="${imageIcon}" alt="" class="speaking-icon-img" aria-hidden="true" />`;
+        } else {
+          el.nowSpeakingIcon.textContent = icon || '🔊';
+        }
         el.nowSpeakingText.textContent = displayText || textToSpeak;
         el.nowSpeakingBanner.classList.remove('hidden');
         updateSpeakingHighlight();
@@ -3673,7 +4055,7 @@
         const spoken = getPhraseSpokenTemplate(phrase);
         const paramKeys = extractParamKeys(label, spoken);
         if (!paramKeys.length) {
-          speakPhrase(spoken, label, phrase.icon, phrase.id);
+          speakPhrase(spoken, label, phrase.icon, phrase.id, phrase.imageIcon || '');
           return;
         }
 
@@ -3816,8 +4198,9 @@
           const finalSpoken = fillTemplate(getPhraseSpokenTemplate(phrase), subLevelState.selections);
           const phraseId = phrase.id;
           const phraseIcon = phrase.icon;
+          const phraseImageIcon = phrase.imageIcon || '';
           closeSubLevelModal();
-          speakPhrase(finalSpoken, finalDisplay, phraseIcon, phraseId);
+          speakPhrase(finalSpoken, finalDisplay, phraseIcon, phraseId, phraseImageIcon);
         }
       }
 
@@ -3972,6 +4355,10 @@
         el.rateFastBtn.textContent = tr.settingsModal.fast;
         el.settingsThemeHeading.textContent = tr.settingsModal.theme;
         el.settingsThemeDesc.textContent = tr.settingsModal.themeDesc;
+        el.settingsShareHeading.textContent = tr.settingsModal.shareHeading;
+        el.settingsShareDesc.textContent = tr.settingsModal.shareDesc;
+        el.exportJsonLabel.textContent = tr.settingsModal.exportJson;
+        el.importJsonLabel.textContent = tr.settingsModal.importJson;
         el.settingsDataHeading.textContent = tr.settingsModal.data;
         el.settingsDataDesc.textContent = tr.settingsModal.dataDesc;
         el.resetDefaultsBtn.textContent = tr.settingsModal.reset;
@@ -3991,12 +4378,21 @@
         el.newCategoryNameInput.setAttribute('aria-label', tr.phraseModal.newCatPlaceholder);
         el.saveNewCategoryBtn.textContent = tr.phraseModal.newCatSave;
         el.phraseIconTitle.textContent = tr.phraseModal.iconTitle;
+        el.phraseImageHint.textContent = tr.phraseModal.imageHint;
+        el.removePhraseImageBtn.textContent = tr.phraseModal.removeImage;
+        renderPhraseImagePreview();
         el.cancelModalBtn.textContent = tr.phraseModal.cancel;
         el.savePhraseBtn.textContent = tr.phraseModal.save;
 
         // Confirm Modal
         el.confirmCancelBtn.textContent = tr.confirm.cancel;
         el.confirmActionBtn.textContent = tr.confirm.confirm;
+
+        // Import Modal
+        el.importModalTitle.textContent = tr.importModal.title;
+        el.importCancelBtn.textContent = tr.importModal.cancel;
+        el.importReplaceBtn.textContent = tr.importModal.replace;
+        el.importMergeBtn.textContent = tr.importModal.merge;
 
         renderLanguageGrid();
         populateVoiceSelect();
@@ -4139,9 +4535,13 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'phrase-card-btn';
+          const iconHTML = isSafeImageDataUrl(phrase.imageIcon)
+            ? `<img src="${phrase.imageIcon}" alt="" class="phrase-card-img" aria-hidden="true" />`
+            : `<span class="scaled-card-icon" aria-hidden="true">${escapeHTML(phrase.icon || '💬')}</span>`;
+
           btn.innerHTML = `
             ${hasParams && !isEditMode ? `<span class="options-badge">${escapeHTML(tr.optionsBadge)}</span>` : ''}
-            <span class="scaled-card-icon" aria-hidden="true">${escapeHTML(phrase.icon || '💬')}</span>
+            ${iconHTML}
             <span class="scaled-card-label wrap-anywhere">${hasParams ? formatLabelWithPlaceholdersHTML(label) : escapeHTML(label)}</span>
           `;
 
@@ -4153,7 +4553,7 @@
             if (hasParams) {
               openSubLevelPicker(phrase);
             } else {
-              speakPhrase(spoken, label, phrase.icon, phrase.id);
+              speakPhrase(spoken, label, phrase.icon, phrase.id, phrase.imageIcon || '');
             }
           });
 
@@ -4295,7 +4695,7 @@
           swatch.type = 'button';
           swatch.className = isSelected ? 'color-swatch-btn selected' : 'color-swatch-btn';
           swatch.style.background = palette.dot;
-          swatch.setAttribute('aria-label', colorKey);
+          swatch.setAttribute('aria-label', `Color ${colorKey}`);
           swatch.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           swatch.addEventListener('click', () => {
             selectedNewCatColor = colorKey;
@@ -4305,10 +4705,23 @@
         });
       }
 
+      function renderPhraseImagePreview() {
+        const tr = t().phraseModal;
+        if (isSafeImageDataUrl(selectedImageIcon)) {
+          el.phraseImagePreview.src = selectedImageIcon;
+          el.phraseImagePreviewWrap.classList.remove('hidden');
+          el.uploadIconLabel.textContent = tr.changeImage;
+        } else {
+          el.phraseImagePreview.removeAttribute('src');
+          el.phraseImagePreviewWrap.classList.add('hidden');
+          el.uploadIconLabel.textContent = tr.uploadImage;
+        }
+      }
+
       function renderEmojiPicker() {
         el.emojiPickerGrid.innerHTML = '';
         CURATED_EMOJIS.forEach((emoji) => {
-          const isSelected = selectedEmoji === emoji;
+          const isSelected = !selectedImageIcon && selectedEmoji === emoji;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.textContent = emoji;
@@ -4319,6 +4732,9 @@
             : 'min-height:44px;border-radius:0.75rem;font-size:1.35rem;background:var(--bg-surface-alt);border:1px solid var(--border-color);display:flex;align-items:center;justify-content:center;';
           btn.addEventListener('click', () => {
             selectedEmoji = emoji;
+            selectedImageIcon = '';
+            el.phraseImageError.classList.add('hidden');
+            renderPhraseImagePreview();
             renderEmojiPicker();
           });
           el.emojiPickerGrid.appendChild(btn);
@@ -4514,6 +4930,7 @@
         applyRateUI();
         applyTheme();
         updateOfflineStatusUI();
+        if (el.dataTransferStatus) el.dataTransferStatus.classList.add('hidden');
         el.settingsModal.classList.remove('hidden');
         activateModalFocus(el.settingsModal, el.closeSettingsBtn);
       }
@@ -4527,6 +4944,7 @@
       function openPhraseModal(phraseToEdit) {
         const tr = t().phraseModal;
         el.phraseFormError.classList.add('hidden');
+        el.phraseImageError.classList.add('hidden');
         el.newCategoryFormWrap.classList.add('hidden');
         el.newCategoryError.classList.add('hidden');
         modalDraftParams = {};
@@ -4538,6 +4956,7 @@
           el.phraseTextInput.value = label;
           el.phraseSpokenInput.value = phraseToEdit.spokenText || '';
           selectedEmoji = phraseToEdit.icon || '💬';
+          selectedImageIcon = isSafeImageDataUrl(phraseToEdit.imageIcon) ? phraseToEdit.imageIcon : '';
 
           const keys = extractParamKeys(label, phraseToEdit.spokenText || '');
           keys.forEach((k) => {
@@ -4551,12 +4970,14 @@
           el.phraseTextInput.value = '';
           el.phraseSpokenInput.value = '';
           selectedEmoji = '💬';
+          selectedImageIcon = '';
           selectedModalCategory = activeCategory !== 'all' ? activeCategory : 'custom';
         }
 
         renderCategoryPicker();
         renderNewCategoryColors();
         renderParamEditors();
+        renderPhraseImagePreview();
         renderEmojiPicker();
         el.phraseModal.classList.remove('hidden');
         activateModalFocus(el.phraseModal, el.phraseTextInput);
@@ -4584,16 +5005,193 @@
       }
 
       // -----------------------------------------------------------------------
-      // 11. EVENT LISTENERS
+      // 10b. JSON EXPORT / IMPORT (INCLUDING CUSTOM IMAGES & CATEGORIES)
       // -----------------------------------------------------------------------
+      function showDataTransferStatus(message, isError = false) {
+        if (!el.dataTransferStatus) return;
+        el.dataTransferStatus.textContent = message;
+        el.dataTransferStatus.className = `transfer-status-msg wrap-anywhere ${isError ? 'error' : 'success'}`;
+        el.dataTransferStatus.setAttribute('role', isError ? 'alert' : 'status');
+      }
+
+      function sanitizeImportedPayload(raw) {
+        if (!raw || typeof raw !== 'object' || !Array.isArray(raw.phrases)) {
+          return null;
+        }
+
+        const validColors = Object.keys(CUSTOM_COLOR_PALETTE);
+        const cleanedCategories = Array.isArray(raw.customCategories)
+          ? raw.customCategories
+              .filter((c) => c && typeof c.id === 'string' && typeof c.name === 'string' && c.name.trim())
+              .map((c) => ({
+                id: c.id.trim().slice(0, 64),
+                name: c.name.trim().slice(0, 32),
+                color: validColors.includes(c.color) ? c.color : 'teal'
+              }))
+          : [];
+
+        const cleanedPhrases = raw.phrases
+          .filter((p) => p && typeof p.id === 'string' && p.id.trim())
+          .map((p) => {
+            let cleanedParams = null;
+            if (p.customParams && typeof p.customParams === 'object') {
+              cleanedParams = {};
+              Object.entries(p.customParams).forEach(([k, opts]) => {
+                if (Array.isArray(opts)) {
+                  cleanedParams[String(k)] = opts
+                    .filter((o) => o && typeof o.text === 'string' && o.text.trim())
+                    .map((o) => ({
+                      icon: typeof o.icon === 'string' ? o.icon.trim().slice(0, 4) : '💬',
+                      text: o.text.trim().slice(0, 60)
+                    }));
+                }
+              });
+            }
+
+            return {
+              id: p.id.trim().slice(0, 64),
+              icon: typeof p.icon === 'string' && p.icon.trim() ? p.icon.trim().slice(0, 8) : '💬',
+              imageIcon: isSafeImageDataUrl(p.imageIcon) ? p.imageIcon : '',
+              category: typeof p.category === 'string' && p.category.trim() ? p.category.trim().slice(0, 64) : 'custom',
+              isDefault: Boolean(p.isDefault),
+              customText: Boolean(p.customText),
+              text: typeof p.text === 'string' ? p.text.slice(0, 120) : '',
+              spokenText: typeof p.spokenText === 'string' ? p.spokenText.slice(0, 160) : '',
+              customParams: cleanedParams
+            };
+          });
+
+        if (!cleanedPhrases.length) return null;
+
+        return {
+          phrases: cleanedPhrases,
+          customCategories: cleanedCategories
+        };
+      }
+
+      function exportBoardToJson() {
+        const sm = t().settingsModal;
+        const payload = {
+          app: 'CareSpeak',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          customCategories,
+          phrases
+        };
+
+        const dateTag = new Date().toISOString().slice(0, 10);
+        const filename = `carespeak-board-${dateTag}.json`;
+        downloadTextFile(filename, JSON.stringify(payload, null, 2), 'application/json');
+
+        const imageCount = phrases.filter((p) => isSafeImageDataUrl(p.imageIcon)).length;
+        showDataTransferStatus(
+          sm.exportSuccess
+            .replace('{buttons}', String(phrases.length))
+            .replace('{images}', String(imageCount)),
+          false
+        );
+      }
+
+      function openImportModal(sanitizedData) {
+        pendingImportData = sanitizedData;
+        const tr = t().importModal;
+        const imageCount = sanitizedData.phrases.filter((p) => isSafeImageDataUrl(p.imageIcon)).length;
+
+        el.importModalTitle.textContent = tr.title;
+        el.importModalSummary.textContent = tr.summary
+          .replace('{buttons}', String(sanitizedData.phrases.length))
+          .replace('{images}', String(imageCount))
+          .replace('{categories}', String(sanitizedData.customCategories.length));
+        el.importCancelBtn.textContent = tr.cancel;
+        el.importReplaceBtn.textContent = tr.replace;
+        el.importMergeBtn.textContent = tr.merge;
+
+        el.importModal.classList.remove('hidden');
+        activateModalFocus(el.importModal, el.importMergeBtn);
+      }
+
+      function closeImportModal() {
+        if (el.importModal.classList.contains('hidden')) return;
+        el.importModal.classList.add('hidden');
+        pendingImportData = null;
+        deactivateModalFocus(el.importModal);
+      }
+
+      function applyImportData(mode) {
+        if (!pendingImportData) return;
+        const sm = t().settingsModal;
+        const incoming = pendingImportData;
+
+        const prevPhrases = phrases;
+        const prevCategories = customCategories;
+
+        if (mode === 'replace') {
+          customCategories = incoming.customCategories;
+          phrases = incoming.phrases;
+          activeCategory = 'all';
+        } else {
+          // Merge categories without duplicates
+          const catMap = new Map(customCategories.map((c) => [c.id, c]));
+          incoming.customCategories.forEach((c) => {
+            catMap.set(c.id, c);
+          });
+          customCategories = Array.from(catMap.values());
+
+          // Merge phrases: update matching IDs if customized/has image, append new ones
+          const phraseMap = new Map(phrases.map((p) => [p.id, p]));
+          incoming.phrases.forEach((p) => {
+            const existing = phraseMap.get(p.id);
+            if (!existing) {
+              phraseMap.set(p.id, p);
+            } else if (!p.isDefault || p.customText || p.imageIcon || p.customParams) {
+              phraseMap.set(p.id, p);
+            }
+          });
+          phrases = Array.from(phraseMap.values());
+        }
+
+        const savedOk = savePhrases();
+        if (!savedOk) {
+          phrases = prevPhrases;
+          customCategories = prevCategories;
+          closeImportModal();
+          showDataTransferStatus(sm.importStorageFull, true);
+          return;
+        }
+
+        saveCategories();
+        closeImportModal();
+        renderCategoryTabs();
+        renderCategoryPicker();
+        renderGrid();
+
+        const msgTpl = mode === 'replace' ? sm.importSuccessReplace : sm.importSuccessMerge;
+        showDataTransferStatus(
+          msgTpl
+            .replace('{buttons}', String(incoming.phrases.length))
+            .replace('{categories}', String(incoming.customCategories.length)),
+          false
+        );
+      }
+
       function toggleTheme() {
         settings.darkMode = !settings.darkMode;
         saveSettings();
         applyTheme();
+        renderLanguageGrid();
       }
 
       el.headerThemeBtn.addEventListener('click', toggleTheme);
       el.settingsThemeToggle.addEventListener('click', toggleTheme);
+      el.editModeBtn.addEventListener('click', () => setEditMode(!isEditMode));
+      el.doneEditBtn.addEventListener('click', () => setEditMode(false));
+      el.headerAddBtn.addEventListener('click', () => openPhraseModal(null));
+      el.closeModalBtn.addEventListener('click', closePhraseModal);
+      el.cancelModalBtn.addEventListener('click', closePhraseModal);
+      el.phraseModal.addEventListener('click', (e) => {
+        if (e.target === el.phraseModal) closePhraseModal();
+      });
+
       el.zoomOutBtn.addEventListener('click', () => stepPageZoom(-1));
       el.zoomInBtn.addEventListener('click', () => stepPageZoom(1));
       el.zoomResetBtn.addEventListener('click', () => {
@@ -4626,6 +5224,7 @@
         if (e.key === 'Escape' && activeModalStack.length > 0) {
           const topModal = activeModalStack[activeModalStack.length - 1].modalEl;
           if (topModal === el.confirmModal) closeConfirmModal();
+          else if (topModal === el.importModal) closeImportModal();
           else if (topModal === el.phraseModal) closePhraseModal();
           else if (topModal === el.settingsModal) closeSettingsModal();
           else if (topModal === el.subLevelModal) closeSubLevelModal();
@@ -4775,14 +5374,66 @@
         });
       });
 
-      // Edit Mode & Phrase Modal Events
-      el.editModeBtn.addEventListener('click', () => setEditMode(!isEditMode));
-      el.doneEditBtn.addEventListener('click', () => setEditMode(false));
-      el.headerAddBtn.addEventListener('click', () => openPhraseModal(null));
-      el.closeModalBtn.addEventListener('click', closePhraseModal);
-      el.cancelModalBtn.addEventListener('click', closePhraseModal);
-      el.phraseModal.addEventListener('click', (e) => {
-        if (e.target === el.phraseModal) closePhraseModal();
+      // JSON Export & Import Events
+      el.exportJsonBtn.addEventListener('click', exportBoardToJson);
+      el.importJsonBtn.addEventListener('click', () => {
+        el.importJsonInput.value = '';
+        el.importJsonInput.click();
+      });
+      el.importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onerror = () => {
+          showDataTransferStatus(t().settingsModal.importInvalidFile, true);
+        };
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const sanitized = sanitizeImportedPayload(parsed);
+            if (!sanitized) {
+              showDataTransferStatus(t().settingsModal.importInvalidFile, true);
+              return;
+            }
+            openImportModal(sanitized);
+          } catch (err) {
+            showDataTransferStatus(t().settingsModal.importInvalidFile, true);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      el.importCancelBtn.addEventListener('click', closeImportModal);
+      el.importMergeBtn.addEventListener('click', () => applyImportData('merge'));
+      el.importReplaceBtn.addEventListener('click', () => applyImportData('replace'));
+      el.importModal.addEventListener('click', (e) => {
+        if (e.target === el.importModal) closeImportModal();
+      });
+
+      // Custom Image Icon Upload Events
+      el.uploadIconBtn.addEventListener('click', () => {
+        el.phraseImageInput.value = '';
+        el.phraseImageInput.click();
+      });
+      el.phraseImageInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        el.phraseImageError.classList.add('hidden');
+        try {
+          const dataUrl = await compressImageFileToDataUrl(file, 192);
+          selectedImageIcon = dataUrl;
+          renderPhraseImagePreview();
+          renderEmojiPicker();
+        } catch (err) {
+          el.phraseImageError.textContent = t().phraseModal.imageError;
+          el.phraseImageError.classList.remove('hidden');
+        }
+      });
+      el.removePhraseImageBtn.addEventListener('click', () => {
+        selectedImageIcon = '';
+        el.phraseImageError.classList.add('hidden');
+        renderPhraseImagePreview();
+        renderEmojiPicker();
       });
 
       el.toggleNewCategoryBtn.addEventListener('click', () => {
@@ -4852,10 +5503,11 @@
           });
         }
 
+        const prevPhrases = phrases;
         if (editingId) {
           phrases = phrases.map((p) =>
             p.id === editingId
-              ? { ...p, text, spokenText, icon: selectedEmoji, category, customText: true, customParams }
+              ? { ...p, text, spokenText, icon: selectedEmoji, imageIcon: selectedImageIcon || '', category, customText: true, customParams }
               : p
           );
         } else {
@@ -4864,6 +5516,7 @@
             text,
             spokenText,
             icon: selectedEmoji,
+            imageIcon: selectedImageIcon || '',
             category,
             isDefault: false,
             customText: true,
@@ -4871,7 +5524,12 @@
           });
         }
 
-        savePhrases();
+        if (!savePhrases()) {
+          phrases = prevPhrases;
+          el.phraseFormError.textContent = t().settingsModal.importStorageFull;
+          el.phraseFormError.classList.remove('hidden');
+          return;
+        }
         closePhraseModal();
         renderGrid();
       });
