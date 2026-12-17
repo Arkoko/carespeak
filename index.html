@@ -671,6 +671,28 @@
     }
     html.dark .options-badge { background: rgba(15,23,42,0.75); color: #5eead4; border-color: #0f766e; }
 
+    .freq-count-badge {
+      position: absolute; top: 0.55rem; right: 0.625rem;
+      display: inline-flex; align-items: center; pointer-events: none;
+      padding: 0.125rem 0.55rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800;
+      background: rgba(255,255,255,0.92); color: #0f766e; border: 1px solid #5eead4;
+      font-variant-numeric: tabular-nums;
+    }
+    html.dark .freq-count-badge { background: rgba(15,23,42,0.82); color: #5eead4; border-color: #0f766e; }
+
+    .frequent-empty-box {
+      padding: 2rem 1.25rem;
+      border-radius: 1.5rem;
+      border: 2px dashed var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     .add-card-btn {
       min-height: 136px; width: 100%; border-radius: 1.5rem;
       border: 2px dashed var(--border-strong); background: rgba(255,255,255,0.6);
@@ -1679,7 +1701,9 @@
           stop: 'Stop',
           editModeHint: 'Edit Mode Active: Tap edit or delete on any expression card.',
           optionsBadge: '▸ Options',
-          categories: { all: 'All', pain: 'Urgent / Pain', needs: 'Basic Needs', movement: 'Movement', responses: 'Quick Responses', custom: 'Custom' },
+          frequentEmpty: 'Tap any button to speak — your top 10 most used phrases (with selected options) will appear here automatically.',
+          frequentRemove: 'Remove from Frequent',
+          categories: { all: 'All', frequent: '★ Frequent', pain: 'Urgent / Pain', needs: 'Basic Needs', movement: 'Movement', responses: 'Quick Responses', custom: 'Custom' },
           subLevel: {
             chooseTitle: 'Choose Option',
             stepOf: 'Step {step} of {total}',
@@ -1882,7 +1906,9 @@
           stop: '停止',
           editModeHint: '編輯模式：點按任何字卡以編輯或刪除。',
           optionsBadge: '▸ 選項',
-          categories: { all: '全部', pain: '緊急 / 痛楚', needs: '基本需要', movement: '移動 / 姿勢', responses: '快速回應', custom: '自訂' },
+          frequentEmpty: '點按任何按鈕發聲後，你最常用嘅前 10 個語句（連同所選項目）會自動顯示喺度。',
+          frequentRemove: '從常用移除',
+          categories: { all: '全部', frequent: '★ 常用', pain: '緊急 / 痛楚', needs: '基本需要', movement: '移動 / 姿勢', responses: '快速回應', custom: '自訂' },
           subLevel: {
             chooseTitle: '選擇項目',
             stepOf: '第 {step} / {total} 步',
@@ -2085,7 +2111,9 @@
           stop: '停止',
           editModeHint: '编辑模式：点击任意卡片进行编辑或删除。',
           optionsBadge: '▸ 选项',
-          categories: { all: '全部', pain: '紧急 / 疼痛', needs: '基本需求', movement: '移动 / 姿势', responses: '快速回复', custom: '自定义' },
+          frequentEmpty: '点击任意按钮播报后，您最常用的前 10 个短语（含所选选项）会自动显示在这里。',
+          frequentRemove: '从常用移除',
+          categories: { all: '全部', frequent: '★ 常用', pain: '紧急 / 疼痛', needs: '基本需求', movement: '移动 / 姿势', responses: '快速回复', custom: '自定义' },
           subLevel: {
             chooseTitle: '选择项目',
             stepOf: '第 {step} / {total} 步',
@@ -2288,7 +2316,9 @@
           stop: 'Detener',
           editModeHint: 'Modo Edición: Toca editar o eliminar en cualquier tarjeta.',
           optionsBadge: '▸ Opciones',
-          categories: { all: 'Todos', pain: 'Urgente / Dolor', needs: 'Necesidades', movement: 'Movimiento', responses: 'Respuestas', custom: 'Personalizado' },
+          frequentEmpty: 'Toca cualquier botón para hablar: tus 10 frases más usadas (con la opción elegida) aparecerán aquí automáticamente.',
+          frequentRemove: 'Quitar de Frecuentes',
+          categories: { all: 'Todos', frequent: '★ Frecuentes', pain: 'Urgente / Dolor', needs: 'Necesidades', movement: 'Movimiento', responses: 'Respuestas', custom: 'Personalizado' },
           subLevel: {
             chooseTitle: 'Elegir Opción',
             stepOf: 'Paso {step} de {total}',
@@ -2491,7 +2521,9 @@
           stop: 'Arrêter',
           editModeHint: 'Mode Édition : Touchez modifier ou supprimer sur une carte.',
           optionsBadge: '▸ Options',
-          categories: { all: 'Tout', pain: 'Urgent / Douleur', needs: 'Besoins', movement: 'Mouvement', responses: 'Réponses', custom: 'Personnalisé' },
+          frequentEmpty: 'Touchez un bouton pour parler : vos 10 phrases les plus utilisées (avec option choisie) apparaîtront ici automatiquement.',
+          frequentRemove: 'Retirer des Fréquents',
+          categories: { all: 'Tout', frequent: '★ Fréquents', pain: 'Urgent / Douleur', needs: 'Besoins', movement: 'Mouvement', responses: 'Réponses', custom: 'Personnalisé' },
           subLevel: {
             chooseTitle: 'Choisir une Option',
             stepOf: 'Étape {step} sur {total}',
@@ -2694,7 +2726,9 @@
           stop: '停止',
           editModeHint: '編集モード：各カードの編集・削除ができます。',
           optionsBadge: '▸ 選択',
-          categories: { all: 'すべて', pain: '緊急・痛み', needs: '基本の要望', movement: '移動・体勢', responses: '返事', custom: 'カスタム' },
+          frequentEmpty: 'ボタンを押して読み上げると、よく使う上位10件（選択した項目を含む）がここに自動で表示されます。',
+          frequentRemove: 'よく使うから削除',
+          categories: { all: 'すべて', frequent: '★ よく使う', pain: '緊急・痛み', needs: '基本の要望', movement: '移動・体勢', responses: '返事', custom: 'カスタム' },
           subLevel: {
             chooseTitle: '項目を選択',
             stepOf: 'ステップ {step} / {total}',
@@ -2897,7 +2931,9 @@
           stop: '정지',
           editModeHint: '편집 모드: 카드를 눌러 수정하거나 삭제하세요.',
           optionsBadge: '▸ 선택',
-          categories: { all: '전체', pain: '긴급 / 통증', needs: '기본 요청', movement: '이동 / 자세', responses: '빠른 응답', custom: '사용자 지정' },
+          frequentEmpty: '버튼을 눌러 말하면 자주 사용하는 상위 10개 문구(선택한 옵션 포함)가 여기에 자동으로 표시됩니다.',
+          frequentRemove: '자주 사용에서 제거',
+          categories: { all: '전체', frequent: '★ 자주 사용', pain: '긴급 / 통증', needs: '기본 요청', movement: '이동 / 자세', responses: '빠른 응답', custom: '사용자 지정' },
           subLevel: {
             chooseTitle: '항목 선택',
             stepOf: '{step} / {total} 단계',
@@ -3126,6 +3162,7 @@
         PHRASES: 'carespeak_phrases_v3',
         SETTINGS: 'carespeak_settings_v3',
         CATEGORIES: 'carespeak_categories_v3',
+        USAGE: 'carespeak_usage_v1',
         MIGRATED_MOVEMENT: 'carespeak_migrated_movement_v1'
       };
 
@@ -3136,6 +3173,7 @@
       // -----------------------------------------------------------------------
       let phrases = [];
       let customCategories = [];
+      let frequentUsage = {};
       let activeCategory = 'all';
       let isEditMode = false;
       let activeSpeakingId = null;
@@ -3595,6 +3633,83 @@
         }
       }
 
+      function saveUsage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.USAGE, JSON.stringify(frequentUsage));
+        } catch (err) {
+          console.error('Failed to save usage:', err);
+        }
+      }
+
+      /**
+       * Builds a deterministic usage key for a phrase and its selected options (if any).
+       */
+      function buildUsageKey(phraseId, selections) {
+        if (!selections || typeof selections !== 'object') return phraseId;
+        const keys = Object.keys(selections).sort((a, b) => Number(a) - Number(b));
+        if (!keys.length) return phraseId;
+        const selPart = keys.map((k) => `${k}=${String(selections[k]).trim()}`).join('|');
+        return `${phraseId}::${selPart}`;
+      }
+
+      /**
+       * Records a button tap (including selected sub-level options if applicable)
+       * to power the Top 10 Frequently Used category.
+       */
+      function recordPhraseUsage(phrase, selections, displayText, spokenText) {
+        if (!phrase || !phrase.id) return;
+        const hasSelections = selections && Object.keys(selections).length > 0;
+        const normalizedSelections = hasSelections ? { ...selections } : null;
+        const key = buildUsageKey(phrase.id, normalizedSelections);
+        const existing = frequentUsage[key];
+
+        frequentUsage[key] = {
+          key,
+          phraseId: phrase.id,
+          selections: normalizedSelections,
+          lang: settings.language,
+          displayText: displayText || getPhraseLabel(phrase),
+          spokenText: spokenText || getPhraseSpokenTemplate(phrase),
+          count: (existing && Number(existing.count) ? Number(existing.count) : 0) + 1,
+          lastUsed: Date.now()
+        };
+        saveUsage();
+
+        if (activeCategory === 'frequent') {
+          renderGrid();
+        }
+      }
+
+      /**
+       * Returns up to the top 10 most frequently used phrases/options,
+       * sorted by usage count (descending) and most recently used.
+       */
+      function getTopFrequentEntries(limit = 10) {
+        const phraseMap = new Map(phrases.map((p) => [p.id, p]));
+        return Object.values(frequentUsage)
+          .filter((entry) => entry && entry.count > 0 && phraseMap.has(entry.phraseId))
+          .sort((a, b) => (b.count - a.count) || ((b.lastUsed || 0) - (a.lastUsed || 0)))
+          .slice(0, limit)
+          .map((entry) => {
+            const phrase = phraseMap.get(entry.phraseId);
+            const hasSelections = entry.selections && Object.keys(entry.selections).length > 0;
+            let displayText = entry.displayText;
+            let spokenText = entry.spokenText;
+
+            if (!hasSelections) {
+              // Non-parameterized buttons always reflect the current active language / edited label
+              displayText = getPhraseLabel(phrase);
+              spokenText = getPhraseSpokenTemplate(phrase);
+            } else if (entry.lang === settings.language) {
+              // Parameterized buttons in the active language reflect any edits to the template
+              displayText = fillTemplate(getPhraseLabel(phrase), entry.selections);
+              spokenText = fillTemplate(getPhraseSpokenTemplate(phrase), entry.selections);
+            }
+
+            return { entry, phrase, displayText, spokenText };
+          });
+      }
+
       function loadState() {
         try {
           const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
@@ -3618,6 +3733,18 @@
           }
         } catch (err) {
           console.error('Failed to load categories:', err);
+        }
+
+        try {
+          const savedUsage = localStorage.getItem(STORAGE_KEYS.USAGE);
+          if (savedUsage) {
+            const parsedUsage = JSON.parse(savedUsage);
+            if (parsedUsage && typeof parsedUsage === 'object' && !Array.isArray(parsedUsage)) {
+              frequentUsage = parsedUsage;
+            }
+          }
+        } catch (err) {
+          console.error('Failed to load usage:', err);
         }
 
         try {
@@ -4196,9 +4323,11 @@
         } else {
           const finalDisplay = fillTemplate(getPhraseLabel(phrase), subLevelState.selections);
           const finalSpoken = fillTemplate(getPhraseSpokenTemplate(phrase), subLevelState.selections);
+          const finalSelections = { ...subLevelState.selections };
           const phraseId = phrase.id;
           const phraseIcon = phrase.icon;
           const phraseImageIcon = phrase.imageIcon || '';
+          recordPhraseUsage(phrase, finalSelections, finalDisplay, finalSpoken);
           closeSubLevelModal();
           speakPhrase(finalSpoken, finalDisplay, phraseIcon, phraseId, phraseImageIcon);
         }
@@ -4484,6 +4613,7 @@
         const cats = t().categories;
         const tabItems = [
           { id: 'all', name: cats.all },
+          { id: 'frequent', name: cats.frequent },
           { id: 'pain', name: cats.pain },
           { id: 'needs', name: cats.needs },
           { id: 'movement', name: cats.movement },
@@ -4513,11 +4643,85 @@
 
       function renderGrid() {
         const tr = t();
+        el.phraseGrid.innerHTML = '';
+
+        // Dedicated Top 10 Frequently Used view (one-tap speak with pre-selected options)
+        if (activeCategory === 'frequent') {
+          const topItems = getTopFrequentEntries(10);
+
+          if (!topItems.length) {
+            const emptyBox = document.createElement('div');
+            emptyBox.className = 'frequent-empty-box col-span-full';
+            emptyBox.innerHTML = `
+              <span style="font-size:2rem;line-height:1;" aria-hidden="true">⭐</span>
+              <p class="wrap-anywhere" style="font-size:0.95rem;font-weight:700;max-width:440px;">${escapeHTML(tr.frequentEmpty)}</p>
+            `;
+            el.phraseGrid.appendChild(emptyBox);
+            return;
+          }
+
+          topItems.forEach(({ entry, phrase, displayText, spokenText }) => {
+            const cardId = `freq:${entry.key}`;
+            const card = document.createElement('div');
+            card.className = `phrase-card ${getCategoryCardClass(phrase.category)}`;
+            card.setAttribute('data-card-id', cardId);
+            if (cardId === activeSpeakingId) {
+              card.classList.add('speaking-active');
+            }
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'phrase-card-btn';
+            const iconHTML = isSafeImageDataUrl(phrase.imageIcon)
+              ? `<img src="${phrase.imageIcon}" alt="" class="phrase-card-img" aria-hidden="true" />`
+              : `<span class="scaled-card-icon" aria-hidden="true">${escapeHTML(phrase.icon || '💬')}</span>`;
+
+            btn.innerHTML = `
+              ${!isEditMode ? `<span class="freq-count-badge" aria-hidden="true">×${entry.count}</span>` : ''}
+              ${iconHTML}
+              <span class="scaled-card-label wrap-anywhere">${escapeHTML(displayText)}</span>
+            `;
+
+            btn.addEventListener('click', () => {
+              if (isEditMode) {
+                openPhraseModal(phrase);
+                return;
+              }
+              recordPhraseUsage(phrase, entry.selections, displayText, spokenText);
+              speakPhrase(spokenText, displayText, phrase.icon, cardId, phrase.imageIcon || '');
+            });
+
+            card.appendChild(btn);
+
+            if (isEditMode) {
+              const controls = document.createElement('div');
+              controls.className = 'card-edit-controls';
+
+              const removeFreqBtn = document.createElement('button');
+              removeFreqBtn.type = 'button';
+              removeFreqBtn.className = 'card-ctrl-btn';
+              removeFreqBtn.setAttribute('aria-label', `${tr.frequentRemove}: ${displayText}`);
+              removeFreqBtn.style.color = 'var(--rose-700)';
+              removeFreqBtn.textContent = '✕';
+              removeFreqBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                delete frequentUsage[entry.key];
+                saveUsage();
+                renderGrid();
+              });
+
+              controls.appendChild(removeFreqBtn);
+              card.appendChild(controls);
+            }
+
+            el.phraseGrid.appendChild(card);
+          });
+          return;
+        }
+
         const filtered = activeCategory === 'all'
           ? phrases
           : phrases.filter((p) => p.category === activeCategory);
-
-        el.phraseGrid.innerHTML = '';
 
         filtered.forEach((phrase) => {
           const label = getPhraseLabel(phrase);
@@ -4553,6 +4757,7 @@
             if (hasParams) {
               openSubLevelPicker(phrase);
             } else {
+              recordPhraseUsage(phrase, null, label, spoken);
               speakPhrase(spoken, label, phrase.icon, phrase.id, phrase.imageIcon || '');
             }
           });
@@ -5364,8 +5569,10 @@
         openConfirmModal(tr.resetTitle, tr.resetMsg, () => {
           phrases = buildDefaultPhrases();
           customCategories = [];
+          frequentUsage = {};
           savePhrases();
           saveCategories();
+          saveUsage();
           activeCategory = 'all';
           renderCategoryTabs();
           renderCategoryPicker();
