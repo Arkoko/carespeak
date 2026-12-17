@@ -242,7 +242,7 @@
       justify-content: space-between;
       gap: 0.625rem;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 0.625rem; min-width: 0; }
+    .brand-wrap { display: flex; align-items: center; gap: 0.625rem; min-width: 0; order: 1; }
     .brand-icon {
       width: 2.5rem; height: 2.5rem; border-radius: 1rem;
       background: var(--teal-600); color: #fff;
@@ -251,7 +251,34 @@
     .brand-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
     .brand-subtitle { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
 
-    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; }
+    .header-theme-btn { order: 2; margin-left: auto; flex-shrink: 0; }
+    .header-actions {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.375rem;
+      min-width: 0;
+      order: 3;
+      width: 100%;
+    }
+    .header-actions > button {
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.8rem;
+      gap: 0.25rem;
+    }
+    .header-actions > button svg,
+    .header-actions > button .lang-badge {
+      flex-shrink: 0;
+    }
+    .header-actions > button > span:not(.lang-badge) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .btn-header-icon {
       min-height: 44px; min-width: 44px; padding: 0.625rem; border-radius: 1rem;
       background: var(--bg-surface-alt); border: 1px solid var(--border-color);
@@ -366,11 +393,13 @@
 
     .cat-pain { background: rgba(255, 251, 235, 0.95); border-color: rgba(252, 211, 77, 0.9); }
     .cat-needs { background: rgba(240, 249, 255, 0.95); border-color: rgba(125, 211, 252, 0.9); }
+    .cat-movement { background: rgba(238, 242, 255, 0.95); border-color: rgba(165, 180, 252, 0.9); }
     .cat-responses { background: rgba(236, 253, 245, 0.95); border-color: rgba(110, 231, 183, 0.9); }
     .cat-custom { background: rgba(245, 243, 255, 0.95); border-color: rgba(196, 181, 253, 0.9); }
 
     html.dark .cat-pain { background: rgba(69, 26, 3, 0.38); border-color: rgba(180, 83, 9, 0.7); }
     html.dark .cat-needs { background: rgba(8, 47, 73, 0.38); border-color: rgba(3, 105, 161, 0.7); }
+    html.dark .cat-movement { background: rgba(30, 27, 75, 0.42); border-color: rgba(99, 102, 241, 0.7); }
     html.dark .cat-responses { background: rgba(2, 44, 34, 0.38); border-color: rgba(4, 120, 87, 0.7); }
     html.dark .cat-custom { background: rgba(46, 16, 101, 0.38); border-color: rgba(109, 40, 217, 0.7); }
 
@@ -678,6 +707,22 @@
       .brand-icon { width: 2.75rem; height: 2.75rem; }
       .brand-title { font-size: 1.3rem; }
       .brand-subtitle { font-size: 0.825rem; }
+      .header-actions {
+        order: 2;
+        width: auto;
+        margin-left: auto;
+        gap: 0.5rem;
+      }
+      .header-actions > button {
+        flex: 0 0 auto;
+        padding: 0.625rem 1.05rem;
+        font-size: 0.95rem;
+        gap: 0.375rem;
+      }
+      .header-theme-btn {
+        order: 3;
+        margin-left: 0;
+      }
       .btn-header-icon { min-height: 48px; min-width: 48px; }
       .btn-header-secondary,
       .btn-header-primary,
@@ -765,16 +810,16 @@
         </div>
       </div>
 
-      <div class="header-actions">
-        <button id="headerThemeBtn" type="button" aria-label="Toggle Night Mode" class="btn-header-icon">
-          <svg id="sunIcon" class="hidden" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg id="moonIcon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
+      <button id="headerThemeBtn" type="button" aria-label="Toggle Night Mode" class="btn-header-icon header-theme-btn">
+        <svg id="sunIcon" class="hidden" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg id="moonIcon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
 
+      <div class="header-actions">
         <button id="editModeBtn" type="button" class="btn-header-secondary">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -986,11 +1031,16 @@
               <span aria-hidden="true">📲</span>
               <span id="pwaInstallBtnLabel">Install App</span>
             </button>
+            <button id="forceUpdateBtn" type="button" class="btn-header-secondary" style="min-height:42px;padding:0.375rem 0.9rem;font-size:0.82rem;">
+              <span aria-hidden="true">🔄</span>
+              <span id="forceUpdateBtnLabel">Force Update App</span>
+            </button>
             <button id="downloadSwBtn" type="button" class="btn-header-secondary hidden" style="min-height:42px;padding:0.375rem 0.85rem;font-size:0.8rem;">
               <span aria-hidden="true">📦</span>
               <span id="downloadSwBtnLabel">Download sw.js (Offline Host)</span>
             </button>
           </div>
+          <p id="forceUpdateMsg" class="hidden wrap-anywhere" style="font-size:0.75rem;font-weight:700;color:var(--rose-600);"></p>
         </section>
 
         <!-- 1. Language Selector -->
@@ -1211,7 +1261,7 @@
           stop: 'Stop',
           editModeHint: 'Edit Mode Active: Tap edit or delete on any expression card.',
           optionsBadge: '▸ Options',
-          categories: { all: 'All', pain: 'Urgent / Pain', needs: 'Basic Needs', responses: 'Quick Responses', custom: 'Custom' },
+          categories: { all: 'All', pain: 'Urgent / Pain', needs: 'Basic Needs', movement: 'Movement', responses: 'Quick Responses', custom: 'Custom' },
           subLevel: {
             chooseTitle: 'Choose Option',
             stepOf: 'Step {step} of {total}',
@@ -1234,6 +1284,9 @@
             offlineNote: 'Tip: Select a voice tagged [Offline] for airplane or no-internet hospital use.',
             pwaInstalled: 'Installed App',
             pwaInstallBtn: 'Install App',
+            forceUpdateBtn: 'Force Update App',
+            forceUpdating: 'Updating...',
+            forceUpdateOffline: 'You are currently offline. Connect to the internet to fetch the latest version.',
             pwaDownloadSw: 'Download sw.js (Offline Host)',
             pwaIosTip: 'iOS / iPadOS: Tap Share → "Add to Home Screen" to install as an offline full-screen app.',
             pwaSwReady: 'Offline Service Worker active — app loads even with zero internet.',
@@ -1308,6 +1361,8 @@
             'n-need-item': 'I need {1}.',
             'n-room-state': 'The room is too {1}.',
             'n-room-action': 'Please {1} the {2}.',
+            'm-move-obj-dir': 'Please move {1} {2}.',
+            'm-turn-dir': 'Please help me turn {1}.',
             'r-yes': 'Yes',
             'r-no': 'No',
             'r-thanks': 'Thank you',
@@ -1347,6 +1402,25 @@
                 { icon: '❄️', text: 'AC / Fan' }, { icon: '🛏️', text: 'Bed' },
                 { icon: '📺', text: 'TV' }
               ]
+            },
+            'm-move-obj-dir': {
+              '1': [
+                { icon: '🛋️', text: 'the pillow' }, { icon: '🛌', text: 'my body' },
+                { icon: '🧠', text: 'my head' }, { icon: '🦵', text: 'my leg' },
+                { icon: '💪', text: 'my arm' }, { icon: '🛏️', text: 'the bed' }
+              ],
+              '2': [
+                { icon: '⬆️', text: 'up' }, { icon: '⬇️', text: 'down' },
+                { icon: '⬅️', text: 'left' }, { icon: '➡️', text: 'right' },
+                { icon: '⏫', text: 'forward' }, { icon: '⏬', text: 'backward' }
+              ]
+            },
+            'm-turn-dir': {
+              '1': [
+                { icon: '⬆️', text: 'up' }, { icon: '⬇️', text: 'down' },
+                { icon: '⬅️', text: 'left' }, { icon: '➡️', text: 'right' },
+                { icon: '⏫', text: 'forward' }, { icon: '⏬', text: 'backward' }
+              ]
             }
           }
         },
@@ -1365,7 +1439,7 @@
           stop: '停止',
           editModeHint: '編輯模式：點按任何字卡以編輯或刪除。',
           optionsBadge: '▸ 選項',
-          categories: { all: '全部', pain: '緊急 / 痛楚', needs: '基本需要', responses: '快速回應', custom: '自訂' },
+          categories: { all: '全部', pain: '緊急 / 痛楚', needs: '基本需要', movement: '移動 / 姿勢', responses: '快速回應', custom: '自訂' },
           subLevel: {
             chooseTitle: '選擇項目',
             stepOf: '第 {step} / {total} 步',
@@ -1388,6 +1462,9 @@
             offlineNote: '提示：如需無網絡使用，請選擇標示 [離線] 嘅語音。',
             pwaInstalled: '已安裝 App',
             pwaInstallBtn: '安裝應用程式',
+            forceUpdateBtn: '強制更新應用程式',
+            forceUpdating: '正在更新...',
+            forceUpdateOffline: '目前處於離線狀態，請連接網絡後再更新。',
             pwaDownloadSw: '下載 sw.js（離線部署用）',
             pwaIosTip: 'iPhone / iPad：點按「分享」→「加入主畫面」，即可作為離線全螢幕 App 使用。',
             pwaSwReady: '離線 Service Worker 已啟用 — 無網絡亦可直接開啟。',
@@ -1462,6 +1539,8 @@
             'n-need-item': '我需要{1}。',
             'n-room-state': '間房太{1}。',
             'n-room-action': '唔該幫我{1}{2}。',
+            'm-move-obj-dir': '唔該幫我將{1}移{2}。',
+            'm-turn-dir': '唔該幫我轉向{1}。',
             'r-yes': '係',
             'r-no': '唔係',
             'r-thanks': '多謝你',
@@ -1501,6 +1580,25 @@
                 { icon: '❄️', text: '冷氣 / 風扇' }, { icon: '🛏️', text: '張病床' },
                 { icon: '📺', text: '電視' }
               ]
+            },
+            'm-move-obj-dir': {
+              '1': [
+                { icon: '🛋️', text: '枕頭' }, { icon: '🛌', text: '我嘅身體' },
+                { icon: '🧠', text: '我個頭' }, { icon: '🦵', text: '我隻腳' },
+                { icon: '💪', text: '我隻手' }, { icon: '🛏️', text: '張病床' }
+              ],
+              '2': [
+                { icon: '⬆️', text: '上啲' }, { icon: '⬇️', text: '落啲' },
+                { icon: '⬅️', text: '左啲' }, { icon: '➡️', text: '右啲' },
+                { icon: '⏫', text: '前啲' }, { icon: '⏬', text: '後啲' }
+              ]
+            },
+            'm-turn-dir': {
+              '1': [
+                { icon: '⬆️', text: '上面' }, { icon: '⬇️', text: '下面' },
+                { icon: '⬅️', text: '左邊' }, { icon: '➡️', text: '右邊' },
+                { icon: '⏫', text: '前面' }, { icon: '⏬', text: '後面' }
+              ]
             }
           }
         },
@@ -1519,7 +1617,7 @@
           stop: '停止',
           editModeHint: '编辑模式：点击任意卡片进行编辑或删除。',
           optionsBadge: '▸ 选项',
-          categories: { all: '全部', pain: '紧急 / 疼痛', needs: '基本需求', responses: '快速回复', custom: '自定义' },
+          categories: { all: '全部', pain: '紧急 / 疼痛', needs: '基本需求', movement: '移动 / 姿势', responses: '快速回复', custom: '自定义' },
           subLevel: {
             chooseTitle: '选择项目',
             stepOf: '第 {step} / {total} 步',
@@ -1542,6 +1640,9 @@
             offlineNote: '提示：无网络使用时，请选择标有 [离线] 的语音。',
             pwaInstalled: '已安装应用',
             pwaInstallBtn: '安装应用',
+            forceUpdateBtn: '强制更新应用',
+            forceUpdating: '正在更新...',
+            forceUpdateOffline: '当前处于离线状态，请连接网络后再更新。',
             pwaDownloadSw: '下载 sw.js（离线部署用）',
             pwaIosTip: 'iPhone / iPad：点击“分享”→“添加到主屏幕”，即可作为离线全屏应用使用。',
             pwaSwReady: '离线 Service Worker 已启用 — 无网络也可直接打开。',
@@ -1616,6 +1717,8 @@
             'n-need-item': '我需要{1}。',
             'n-room-state': '房间太{1}了。',
             'n-room-action': '请帮我{1}{2}。',
+            'm-move-obj-dir': '请帮我把{1}往{2}移。',
+            'm-turn-dir': '请帮我转向{1}。',
             'r-yes': '是',
             'r-no': '不是',
             'r-thanks': '谢谢你',
@@ -1655,6 +1758,25 @@
                 { icon: '❄️', text: '空调 / 风扇' }, { icon: '🛏️', text: '病床' },
                 { icon: '📺', text: '电视' }
               ]
+            },
+            'm-move-obj-dir': {
+              '1': [
+                { icon: '🛋️', text: '枕头' }, { icon: '🛌', text: '我的身体' },
+                { icon: '🧠', text: '我的头' }, { icon: '🦵', text: '我的腿' },
+                { icon: '💪', text: '我的手臂' }, { icon: '🛏️', text: '病床' }
+              ],
+              '2': [
+                { icon: '⬆️', text: '上' }, { icon: '⬇️', text: '下' },
+                { icon: '⬅️', text: '左' }, { icon: '➡️', text: '右' },
+                { icon: '⏫', text: '前' }, { icon: '⏬', text: '后' }
+              ]
+            },
+            'm-turn-dir': {
+              '1': [
+                { icon: '⬆️', text: '上方' }, { icon: '⬇️', text: '下方' },
+                { icon: '⬅️', text: '左边' }, { icon: '➡️', text: '右边' },
+                { icon: '⏫', text: '前面' }, { icon: '⏬', text: '后面' }
+              ]
             }
           }
         },
@@ -1673,7 +1795,7 @@
           stop: 'Detener',
           editModeHint: 'Modo Edición: Toca editar o eliminar en cualquier tarjeta.',
           optionsBadge: '▸ Opciones',
-          categories: { all: 'Todos', pain: 'Urgente / Dolor', needs: 'Necesidades', responses: 'Respuestas', custom: 'Personalizado' },
+          categories: { all: 'Todos', pain: 'Urgente / Dolor', needs: 'Necesidades', movement: 'Movimiento', responses: 'Respuestas', custom: 'Personalizado' },
           subLevel: {
             chooseTitle: 'Elegir Opción',
             stepOf: 'Paso {step} de {total}',
@@ -1696,6 +1818,9 @@
             offlineNote: 'Consejo: Elige una voz marcada [Offline] para usar sin internet.',
             pwaInstalled: 'App Instalada',
             pwaInstallBtn: 'Instalar App',
+            forceUpdateBtn: 'Forzar Actualización',
+            forceUpdating: 'Actualizando...',
+            forceUpdateOffline: 'Estás sin conexión. Conéctate a internet para actualizar.',
             pwaDownloadSw: 'Descargar sw.js (Offline)',
             pwaIosTip: 'iOS / iPadOS: Pulsa Compartir → "Añadir a pantalla de inicio" para usar sin conexión.',
             pwaSwReady: 'Service Worker offline activo — la app abre sin internet.',
@@ -1770,6 +1895,8 @@
             'n-need-item': 'Necesito {1}.',
             'n-room-state': 'La habitación está muy {1}.',
             'n-room-action': 'Por favor, {1} {2}.',
+            'm-move-obj-dir': 'Por favor, mueva {1} hacia {2}.',
+            'm-turn-dir': 'Por favor, ayúdeme a girar hacia {1}.',
             'r-yes': 'Sí',
             'r-no': 'No',
             'r-thanks': 'Gracias',
@@ -1809,6 +1936,25 @@
                 { icon: '❄️', text: 'el aire / ventilador' }, { icon: '🛏️', text: 'la cama' },
                 { icon: '📺', text: 'la TV' }
               ]
+            },
+            'm-move-obj-dir': {
+              '1': [
+                { icon: '🛋️', text: 'la almohada' }, { icon: '🛌', text: 'mi cuerpo' },
+                { icon: '🧠', text: 'mi cabeza' }, { icon: '🦵', text: 'mi pierna' },
+                { icon: '💪', text: 'mi brazo' }, { icon: '🛏️', text: 'la cama' }
+              ],
+              '2': [
+                { icon: '⬆️', text: 'arriba' }, { icon: '⬇️', text: 'abajo' },
+                { icon: '⬅️', text: 'la izquierda' }, { icon: '➡️', text: 'la derecha' },
+                { icon: '⏫', text: 'adelante' }, { icon: '⏬', text: 'atrás' }
+              ]
+            },
+            'm-turn-dir': {
+              '1': [
+                { icon: '⬆️', text: 'arriba' }, { icon: '⬇️', text: 'abajo' },
+                { icon: '⬅️', text: 'la izquierda' }, { icon: '➡️', text: 'la derecha' },
+                { icon: '⏫', text: 'adelante' }, { icon: '⏬', text: 'atrás' }
+              ]
             }
           }
         },
@@ -1827,7 +1973,7 @@
           stop: 'Arrêter',
           editModeHint: 'Mode Édition : Touchez modifier ou supprimer sur une carte.',
           optionsBadge: '▸ Options',
-          categories: { all: 'Tout', pain: 'Urgent / Douleur', needs: 'Besoins', responses: 'Réponses', custom: 'Personnalisé' },
+          categories: { all: 'Tout', pain: 'Urgent / Douleur', needs: 'Besoins', movement: 'Mouvement', responses: 'Réponses', custom: 'Personnalisé' },
           subLevel: {
             chooseTitle: 'Choisir une Option',
             stepOf: 'Étape {step} sur {total}',
@@ -1850,6 +1996,9 @@
             offlineNote: 'Astuce : Choisissez une voix [Offline] pour une utilisation sans internet.',
             pwaInstalled: 'App Installée',
             pwaInstallBtn: "Installer l'App",
+            forceUpdateBtn: 'Forcer la mise à jour',
+            forceUpdating: 'Mise à jour...',
+            forceUpdateOffline: 'Vous êtes hors ligne. Connectez-vous à internet pour mettre à jour.',
             pwaDownloadSw: 'Télécharger sw.js (Hors ligne)',
             pwaIosTip: 'iOS / iPadOS : Touchez Partager → « Sur l’écran d’accueil » pour installer hors ligne.',
             pwaSwReady: 'Service Worker hors ligne actif — fonctionne sans internet.',
@@ -1924,6 +2073,8 @@
             'n-need-item': "J'ai besoin {1}.",
             'n-room-state': 'La chambre est trop {1}.',
             'n-room-action': 'Veuillez {1} {2}.',
+            'm-move-obj-dir': 'Veuillez déplacer {1} vers {2}.',
+            'm-turn-dir': "Veuillez m'aider à me tourner vers {1}.",
             'r-yes': 'Oui',
             'r-no': 'Non',
             'r-thanks': 'Merci',
@@ -1963,6 +2114,25 @@
                 { icon: '❄️', text: 'la clim / ventilateur' }, { icon: '🛏️', text: 'le lit' },
                 { icon: '📺', text: 'la télé' }
               ]
+            },
+            'm-move-obj-dir': {
+              '1': [
+                { icon: '🛋️', text: "l'oreiller" }, { icon: '🛌', text: 'mon corps' },
+                { icon: '🧠', text: 'ma tête' }, { icon: '🦵', text: 'ma jambe' },
+                { icon: '💪', text: 'mon bras' }, { icon: '🛏️', text: 'le lit' }
+              ],
+              '2': [
+                { icon: '⬆️', text: 'le haut' }, { icon: '⬇️', text: 'le bas' },
+                { icon: '⬅️', text: 'la gauche' }, { icon: '➡️', text: 'la droite' },
+                { icon: '⏫', text: "l'avant" }, { icon: '⏬', text: "l'arrière" }
+              ]
+            },
+            'm-turn-dir': {
+              '1': [
+                { icon: '⬆️', text: 'le haut' }, { icon: '⬇️', text: 'le bas' },
+                { icon: '⬅️', text: 'la gauche' }, { icon: '➡️', text: 'la droite' },
+                { icon: '⏫', text: "l'avant" }, { icon: '⏬', text: "l'arrière" }
+              ]
             }
           }
         },
@@ -1981,7 +2151,7 @@
           stop: '停止',
           editModeHint: '編集モード：各カードの編集・削除ができます。',
           optionsBadge: '▸ 選択',
-          categories: { all: 'すべて', pain: '緊急・痛み', needs: '基本の要望', responses: '返事', custom: 'カスタム' },
+          categories: { all: 'すべて', pain: '緊急・痛み', needs: '基本の要望', movement: '移動・体勢', responses: '返事', custom: 'カスタム' },
           subLevel: {
             chooseTitle: '項目を選択',
             stepOf: 'ステップ {step} / {total}',
@@ -2004,6 +2174,9 @@
             offlineNote: 'ヒント：ネットなしで使う場合は [オフライン] の音声を選択してください。',
             pwaInstalled: 'インストール済み',
             pwaInstallBtn: 'アプリをインストール',
+            forceUpdateBtn: 'アプリを強制更新',
+            forceUpdating: '更新中...',
+            forceUpdateOffline: 'オフラインです。更新するにはインターネットに接続してください。',
             pwaDownloadSw: 'sw.js をダウンロード',
             pwaIosTip: 'iOS / iPadOS：共有 →「ホーム画面に追加」でオフラインアプリとして使えます。',
             pwaSwReady: 'オフライン用 Service Worker 有効 — ネットなしでも起動します。',
@@ -2078,6 +2251,8 @@
             'n-need-item': '{1}が必要です。',
             'n-room-state': '部屋が{1}すぎます。',
             'n-room-action': '{2}を{1}ください。',
+            'm-move-obj-dir': '{1}を{2}に動かしてください。',
+            'm-turn-dir': '{1}に向きを変えてください。',
             'r-yes': 'はい',
             'r-no': 'いいえ',
             'r-thanks': 'ありがとうございます',
@@ -2117,6 +2292,25 @@
                 { icon: '❄️', text: 'エアコン' }, { icon: '🛏️', text: 'ベッド' },
                 { icon: '📺', text: 'テレビ' }
               ]
+            },
+            'm-move-obj-dir': {
+              '1': [
+                { icon: '🛋️', text: '枕' }, { icon: '🛌', text: '体' },
+                { icon: '🧠', text: '頭' }, { icon: '🦵', text: '足' },
+                { icon: '💪', text: '腕' }, { icon: '🛏️', text: 'ベッド' }
+              ],
+              '2': [
+                { icon: '⬆️', text: '上' }, { icon: '⬇️', text: '下' },
+                { icon: '⬅️', text: '左' }, { icon: '➡️', text: '右' },
+                { icon: '⏫', text: '前' }, { icon: '⏬', text: '後ろ' }
+              ]
+            },
+            'm-turn-dir': {
+              '1': [
+                { icon: '⬆️', text: '上' }, { icon: '⬇️', text: '下' },
+                { icon: '⬅️', text: '左' }, { icon: '➡️', text: '右' },
+                { icon: '⏫', text: '前' }, { icon: '⏬', text: '後ろ' }
+              ]
             }
           }
         },
@@ -2135,7 +2329,7 @@
           stop: '정지',
           editModeHint: '편집 모드: 카드를 눌러 수정하거나 삭제하세요.',
           optionsBadge: '▸ 선택',
-          categories: { all: '전체', pain: '긴급 / 통증', needs: '기본 요청', responses: '빠른 응답', custom: '사용자 지정' },
+          categories: { all: '전체', pain: '긴급 / 통증', needs: '기본 요청', movement: '이동 / 자세', responses: '빠른 응답', custom: '사용자 지정' },
           subLevel: {
             chooseTitle: '항목 선택',
             stepOf: '{step} / {total} 단계',
@@ -2158,6 +2352,9 @@
             offlineNote: '팁: 인터넷 없이 사용하려면 [오프라인] 표시 음성을 선택하세요.',
             pwaInstalled: '앱 설치됨',
             pwaInstallBtn: '앱 설치',
+            forceUpdateBtn: '앱 강제 업데이트',
+            forceUpdating: '업데이트 중...',
+            forceUpdateOffline: '현재 오프라인 상태입니다. 업데이트하려면 인터넷에 연결하세요.',
             pwaDownloadSw: 'sw.js 다운로드 (오프라인용)',
             pwaIosTip: 'iOS / iPadOS: 공유 → "홈 화면에 추가"를 눌러 오프라인 앱으로 설치하세요.',
             pwaSwReady: '오프라인 Service Worker 활성 — 인터넷 없이도 실행됩니다.',
@@ -2232,6 +2429,8 @@
             'n-need-item': '{1}이(가) 필요해요.',
             'n-room-state': '방이 너무 {1}.',
             'n-room-action': '{2}을(를) {1} 주세요.',
+            'm-move-obj-dir': '{1}을(를) {2} 옮겨 주세요.',
+            'm-turn-dir': '{1} 돌아눕게 도와주세요.',
             'r-yes': '네',
             'r-no': '아니요',
             'r-thanks': '감사합니다',
@@ -2271,12 +2470,31 @@
                 { icon: '❄️', text: '에어컨 / 선풍기' }, { icon: '🛏️', text: '침대' },
                 { icon: '📺', text: 'TV' }
               ]
+            },
+            'm-move-obj-dir': {
+              '1': [
+                { icon: '🛋️', text: '베개' }, { icon: '🛌', text: '제 몸' },
+                { icon: '🧠', text: '제 머리' }, { icon: '🦵', text: '제 다리' },
+                { icon: '💪', text: '제 팔' }, { icon: '🛏️', text: '침대' }
+              ],
+              '2': [
+                { icon: '⬆️', text: '위로' }, { icon: '⬇️', text: '아래로' },
+                { icon: '⬅️', text: '왼쪽으로' }, { icon: '➡️', text: '오른쪽으로' },
+                { icon: '⏫', text: '앞으로' }, { icon: '⏬', text: '뒤로' }
+              ]
+            },
+            'm-turn-dir': {
+              '1': [
+                { icon: '⬆️', text: '위로' }, { icon: '⬇️', text: '아래로' },
+                { icon: '⬅️', text: '왼쪽으로' }, { icon: '➡️', text: '오른쪽으로' },
+                { icon: '⏫', text: '앞으로' }, { icon: '⏬', text: '뒤로' }
+              ]
             }
           }
         }
       };
 
-      // Built-in expression definitions (4 parameterized + 6 direct-speak)
+      // Built-in expression definitions (6 parameterized + 6 direct-speak)
       const DEFAULT_PHRASE_DEFS = [
         { id: 'p-pain-part', icon: '😣', category: 'pain', isDefault: true },
         { id: 'p-breathe', icon: '😮‍💨', category: 'pain', isDefault: true },
@@ -2284,6 +2502,8 @@
         { id: 'n-need-item', icon: '🤲', category: 'needs', isDefault: true },
         { id: 'n-room-state', icon: '🌡️', category: 'needs', isDefault: true },
         { id: 'n-room-action', icon: '⚙️', category: 'needs', isDefault: true },
+        { id: 'm-move-obj-dir', icon: '↕️', category: 'movement', isDefault: true },
+        { id: 'm-turn-dir', icon: '🔄', category: 'movement', isDefault: true },
         { id: 'r-yes', icon: '✅', category: 'responses', isDefault: true },
         { id: 'r-no', icon: '❌', category: 'responses', isDefault: true },
         { id: 'r-thanks', icon: '🙏', category: 'responses', isDefault: true },
@@ -2299,6 +2519,7 @@
       const CATEGORY_STYLES = {
         pain: { card: 'cat-pain', dot: '#f59e0b' },
         needs: { card: 'cat-needs', dot: '#0ea5e9' },
+        movement: { card: 'cat-movement', dot: '#6366f1' },
         responses: { card: 'cat-responses', dot: '#10b981' },
         custom: { card: 'cat-custom', dot: '#8b5cf6' }
       };
@@ -2315,7 +2536,8 @@
       const STORAGE_KEYS = {
         PHRASES: 'carespeak_phrases_v3',
         SETTINGS: 'carespeak_settings_v3',
-        CATEGORIES: 'carespeak_categories_v3'
+        CATEGORIES: 'carespeak_categories_v3',
+        MIGRATED_MOVEMENT: 'carespeak_migrated_movement_v1'
       };
 
       // -----------------------------------------------------------------------
@@ -2433,6 +2655,9 @@
         pwaInstallHint: $('pwaInstallHint'),
         pwaInstallBtn: $('pwaInstallBtn'),
         pwaInstallBtnLabel: $('pwaInstallBtnLabel'),
+        forceUpdateBtn: $('forceUpdateBtn'),
+        forceUpdateBtnLabel: $('forceUpdateBtnLabel'),
+        forceUpdateMsg: $('forceUpdateMsg'),
         downloadSwBtn: $('downloadSwBtn'),
         downloadSwBtnLabel: $('downloadSwBtnLabel'),
         themeColorMeta: $('themeColorMeta'),
@@ -2649,6 +2874,19 @@
             const parsedPhrases = JSON.parse(savedPhrases);
             if (Array.isArray(parsedPhrases) && parsedPhrases.length > 0) {
               phrases = parsedPhrases;
+              // One-time migration: add new default Movement phrases for existing users without overwriting customizations
+              if (!localStorage.getItem(STORAGE_KEYS.MIGRATED_MOVEMENT)) {
+                const movementDefaults = buildDefaultPhrases().filter((p) => p.category === 'movement');
+                let added = false;
+                movementDefaults.forEach((defPhrase) => {
+                  if (!phrases.some((existing) => existing.id === defPhrase.id)) {
+                    phrases.push(defPhrase);
+                    added = true;
+                  }
+                });
+                if (added) savePhrases();
+                localStorage.setItem(STORAGE_KEYS.MIGRATED_MOVEMENT, '1');
+              }
               return;
             }
           }
@@ -2657,62 +2895,10 @@
         }
 
         phrases = buildDefaultPhrases();
-      }
-
-      // -----------------------------------------------------------------------
-      // 6. iOS SILENT-MODE BYPASS & HOSPITAL CALL BELL CHIME
-      // -----------------------------------------------------------------------
-      function encodeMonoWav(samples, sampleRate) {
-        const buffer = new ArrayBuffer(44 + samples.length * 2);
-        const view = new DataView(buffer);
-        const writeStr = (offset, str) => {
-          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-        };
-        writeStr(0, 'RIFF');
-        view.setUint32(4, 36 + samples.length * 2, true);
-        writeStr(8, 'WAVE');
-        writeStr(12, 'fmt ');
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, 1, true);
-        view.setUint32(24, sampleRate, true);
-        view.setUint32(28, sampleRate * 2, true);
-        view.setUint16(32, 2, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, 'data');
-        view.setUint32(40, samples.length * 2, true);
-
-        let offset = 44;
-        for (let i = 0; i < samples.length; i++) {
-          const s = Math.max(-1, Math.min(1, samples[i]));
-          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-          offset += 2;
-        }
-        return new Blob([buffer], { type: 'audio/wav' });
-      }
-
-      function activateIOSPlaybackAudio() {
         try {
-          if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
-            navigator.audioSession.type = 'playback';
-          }
+          localStorage.setItem(STORAGE_KEYS.MIGRATED_MOVEMENT, '1');
         } catch (err) {
-          // Ignore on browsers without AudioSession API
-        }
-
-        try {
-          if (!silentBypassAudio) {
-            const silentBlob = encodeMonoWav(new Float32Array(256), 8000);
-            silentBypassAudio = new Audio(URL.createObjectURL(silentBlob));
-            silentBypassAudio.setAttribute('playsinline', '');
-          }
-          silentBypassAudio.currentTime = 0;
-          const playPromise = silentBypassAudio.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {});
-          }
-        } catch (err) {
-          // Ignore if autoplay blocked
+          // Ignore storage quota errors
         }
       }
 
@@ -3147,6 +3333,12 @@
         el.pwaModeBadge.classList.toggle('hidden', !isStandalone);
 
         el.pwaInstallBtnLabel.textContent = sm.pwaInstallBtn;
+        if (el.forceUpdateBtnLabel && !el.forceUpdateBtn.disabled) {
+          el.forceUpdateBtnLabel.textContent = sm.forceUpdateBtn;
+        }
+        if (el.forceUpdateMsg && isOnline) {
+          el.forceUpdateMsg.classList.add('hidden');
+        }
         el.downloadSwBtnLabel.textContent = sm.pwaDownloadSw;
 
         if (deferredInstallPrompt && !isStandalone) {
@@ -3338,6 +3530,7 @@
           { id: 'all', name: cats.all },
           { id: 'pain', name: cats.pain },
           { id: 'needs', name: cats.needs },
+          { id: 'movement', name: cats.movement },
           { id: 'responses', name: cats.responses },
           { id: 'custom', name: cats.custom },
           ...customCategories.map((c) => ({ id: c.id, name: c.name }))
@@ -3468,6 +3661,7 @@
         const allOptions = [
           { id: 'pain', name: cats.pain, dot: CATEGORY_STYLES.pain.dot, isCustom: false },
           { id: 'needs', name: cats.needs, dot: CATEGORY_STYLES.needs.dot, isCustom: false },
+          { id: 'movement', name: cats.movement, dot: CATEGORY_STYLES.movement.dot, isCustom: false },
           { id: 'responses', name: cats.responses, dot: CATEGORY_STYLES.responses.dot, isCustom: false },
           { id: 'custom', name: cats.custom, dot: CATEGORY_STYLES.custom.dot, isCustom: false },
           ...customCategories.map((c) => ({
@@ -4386,6 +4580,50 @@ self.addEventListener('fetch', (event) => {
         el.downloadSwBtn.addEventListener('click', () => {
           downloadTextFile('sw.js', buildServiceWorkerCode(), 'application/javascript');
         });
+      }
+
+      async function forceUpdateApp() {
+        const sm = t().settingsModal;
+        if (navigator.onLine === false) {
+          if (el.forceUpdateMsg) {
+            el.forceUpdateMsg.textContent = sm.forceUpdateOffline;
+            el.forceUpdateMsg.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (el.forceUpdateMsg) el.forceUpdateMsg.classList.add('hidden');
+        if (el.forceUpdateBtn) el.forceUpdateBtn.disabled = true;
+        if (el.forceUpdateBtnLabel) el.forceUpdateBtnLabel.textContent = sm.forceUpdating;
+
+        try {
+          // 1. Unregister all Service Workers so the next load fetches directly from the server
+          if ('serviceWorker' in navigator) {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(registrations.map((reg) => reg.unregister().catch(() => {})));
+          }
+
+          // 2. Clear all PWA Cache Storage entries (localStorage custom phrases & settings stay untouched)
+          if ('caches' in window) {
+            const cacheKeys = await caches.keys();
+            await Promise.all(cacheKeys.map((key) => caches.delete(key).catch(() => {})));
+          }
+        } catch (err) {
+          console.error('Force update cleanup error:', err);
+        }
+
+        // 3. Reload with a cache-busting timestamp parameter so browser/CDN returns the latest HTML
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('v', String(Date.now()));
+          window.location.replace(url.toString());
+        } catch (err) {
+          window.location.reload();
+        }
+      }
+
+      if (el.forceUpdateBtn) {
+        el.forceUpdateBtn.addEventListener('click', forceUpdateApp);
       }
 
       // -----------------------------------------------------------------------
