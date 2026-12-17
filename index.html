@@ -2902,199 +2902,275 @@
         }
       }
 
-      function getChimeAudioElement() {
-        if (chimeAudio) return chimeAudio;
-        const sampleRate = 22050;
-        const totalDuration = 1.1;
-        const samples = new Float32Array(Math.floor(sampleRate * totalDuration));
-
-        const addTone = (freq, startSec, durSec, volume) => {
-          const startIdx = Math.floor(startSec * sampleRate);
-          const count = Math.floor(durSec * sampleRate);
-          for (let i = 0; i < count; i++) {
-            const idx = startIdx + i;
-            if (idx >= samples.length) break;
-            const tSec = i / sampleRate;
-            const attack = Math.min(1, tSec / 0.02);
-            const decay = Math.exp(-5.5 * (tSec / durSec));
-            const env = attack * decay;
-            const fundamental = Math.sin(2 * Math.PI * freq * tSec);
-            const overtone = Math.sin(2 * Math.PI * freq * 2 * tSec) * 0.18;
-            samples[idx] += (fundamental + overtone) * volume * env;
+      // -----------------------------------------------------------------------
+      // 6. AUDIO CHIME & iOS SILENT-MODE PLAYBACK HELPER (100% OFFLINE)
+      // -----------------------------------------------------------------------
+      function encodeMonoWav(samples, sampleRate) {
+        const buffer = new ArrayBuffer(44 + samples.length * 2);
+        const view = new DataView(buffer);
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
           }
         };
 
-        addTone(659.25, 0.0, 0.55, 0.5);   // E5
-        addTone(523.25, 0.28, 0.75, 0.5);  // C5
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + samples.length * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, 1, true); // Mono
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, samples.length * 2, true);
 
-        const wavBlob = encodeMonoWav(samples, sampleRate);
-        chimeAudio = new Audio(URL.createObjectURL(wavBlob));
-        chimeAudio.setAttribute('playsinline', '');
-        return chimeAudio;
+        let offset = 44;
+        for (let i = 0; i < samples.length; i++, offset += 2) {
+          const s = Math.max(-1, Math.min(1, samples[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        }
+        return new Blob([view], { type: 'audio/wav' });
       }
 
-      function playNurseBellChimeWebAudioFallback() {
+      function activateIOSPlaybackAudio() {
         try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-
-          const now = audioCtx.currentTime;
-          const playTone = (freq, startTime, duration, volume) => {
-            const osc1 = audioCtx.createOscillator();
-            const osc2 = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            const overtoneGain = audioCtx.createGain();
-
-            osc1.type = 'sine';
-            osc1.frequency.setValueAtTime(freq, startTime);
-            osc2.type = 'triangle';
-            osc2.frequency.setValueAtTime(freq * 2, startTime);
-            overtoneGain.gain.setValueAtTime(0.18, startTime);
-
-            gain.gain.setValueAtTime(0.001, startTime);
-            gain.gain.linearRampToValueAtTime(volume, startTime + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
-
-            osc1.connect(gain);
-            osc2.connect(overtoneGain);
-            overtoneGain.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc1.start(startTime);
-            osc2.start(startTime);
-            osc1.stop(startTime + duration + 0.05);
-            osc2.stop(startTime + duration + 0.05);
-          };
-
-          playTone(659.25, now, 0.55, 0.45);        // E5
-          playTone(523.25, now + 0.28, 0.75, 0.45); // C5
+          if ('audioSession' in navigator && navigator.audioSession) {
+            navigator.audioSession.type = 'playback';
+          }
         } catch (err) {
-          console.error('Chime error:', err);
+          // Ignore if unsupported
+        }
+
+        try {
+          if (!silentBypassAudio) {
+            const silentSamples = new Float32Array(2205); // ~0.1s silence at 22.05kHz
+            const wavBlob = encodeMonoWav(silentSamples, 22050);
+            silentBypassAudio = new Audio(URL.createObjectURL(wavBlob));
+            silentBypassAudio.setAttribute('playsinline', '');
+          }
+          silentBypassAudio.currentTime = 0;
+          const p = silentBypassAudio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {});
+          }
+        } catch (err) {
+          // Ignore playback unlock errors
+        }
+      }
+
+      function getChimeAudioElement() {
+        if (chimeAudio) return chimeAudio;
+        try {
+          const sampleRate = 22050;
+          const duration = 0.72;
+          const totalSamples = Math.floor(sampleRate * duration);
+          const samples = new Float32Array(totalSamples);
+
+          // Two-tone hospital call bell: E5 (659.25 Hz) -> C5 (523.25 Hz)
+          const note1End = Math.floor(sampleRate * 0.24);
+          for (let i = 0; i < totalSamples; i++) {
+            const tSec = i / sampleRate;
+            if (i < note1End) {
+              const env = Math.min(1, i / (sampleRate * 0.01)) * Math.exp(-tSec * 7.5);
+              samples[i] = 0.45 * env * Math.sin(2 * Math.PI * 659.25 * tSec);
+            } else {
+              const t2 = (i - note1End) / sampleRate;
+              const env = Math.min(1, t2 / 0.01) * Math.exp(-t2 * 5.0);
+              samples[i] = 0.45 * env * Math.sin(2 * Math.PI * 523.25 * t2);
+            }
+          }
+
+          const wavBlob = encodeMonoWav(samples, sampleRate);
+          chimeAudio = new Audio(URL.createObjectURL(wavBlob));
+          chimeAudio.setAttribute('playsinline', '');
+          return chimeAudio;
+        } catch (err) {
+          console.error('Failed to build chime WAV:', err);
+          return null;
         }
       }
 
       function playNurseBellChime() {
         activateIOSPlaybackAudio();
+
+        // Primary: HTML5 <audio> playback (uses media channel to bypass iOS Silent Mode)
         try {
           const audio = getChimeAudioElement();
-          audio.currentTime = 0;
-          const playPromise = audio.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => playNurseBellChimeWebAudioFallback());
+          if (audio) {
+            audio.currentTime = 0;
+            const playPromise = audio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => playWebAudioBellFallback());
+            }
+            return;
           }
         } catch (err) {
-          playNurseBellChimeWebAudioFallback();
+          // Fall through to Web Audio API
+        }
+
+        playWebAudioBellFallback();
+      }
+
+      function playWebAudioBellFallback() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const playTone = (freq, start, dur) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.32, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + dur);
+          };
+
+          playTone(659.25, now, 0.25);
+          playTone(523.25, now + 0.24, 0.45);
+        } catch (err) {
+          console.error('Web Audio bell fallback failed:', err);
         }
       }
 
       // -----------------------------------------------------------------------
-      // 7. WEB SPEECH API — MULTI-LANGUAGE TTS & VOICE MATCHING
+      // 7. SPEECH SYNTHESIS (TTS), VOICE SELECTION & CALL NURSE
       // -----------------------------------------------------------------------
-      function voiceMatchesLang(voice, langCode) {
-        if (!voice || !voice.lang) return false;
-        const vLang = voice.lang.toLowerCase().replace('_', '-');
-        const target = langCode.toLowerCase();
-        if (vLang === target) return true;
-        if (target.startsWith('zh-')) {
-          return vLang === target ||
-            (target === 'zh-hk' && (vLang.includes('hk') || vLang.includes('yue'))) ||
-            (target === 'zh-cn' && (vLang.includes('cn') || vLang.includes('zh-hans')));
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          availableVoices = window.speechSynthesis.getVoices() || [];
+          populateVoiceSelect();
+        } catch (err) {
+          console.error('Failed to load voices:', err);
         }
-        return vLang.startsWith(target.split('-')[0]);
-      }
-
-      function getBestVoiceForLang(langCode) {
-        if (!availableVoices.length) return null;
-        const exact = availableVoices.find((v) => v.lang.toLowerCase().replace('_', '-') === langCode.toLowerCase());
-        if (exact) return exact;
-        return availableVoices.find((v) => voiceMatchesLang(v, langCode)) || null;
       }
 
       function populateVoiceSelect() {
-        const tr = t().settingsModal;
+        if (!el.voiceSelect) return;
+        const sm = t().settingsModal;
+        const targetLang = settings.language.toLowerCase();
+        const targetPrefix = targetLang.split('-')[0];
+
+        const matched = [];
+        const others = [];
+
+        availableVoices.forEach((v) => {
+          const vLang = (v.lang || '').toLowerCase();
+          if (vLang === targetLang || vLang.startsWith(targetPrefix + '-') || vLang === targetPrefix) {
+            matched.push(v);
+          } else {
+            others.push(v);
+          }
+        });
+
+        // Sort matched voices: exact locale first, then offline/local voices first
+        matched.sort((a, b) => {
+          const aExact = (a.lang || '').toLowerCase() === targetLang ? 1 : 0;
+          const bExact = (b.lang || '').toLowerCase() === targetLang ? 1 : 0;
+          if (aExact !== bExact) return bExact - aExact;
+          const aLocal = a.localService ? 1 : 0;
+          const bLocal = b.localService ? 1 : 0;
+          return bLocal - aLocal;
+        });
+
         el.voiceSelect.innerHTML = '';
 
-        const autoOpt = document.createElement('option');
-        autoOpt.value = '';
-        autoOpt.textContent = tr.defaultVoice;
-        el.voiceSelect.appendChild(autoOpt);
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = sm.defaultVoice;
+        el.voiceSelect.appendChild(defaultOpt);
 
-        if (!availableVoices.length) {
-          el.voiceHint.textContent = tr.voiceHintNone;
-          return;
-        }
-
-        const sortLocalFirst = (a, b) => {
-          if (a.localService !== b.localService) return a.localService ? -1 : 1;
-          return a.name.localeCompare(b.name);
-        };
-
-        const matched = availableVoices.filter((v) => voiceMatchesLang(v, settings.language)).sort(sortLocalFirst);
-        const others = availableVoices.filter((v) => !voiceMatchesLang(v, settings.language)).sort(sortLocalFirst);
-
-        const formatVoiceLabel = (voice, starred) => {
-          const tag = voice.localService ? `[${tr.offlineTag}]` : `[${tr.onlineTag}]`;
-          return `${starred ? '★ ' : ''}${tag} ${voice.name} (${voice.lang})`;
-        };
-
-        if (matched.length > 0) {
-          el.voiceHint.textContent = tr.voiceHintMatched;
-          matched.forEach((voice) => {
+        const appendVoices = (list) => {
+          list.forEach((v) => {
             const opt = document.createElement('option');
-            opt.value = voice.voiceURI;
-            opt.textContent = formatVoiceLabel(voice, true);
-            if (voice.voiceURI === settings.voiceURI) opt.selected = true;
+            opt.value = v.voiceURI;
+            const tag = v.localService ? `[${sm.offlineTag}]` : `[${sm.onlineTag}]`;
+            opt.textContent = `${tag} ${v.name} (${v.lang})`;
             el.voiceSelect.appendChild(opt);
           });
+        };
+
+        appendVoices(matched);
+        if (others.length > 0 && matched.length > 0) {
+          const divider = document.createElement('option');
+          divider.disabled = true;
+          divider.textContent = '──────────────';
+          el.voiceSelect.appendChild(divider);
+        }
+        appendVoices(others);
+
+        // Restore saved selection if still available
+        if (settings.voiceURI && availableVoices.some((v) => v.voiceURI === settings.voiceURI)) {
+          el.voiceSelect.value = settings.voiceURI;
         } else {
-          el.voiceHint.textContent = tr.voiceHintNone;
+          el.voiceSelect.value = '';
         }
 
-        others.forEach((voice) => {
-          const opt = document.createElement('option');
-          opt.value = voice.voiceURI;
-          opt.textContent = formatVoiceLabel(voice, false);
-          if (voice.voiceURI === settings.voiceURI) opt.selected = true;
-          el.voiceSelect.appendChild(opt);
-        });
+        if (el.voiceHint) {
+          el.voiceHint.textContent = matched.length > 0 ? sm.voiceHintMatched : sm.voiceHintNone;
+        }
       }
 
-      function loadVoices() {
-        if (!('speechSynthesis' in window)) return;
-        const voices = window.speechSynthesis.getVoices();
-        if (!voices || !voices.length) return;
-        availableVoices = voices.slice().sort((a, b) => a.name.localeCompare(b.name));
-        populateVoiceSelect();
+      function resolvePreferredVoice() {
+        if (!availableVoices.length && 'speechSynthesis' in window) {
+          availableVoices = window.speechSynthesis.getVoices() || [];
+        }
+        if (settings.voiceURI) {
+          const exactSaved = availableVoices.find((v) => v.voiceURI === settings.voiceURI);
+          if (exactSaved) return exactSaved;
+        }
+
+        const targetLang = settings.language.toLowerCase();
+        const targetPrefix = targetLang.split('-')[0];
+
+        // Prefer exact locale + offline, then exact locale, then language prefix + offline, then language prefix
+        return (
+          availableVoices.find((v) => (v.lang || '').toLowerCase() === targetLang && v.localService) ||
+          availableVoices.find((v) => (v.lang || '').toLowerCase() === targetLang) ||
+          availableVoices.find((v) => (v.lang || '').toLowerCase().startsWith(targetPrefix) && v.localService) ||
+          availableVoices.find((v) => (v.lang || '').toLowerCase().startsWith(targetPrefix)) ||
+          null
+        );
       }
 
       function stopSpeaking() {
         speechRequestId += 1;
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (err) {
+          // Ignore cancel errors
         }
         activeSpeakingId = null;
         el.nowSpeakingBanner.classList.add('hidden');
         updateSpeakingHighlight();
       }
 
-      function speakPhrase(spokenText, displayText, icon, cardId) {
-        const currentReqId = ++speechRequestId;
-        activateIOSPlaybackAudio();
+      function speakPhrase(spokenText, displayText, icon = '🔊', cardId = null) {
+        const textToSpeak = String(spokenText || '').trim();
+        if (!textToSpeak) return;
 
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
+        speechRequestId += 1;
+        const currentReqId = speechRequestId;
 
-        if (cardId) {
-          activeSpeakingId = cardId;
-          el.nowSpeakingIcon.textContent = icon || '🔊';
-          el.nowSpeakingText.textContent = displayText || spokenText;
-          el.nowSpeakingBanner.classList.remove('hidden');
-          updateSpeakingHighlight();
-        }
+        activeSpeakingId = cardId;
+        el.nowSpeakingIcon.textContent = icon || '🔊';
+        el.nowSpeakingText.textContent = displayText || textToSpeak;
+        el.nowSpeakingBanner.classList.remove('hidden');
+        updateSpeakingHighlight();
 
         const finishSpeaking = () => {
           if (currentReqId !== speechRequestId) return;
@@ -3103,32 +3179,32 @@
           updateSpeakingHighlight();
         };
 
+        activateIOSPlaybackAudio();
+
         if (!('speechSynthesis' in window)) {
           setTimeout(finishSpeaking, 2200);
           return;
         }
 
         try {
-          const utterance = new SpeechSynthesisUtterance(spokenText);
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(textToSpeak);
           utterance.lang = settings.language;
-          utterance.rate = settings.rate;
+          utterance.rate = settings.rate || 1.0;
           utterance.pitch = settings.pitch || 1.0;
-          utterance.volume = 1.0;
 
-          let chosenVoice = null;
-          if (settings.voiceURI) {
-            chosenVoice = availableVoices.find((v) => v.voiceURI === settings.voiceURI);
-          }
-          if (!chosenVoice) {
-            chosenVoice = getBestVoiceForLang(settings.language);
-          }
+          const chosenVoice = resolvePreferredVoice();
           if (chosenVoice) {
             utterance.voice = chosenVoice;
+            utterance.lang = chosenVoice.lang || settings.language;
           }
 
           utterance.onend = finishSpeaking;
           utterance.onerror = finishSpeaking;
 
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
           window.speechSynthesis.speak(utterance);
         } catch (err) {
           console.error('Speech synthesis error:', err);
