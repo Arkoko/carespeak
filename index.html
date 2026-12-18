@@ -553,16 +553,18 @@
     }
     .phrase-card-btn:active { transform: scale(0.98); }
 
-    .cat-pain { background: rgba(255, 251, 235, 0.95); border-color: rgba(252, 211, 77, 0.9); }
-    .cat-needs { background: rgba(240, 249, 255, 0.95); border-color: rgba(125, 211, 252, 0.9); }
-    .cat-movement { background: rgba(238, 242, 255, 0.95); border-color: rgba(165, 180, 252, 0.9); }
-    .cat-responses { background: rgba(236, 253, 245, 0.95); border-color: rgba(110, 231, 183, 0.9); }
+    .cat-iam { background: rgba(255, 251, 235, 0.95); border-color: rgba(252, 211, 77, 0.9); }
+    .cat-iwant { background: rgba(240, 249, 255, 0.95); border-color: rgba(125, 211, 252, 0.9); }
+    .cat-isee { background: rgba(253, 242, 248, 0.95); border-color: rgba(249, 168, 212, 0.9); }
+    .cat-ineed { background: rgba(238, 242, 255, 0.95); border-color: rgba(165, 180, 252, 0.9); }
+    .cat-quick { background: rgba(236, 253, 245, 0.95); border-color: rgba(110, 231, 183, 0.9); }
     .cat-custom { background: rgba(245, 243, 255, 0.95); border-color: rgba(196, 181, 253, 0.9); }
 
-    html.dark .cat-pain { background: rgba(69, 26, 3, 0.38); border-color: rgba(180, 83, 9, 0.7); }
-    html.dark .cat-needs { background: rgba(8, 47, 73, 0.38); border-color: rgba(3, 105, 161, 0.7); }
-    html.dark .cat-movement { background: rgba(30, 27, 75, 0.42); border-color: rgba(99, 102, 241, 0.7); }
-    html.dark .cat-responses { background: rgba(2, 44, 34, 0.38); border-color: rgba(4, 120, 87, 0.7); }
+    html.dark .cat-iam { background: rgba(69, 26, 3, 0.38); border-color: rgba(180, 83, 9, 0.7); }
+    html.dark .cat-iwant { background: rgba(8, 47, 73, 0.38); border-color: rgba(3, 105, 161, 0.7); }
+    html.dark .cat-isee { background: rgba(80, 7, 36, 0.38); border-color: rgba(219, 39, 119, 0.7); }
+    html.dark .cat-ineed { background: rgba(30, 27, 75, 0.42); border-color: rgba(99, 102, 241, 0.7); }
+    html.dark .cat-quick { background: rgba(2, 44, 34, 0.38); border-color: rgba(4, 120, 87, 0.7); }
     html.dark .cat-custom { background: rgba(46, 16, 101, 0.38); border-color: rgba(109, 40, 217, 0.7); }
 
     /* Custom User Category Card Colors */
@@ -1703,7 +1705,7 @@
           optionsBadge: '▸ Options',
           frequentEmpty: 'Tap any button to speak — your top 10 most used phrases (with selected options) will appear here automatically.',
           frequentRemove: 'Remove from Frequent',
-          categories: { all: 'All', frequent: '★ Frequent', pain: 'Urgent / Pain', needs: 'Basic Needs', movement: 'Movement', responses: 'Quick Responses', custom: 'Custom' },
+          categories: { all: 'All', frequent: '★ Frequent', iam: 'I AM...', iwant: 'I WANT...', isee: 'I WANT TO SEE...', ineed: 'I NEED...', quick: 'Quick Controls & Social', custom: 'Custom' },
           subLevel: {
             chooseTitle: 'Choose Option',
             stepOf: 'Step {step} of {total}',
@@ -1818,71 +1820,114 @@
             confirm: 'Confirm'
           },
           phrases: {
-            'p-pain-part': 'My {1} is painful.',
-            'p-breathe': "I can't breathe well",
-            'p-dizzy': 'I feel dizzy / nauseous',
-            'n-need-item': 'I need {1}.',
-            'n-room-state': 'The room is too {1}.',
-            'n-room-action': 'Please {1} the {2}.',
-            'm-move-obj-dir': 'Please move {1} {2}.',
-            'm-turn-dir': 'Please help me turn {1}.',
-            'r-yes': 'Yes',
-            'r-no': 'No',
-            'r-thanks': 'Thank you',
-            'r-wait': 'Please wait a moment'
+            // I AM...
+            'iam-sob': 'I am short of breath',
+            'iam-pain': 'I am in pain ({1}).',
+            'iam-choking': 'I am choking',
+            'iam-nauseous': 'I am feeling sick / nauseous',
+            'iam-dizzy': 'I am dizzy / lightheaded',
+            'iam-cant-move': "I can't move",
+            'iam-hungry-thirsty': 'I am {1}.',
+            'iam-hot-cold': 'I am {1}.',
+            'iam-tired': 'I am tired',
+            'iam-emotion': 'I am feeling {1}.',
+            // I WANT...
+            'iwant-suction': 'I want to be suctioned',
+            'iwant-lip': 'I want my lips moistened',
+            'iwant-water-ice': 'I want {1}.',
+            'iwant-position': 'I want {1}.',
+            'iwant-bed-head': 'I want the head of the bed {1}.',
+            'iwant-lights': 'I want the lights {1}.',
+            'iwant-quiet': 'I want it quiet',
+            'iwant-tv': 'I want the TV / remote',
+            'iwant-call-light': 'I want the call light / call button',
+            'iwant-sleep': 'I want to sleep',
+            'iwant-comfort': 'I want to be comforted',
+            'iwant-home': 'I want to go home',
+            'iwant-pray': 'I want to pray',
+            // I WANT TO SEE...
+            'isee-doctor': 'I want to see the Doctor',
+            'isee-nurse': 'I want to see the Nurse',
+            'isee-family': 'I want to see my Family',
+            'isee-chaplain': 'I want to see the Chaplain / spiritual care',
+            // I NEED...
+            'ineed-suction': 'I need suction',
+            'ineed-pain-med': 'I need pain medicine',
+            'ineed-wash-face': 'I need to wash / wipe my face',
+            'ineed-cool-cloth': 'I need a cool cloth',
+            'ineed-blow-nose': 'I need to blow my nose',
+            'ineed-glasses': 'I need my glasses',
+            'ineed-hearing-aid': 'I need my hearing aid',
+            'ineed-dentures': 'I need my dentures',
+            'ineed-pen-paper': 'I need pen and paper',
+            'ineed-phone': 'I need my phone',
+            'ineed-blanket': 'I need an extra blanket',
+            'ineed-pillow': 'I need a pillow',
+            'ineed-socks': 'I need socks',
+            // Quick Controls & Social
+            'q-yes': 'Yes',
+            'q-no': 'No',
+            'q-stop': 'Stop',
+            'q-wait': 'Wait for me to finish',
+            'q-misunderstood': 'You misunderstood',
+            'q-dont-understand': "I don't understand",
+            'q-speak-slowly': 'Speak slowly please',
+            'q-thanks': 'Thank you',
+            'q-love': 'I love you',
+            'q-hold-hand': 'Hold my hand',
+            'q-stay-talk': 'Stay / talk with me',
+            'q-come-later': 'Come back later'
           },
           paramOptions: {
-            'p-pain-part': {
+            'iam-pain': {
               '1': [
-                { icon: '🧠', text: 'Head' }, { icon: '❤️', text: 'Chest' },
-                { icon: '🤢', text: 'Stomach' }, { icon: '🦴', text: 'Back' },
-                { icon: '💪', text: 'Arm' }, { icon: '🦵', text: 'Leg' },
-                { icon: '🗣️', text: 'Throat' }
+                { icon: '🧠', text: 'Head / Face' }, { icon: '🗣️', text: 'Throat / Neck' },
+                { icon: '❤️', text: 'Chest' }, { icon: '🤢', text: 'Stomach' },
+                { icon: '🦴', text: 'Back / Waist' }, { icon: '💪', text: 'Arm' },
+                { icon: '🦵', text: 'Leg' }, { icon: '🩹', text: 'Wound site' },
+                { icon: '🧍', text: 'Whole body' }
               ]
             },
-            'n-need-item': {
+            'iam-hungry-thirsty': {
               '1': [
-                { icon: '💧', text: 'Water' }, { icon: '🛏️', text: 'Blanket' },
-                { icon: '🚽', text: 'Toilet' }, { icon: '💊', text: 'Medication' },
-                { icon: '🛋️', text: 'Pillow' }, { icon: '🧻', text: 'Tissues' }
+                { icon: '🍽️', text: 'hungry' },
+                { icon: '💧', text: 'thirsty' }
               ]
             },
-            'n-room-state': {
+            'iam-hot-cold': {
               '1': [
-                { icon: '🥵', text: 'Hot' }, { icon: '🥶', text: 'Cold' },
-                { icon: '☀️', text: 'Bright' }, { icon: '🌙', text: 'Dark' },
-                { icon: '🔊', text: 'Noisy' }
+                { icon: '🥵', text: 'hot' },
+                { icon: '🥶', text: 'cold' }
               ]
             },
-            'n-room-action': {
+            'iam-emotion': {
               '1': [
-                { icon: '🔓', text: 'Open' }, { icon: '🔒', text: 'Close' },
-                { icon: '💡', text: 'Turn on' }, { icon: '⭕', text: 'Turn off' },
-                { icon: '⚙️', text: 'Adjust' }
-              ],
-              '2': [
-                { icon: '💡', text: 'Light' }, { icon: '🪟', text: 'Curtain' },
-                { icon: '❄️', text: 'AC / Fan' }, { icon: '🛏️', text: 'Bed' },
-                { icon: '📺', text: 'TV' }
+                { icon: '😨', text: 'afraid' }, { icon: '😰', text: 'anxious' },
+                { icon: '😠', text: 'angry' }, { icon: '😤', text: 'frustrated' },
+                { icon: '😢', text: 'sad' }
               ]
             },
-            'm-move-obj-dir': {
+            'iwant-water-ice': {
               '1': [
-                { icon: '🛋️', text: 'the pillow' }, { icon: '🛌', text: 'my body' },
-                { icon: '🧠', text: 'my head' }, { icon: '🦵', text: 'my leg' },
-                { icon: '💪', text: 'my arm' }, { icon: '🛏️', text: 'the bed' }
-              ],
-              '2': [
-                { icon: '⬆️', text: 'up' }, { icon: '⬇️', text: 'down' },
-                { icon: '⬅️', text: 'left' }, { icon: '➡️', text: 'right' },
-                { icon: '⏫', text: 'forward' }, { icon: '⏬', text: 'backward' }
+                { icon: '💧', text: 'water' },
+                { icon: '🧊', text: 'ice' }
               ]
             },
-            'm-turn-dir': {
+            'iwant-position': {
               '1': [
-                { icon: '⬆️', text: 'up' }, { icon: '⬇️', text: 'down' },
-                { icon: '⬅️', text: 'left' }, { icon: '➡️', text: 'right' },
-                { icon: '⏫', text: 'forward' }, { icon: '⏬', text: 'backward' }
+                { icon: '🪑', text: 'to sit up' }, { icon: '🛌', text: 'to lie down' },
+                { icon: '⬅️', text: 'to turn left' }, { icon: '➡️', text: 'to turn right' },
+                { icon: '🚶', text: 'to get out of bed' }
+              ]
+            },
+            'iwant-bed-head': {
+              '1': [
+                { icon: '⬆️', text: 'up' }, { icon: '⬇️', text: 'down' }
+              ]
+            },
+            'iwant-lights': {
+              '1': [
+                { icon: '💡', text: 'on' }, { icon: '🌙', text: 'off' }
               ]
             }
           }
@@ -1908,7 +1953,7 @@
           optionsBadge: '▸ 選項',
           frequentEmpty: '點按任何按鈕發聲後，你最常用嘅前 10 個語句（連同所選項目）會自動顯示喺度。',
           frequentRemove: '從常用移除',
-          categories: { all: '全部', frequent: '★ 常用', pain: '緊急 / 痛楚', needs: '基本需要', movement: '移動 / 姿勢', responses: '快速回應', custom: '自訂' },
+          categories: { all: '全部', frequent: '★ 常用', iam: '我感到...', iwant: '我想...', isee: '我想見...', ineed: '我需要...', quick: '快速控制與交流', custom: '自訂' },
           subLevel: {
             chooseTitle: '選擇項目',
             stepOf: '第 {step} / {total} 步',
@@ -2023,71 +2068,114 @@
             confirm: '確定'
           },
           phrases: {
-            'p-pain-part': '我{1}好痛。',
-            'p-breathe': '我呼吸唔順暢',
-            'p-dizzy': '我頭暈 / 想嘔',
-            'n-need-item': '我需要{1}。',
-            'n-room-state': '間房太{1}。',
-            'n-room-action': '唔該幫我{1}{2}。',
-            'm-move-obj-dir': '唔該幫我將{1}移{2}。',
-            'm-turn-dir': '唔該幫我轉向{1}。',
-            'r-yes': '係',
-            'r-no': '唔係',
-            'r-thanks': '多謝你',
-            'r-wait': '請等一等'
+            // I AM...
+            'iam-sob': '我氣促 / 抖唔到氣',
+            'iam-pain': '我{1}好痛。',
+            'iam-choking': '我哽親 / 嗆到',
+            'iam-nauseous': '我覺得唔舒服 / 想嘔',
+            'iam-dizzy': '我頭暈',
+            'iam-cant-move': '我郁唔到',
+            'iam-hungry-thirsty': '我覺得{1}。',
+            'iam-hot-cold': '我覺得{1}。',
+            'iam-tired': '我好攰',
+            'iam-emotion': '我覺得{1}。',
+            // I WANT...
+            'iwant-suction': '我想抽痰',
+            'iwant-lip': '我想濕唇',
+            'iwant-water-ice': '我想飲{1}。',
+            'iwant-position': '我想{1}。',
+            'iwant-bed-head': '我想將床頭調{1}。',
+            'iwant-lights': '我想{1}燈。',
+            'iwant-quiet': '我想安靜啲',
+            'iwant-tv': '我想睇電視 / 要遙控器',
+            'iwant-call-light': '我想要呼叫鈴 / 呼叫掣',
+            'iwant-sleep': '我想瞓覺',
+            'iwant-comfort': '我想有人安慰我',
+            'iwant-home': '我想返屋企',
+            'iwant-pray': '我想祈禱',
+            // I WANT TO SEE...
+            'isee-doctor': '我想見醫生',
+            'isee-nurse': '我想見護士',
+            'isee-family': '我想見家人',
+            'isee-chaplain': '我想見院牧 / 心靈關顧員',
+            // I NEED...
+            'ineed-suction': '我需要抽痰',
+            'ineed-pain-med': '我需要止痛藥',
+            'ineed-wash-face': '我需要洗面 / 抹面',
+            'ineed-cool-cloth': '我需要凍毛巾',
+            'ineed-blow-nose': '我需要擤鼻涕',
+            'ineed-glasses': '我需要眼鏡',
+            'ineed-hearing-aid': '我需要助聽器',
+            'ineed-dentures': '我需要假牙',
+            'ineed-pen-paper': '我需要紙同筆',
+            'ineed-phone': '我需要電話',
+            'ineed-blanket': '我需要多一張被',
+            'ineed-pillow': '我需要枕頭',
+            'ineed-socks': '我需要襪',
+            // Quick Controls & Social
+            'q-yes': '係 / 對 / 好',
+            'q-no': '唔係 / 唔對 / 唔要',
+            'q-stop': '停一停',
+            'q-wait': '請等我講完',
+            'q-misunderstood': '你誤會咗我嘅意思',
+            'q-dont-understand': '我唔明白',
+            'q-speak-slowly': '唔該講慢啲',
+            'q-thanks': '多謝 / 辛苦晒',
+            'q-love': '我愛你',
+            'q-hold-hand': '拖住我隻手',
+            'q-stay-talk': '留低陪我 / 同我傾偈',
+            'q-come-later': '遲啲再嚟'
           },
           paramOptions: {
-            'p-pain-part': {
+            'iam-pain': {
               '1': [
-                { icon: '🧠', text: '個頭' }, { icon: '❤️', text: '心口' },
-                { icon: '🤢', text: '個肚' }, { icon: '🦴', text: '條腰/背脊' },
-                { icon: '💪', text: '隻手' }, { icon: '🦵', text: '隻腳' },
-                { icon: '🗣️', text: '喉嚨' }
+                { icon: '🧠', text: '頭部 / 臉' }, { icon: '🗣️', text: '喉嚨 / 頸' },
+                { icon: '❤️', text: '胸口 / 心口' }, { icon: '🤢', text: '胃 / 肚' },
+                { icon: '🦴', text: '背部 / 腰' }, { icon: '💪', text: '隻手' },
+                { icon: '🦵', text: '隻腳' }, { icon: '🩹', text: '傷口位置' },
+                { icon: '🧍', text: '全身' }
               ]
             },
-            'n-need-item': {
+            'iam-hungry-thirsty': {
               '1': [
-                { icon: '💧', text: '飲水' }, { icon: '🛏️', text: '被單' },
-                { icon: '🚽', text: '去廁所' }, { icon: '💊', text: '食藥' },
-                { icon: '🛋️', text: '枕頭' }, { icon: '🧻', text: '紙巾' }
+                { icon: '🍽️', text: '肚餓' },
+                { icon: '💧', text: '口渴' }
               ]
             },
-            'n-room-state': {
+            'iam-hot-cold': {
               '1': [
-                { icon: '🥵', text: '熱' }, { icon: '🥶', text: '凍' },
-                { icon: '☀️', text: '光' }, { icon: '🌙', text: '暗' },
-                { icon: '🔊', text: '嘈' }
+                { icon: '🥵', text: '好熱' },
+                { icon: '🥶', text: '好凍' }
               ]
             },
-            'n-room-action': {
+            'iam-emotion': {
               '1': [
-                { icon: '🔓', text: '打開' }, { icon: '🔒', text: '關上' },
-                { icon: '💡', text: '開著' }, { icon: '⭕', text: '熄咗' },
-                { icon: '⚙️', text: '調校' }
-              ],
-              '2': [
-                { icon: '💡', text: '盞燈' }, { icon: '🪟', text: '窗簾' },
-                { icon: '❄️', text: '冷氣 / 風扇' }, { icon: '🛏️', text: '張病床' },
-                { icon: '📺', text: '電視' }
+                { icon: '😨', text: '好驚' }, { icon: '😰', text: '好焦慮' },
+                { icon: '😠', text: '好嬲' }, { icon: '😤', text: '好沮喪' },
+                { icon: '😢', text: '唔開心' }
               ]
             },
-            'm-move-obj-dir': {
+            'iwant-water-ice': {
               '1': [
-                { icon: '🛋️', text: '枕頭' }, { icon: '🛌', text: '我嘅身體' },
-                { icon: '🧠', text: '我個頭' }, { icon: '🦵', text: '我隻腳' },
-                { icon: '💪', text: '我隻手' }, { icon: '🛏️', text: '張病床' }
-              ],
-              '2': [
-                { icon: '⬆️', text: '上啲' }, { icon: '⬇️', text: '落啲' },
-                { icon: '⬅️', text: '左啲' }, { icon: '➡️', text: '右啲' },
-                { icon: '⏫', text: '前啲' }, { icon: '⏬', text: '後啲' }
+                { icon: '💧', text: '水' },
+                { icon: '🧊', text: '冰粒' }
               ]
             },
-            'm-turn-dir': {
+            'iwant-position': {
               '1': [
-                { icon: '⬆️', text: '上面' }, { icon: '⬇️', text: '下面' },
-                { icon: '⬅️', text: '左邊' }, { icon: '➡️', text: '右邊' },
-                { icon: '⏫', text: '前面' }, { icon: '⏬', text: '後面' }
+                { icon: '🪑', text: '坐起身' }, { icon: '🛌', text: '瞓低' },
+                { icon: '⬅️', text: '轉向左邊' }, { icon: '➡️', text: '轉向右邊' },
+                { icon: '🚶', text: '落床' }
+              ]
+            },
+            'iwant-bed-head': {
+              '1': [
+                { icon: '⬆️', text: '高啲' }, { icon: '⬇️', text: '低啲' }
+              ]
+            },
+            'iwant-lights': {
+              '1': [
+                { icon: '💡', text: '開' }, { icon: '🌙', text: '熄' }
               ]
             }
           }
@@ -2113,7 +2201,7 @@
           optionsBadge: '▸ 选项',
           frequentEmpty: '点击任意按钮播报后，您最常用的前 10 个短语（含所选选项）会自动显示在这里。',
           frequentRemove: '从常用移除',
-          categories: { all: '全部', frequent: '★ 常用', pain: '紧急 / 疼痛', needs: '基本需求', movement: '移动 / 姿势', responses: '快速回复', custom: '自定义' },
+          categories: { all: '全部', frequent: '★ 常用', iam: '我感到...', iwant: '我想...', isee: '我想见...', ineed: '我需要...', quick: '快速控制与交流', custom: '自定义' },
           subLevel: {
             chooseTitle: '选择项目',
             stepOf: '第 {step} / {total} 步',
@@ -2228,71 +2316,114 @@
             confirm: '确定'
           },
           phrases: {
-            'p-pain-part': '我的{1}很疼。',
-            'p-breathe': '我呼吸困难',
-            'p-dizzy': '我头晕 / 恶心',
-            'n-need-item': '我需要{1}。',
-            'n-room-state': '房间太{1}了。',
-            'n-room-action': '请帮我{1}{2}。',
-            'm-move-obj-dir': '请帮我把{1}往{2}移。',
-            'm-turn-dir': '请帮我转向{1}。',
-            'r-yes': '是',
-            'r-no': '不是',
-            'r-thanks': '谢谢你',
-            'r-wait': '请稍等一下'
+            // I AM...
+            'iam-sob': '我气促 / 呼吸困难',
+            'iam-pain': '我的{1}很疼。',
+            'iam-choking': '我噎住了 / 呛到了',
+            'iam-nauseous': '我觉得恶心 / 不舒服',
+            'iam-dizzy': '我头晕',
+            'iam-cant-move': '我动不了',
+            'iam-hungry-thirsty': '我觉得{1}。',
+            'iam-hot-cold': '我觉得{1}。',
+            'iam-tired': '我很累',
+            'iam-emotion': '我觉得{1}。',
+            // I WANT...
+            'iwant-suction': '我想吸痰',
+            'iwant-lip': '我想润唇',
+            'iwant-water-ice': '我想要{1}。',
+            'iwant-position': '我想{1}。',
+            'iwant-bed-head': '我想把床头调{1}。',
+            'iwant-lights': '我想{1}灯。',
+            'iwant-quiet': '我想安静一点',
+            'iwant-tv': '我想看电视 / 要遥控器',
+            'iwant-call-light': '我想要呼叫铃 / 呼叫按钮',
+            'iwant-sleep': '我想睡觉',
+            'iwant-comfort': '我想有人安慰我',
+            'iwant-home': '我想回家',
+            'iwant-pray': '我想祈祷',
+            // I WANT TO SEE...
+            'isee-doctor': '我想见医生',
+            'isee-nurse': '我想见护士',
+            'isee-family': '我想见家人',
+            'isee-chaplain': '我想见院牧 / 心理关怀师',
+            // I NEED...
+            'ineed-suction': '我需要吸痰',
+            'ineed-pain-med': '我需要止痛药',
+            'ineed-wash-face': '我需要洗脸 / 擦脸',
+            'ineed-cool-cloth': '我需要凉毛巾',
+            'ineed-blow-nose': '我需要擤鼻涕',
+            'ineed-glasses': '我需要眼镜',
+            'ineed-hearing-aid': '我需要助听器',
+            'ineed-dentures': '我需要假牙',
+            'ineed-pen-paper': '我需要纸和笔',
+            'ineed-phone': '我需要手机',
+            'ineed-blanket': '我需要多一床被子',
+            'ineed-pillow': '我需要枕头',
+            'ineed-socks': '我需要袜子',
+            // Quick Controls & Social
+            'q-yes': '是 / 对 / 好',
+            'q-no': '不是 / 不对 / 不要',
+            'q-stop': '停一下',
+            'q-wait': '请等我说完',
+            'q-misunderstood': '你误会我的意思了',
+            'q-dont-understand': '我不明白',
+            'q-speak-slowly': '请说慢一点',
+            'q-thanks': '谢谢 / 辛苦了',
+            'q-love': '我爱你',
+            'q-hold-hand': '握住我的手',
+            'q-stay-talk': '留下来陪我 / 跟我聊聊天',
+            'q-come-later': '晚一点再来'
           },
           paramOptions: {
-            'p-pain-part': {
+            'iam-pain': {
               '1': [
-                { icon: '🧠', text: '头' }, { icon: '❤️', text: '胸口' },
-                { icon: '🤢', text: '肚子' }, { icon: '🦴', text: '背部' },
-                { icon: '💪', text: '手臂' }, { icon: '🦵', text: '腿' },
-                { icon: '🗣️', text: '喉咙' }
+                { icon: '🧠', text: '头部 / 脸' }, { icon: '🗣️', text: '喉咙 / 脖子' },
+                { icon: '❤️', text: '胸口' }, { icon: '🤢', text: '胃 / 肚子' },
+                { icon: '🦴', text: '背部 / 腰' }, { icon: '💪', text: '手臂' },
+                { icon: '🦵', text: '腿' }, { icon: '🩹', text: '伤口位置' },
+                { icon: '🧍', text: '全身' }
               ]
             },
-            'n-need-item': {
+            'iam-hungry-thirsty': {
               '1': [
-                { icon: '💧', text: '喝水' }, { icon: '🛏️', text: '被子' },
-                { icon: '🚽', text: '去洗手间' }, { icon: '💊', text: '吃药' },
-                { icon: '🛋️', text: '枕头' }, { icon: '🧻', text: '纸巾' }
+                { icon: '🍽️', text: '饿' },
+                { icon: '💧', text: '渴' }
               ]
             },
-            'n-room-state': {
+            'iam-hot-cold': {
               '1': [
-                { icon: '🥵', text: '热' }, { icon: '🥶', text: '冷' },
-                { icon: '☀️', text: '亮' }, { icon: '🌙', text: '暗' },
-                { icon: '🔊', text: '吵' }
+                { icon: '🥵', text: '热' },
+                { icon: '🥶', text: '冷' }
               ]
             },
-            'n-room-action': {
+            'iam-emotion': {
               '1': [
-                { icon: '🔓', text: '打开' }, { icon: '🔒', text: '关闭' },
-                { icon: '💡', text: '开启' }, { icon: '⭕', text: '关掉' },
-                { icon: '⚙️', text: '调整' }
-              ],
-              '2': [
-                { icon: '💡', text: '灯' }, { icon: '🪟', text: '窗帘' },
-                { icon: '❄️', text: '空调 / 风扇' }, { icon: '🛏️', text: '病床' },
-                { icon: '📺', text: '电视' }
+                { icon: '😨', text: '害怕' }, { icon: '😰', text: '焦虑' },
+                { icon: '😠', text: '生气' }, { icon: '😤', text: '沮丧' },
+                { icon: '😢', text: '难过' }
               ]
             },
-            'm-move-obj-dir': {
+            'iwant-water-ice': {
               '1': [
-                { icon: '🛋️', text: '枕头' }, { icon: '🛌', text: '我的身体' },
-                { icon: '🧠', text: '我的头' }, { icon: '🦵', text: '我的腿' },
-                { icon: '💪', text: '我的手臂' }, { icon: '🛏️', text: '病床' }
-              ],
-              '2': [
-                { icon: '⬆️', text: '上' }, { icon: '⬇️', text: '下' },
-                { icon: '⬅️', text: '左' }, { icon: '➡️', text: '右' },
-                { icon: '⏫', text: '前' }, { icon: '⏬', text: '后' }
+                { icon: '💧', text: '水' },
+                { icon: '🧊', text: '冰块' }
               ]
             },
-            'm-turn-dir': {
+            'iwant-position': {
               '1': [
-                { icon: '⬆️', text: '上方' }, { icon: '⬇️', text: '下方' },
-                { icon: '⬅️', text: '左边' }, { icon: '➡️', text: '右边' },
-                { icon: '⏫', text: '前面' }, { icon: '⏬', text: '后面' }
+                { icon: '🪑', text: '坐起来' }, { icon: '🛌', text: '躺下' },
+                { icon: '⬅️', text: '向左转' }, { icon: '➡️', text: '向右转' },
+                { icon: '🚶', text: '下床' }
+              ]
+            },
+            'iwant-bed-head': {
+              '1': [
+                { icon: '⬆️', text: '高一点' }, { icon: '⬇️', text: '低一点' }
+              ]
+            },
+            'iwant-lights': {
+              '1': [
+                { icon: '💡', text: '开' }, { icon: '🌙', text: '关' }
               ]
             }
           }
@@ -2318,7 +2449,7 @@
           optionsBadge: '▸ Opciones',
           frequentEmpty: 'Toca cualquier botón para hablar: tus 10 frases más usadas (con la opción elegida) aparecerán aquí automáticamente.',
           frequentRemove: 'Quitar de Frecuentes',
-          categories: { all: 'Todos', frequent: '★ Frecuentes', pain: 'Urgente / Dolor', needs: 'Necesidades', movement: 'Movimiento', responses: 'Respuestas', custom: 'Personalizado' },
+          categories: { all: 'Todos', frequent: '★ Frecuentes', iam: 'ESTOY / SIENTO...', iwant: 'QUIERO...', isee: 'QUIERO VER A...', ineed: 'NECESITO...', quick: 'Controles y Social', custom: 'Personalizado' },
           subLevel: {
             chooseTitle: 'Elegir Opción',
             stepOf: 'Paso {step} de {total}',
@@ -2433,71 +2564,109 @@
             confirm: 'Confirmar'
           },
           phrases: {
-            'p-pain-part': 'Me duele {1}.',
-            'p-breathe': 'No puedo respirar bien',
-            'p-dizzy': 'Me siento mareado / con náuseas',
-            'n-need-item': 'Necesito {1}.',
-            'n-room-state': 'La habitación está muy {1}.',
-            'n-room-action': 'Por favor, {1} {2}.',
-            'm-move-obj-dir': 'Por favor, mueva {1} hacia {2}.',
-            'm-turn-dir': 'Por favor, ayúdeme a girar hacia {1}.',
-            'r-yes': 'Sí',
-            'r-no': 'No',
-            'r-thanks': 'Gracias',
-            'r-wait': 'Por favor, espere un momento'
+            'iam-sob': 'Me falta el aire',
+            'iam-pain': 'Tengo dolor ({1}).',
+            'iam-choking': 'Me estoy ahogando',
+            'iam-nauseous': 'Tengo náuseas / malestar',
+            'iam-dizzy': 'Estoy mareado',
+            'iam-cant-move': 'No puedo moverme',
+            'iam-hungry-thirsty': 'Tengo {1}.',
+            'iam-hot-cold': 'Tengo {1}.',
+            'iam-tired': 'Estoy cansado',
+            'iam-emotion': 'Me siento {1}.',
+            'iwant-suction': 'Quiero que me aspiren',
+            'iwant-lip': 'Quiero humedecer mis labios',
+            'iwant-water-ice': 'Quiero {1}.',
+            'iwant-position': 'Quiero {1}.',
+            'iwant-bed-head': 'Quiero la cabecera de la cama {1}.',
+            'iwant-lights': 'Quiero las luces {1}.',
+            'iwant-quiet': 'Quiero silencio',
+            'iwant-tv': 'Quiero la TV / el control',
+            'iwant-call-light': 'Quiero el timbre de llamada',
+            'iwant-sleep': 'Quiero dormir',
+            'iwant-comfort': 'Quiero consuelo',
+            'iwant-home': 'Quiero ir a casa',
+            'iwant-pray': 'Quiero rezar',
+            'isee-doctor': 'Quiero ver al médico',
+            'isee-nurse': 'Quiero ver a la enfermera',
+            'isee-family': 'Quiero ver a mi familia',
+            'isee-chaplain': 'Quiero ver al capellán / apoyo espiritual',
+            'ineed-suction': 'Necesito aspiración',
+            'ineed-pain-med': 'Necesito medicina para el dolor',
+            'ineed-wash-face': 'Necesito lavar / limpiar mi cara',
+            'ineed-cool-cloth': 'Necesito un paño frío',
+            'ineed-blow-nose': 'Necesito sonarme la nariz',
+            'ineed-glasses': 'Necesito mis gafas',
+            'ineed-hearing-aid': 'Necesito mi audífono',
+            'ineed-dentures': 'Necesito mi dentadura',
+            'ineed-pen-paper': 'Necesito lápiz y papel',
+            'ineed-phone': 'Necesito mi teléfono',
+            'ineed-blanket': 'Necesito una manta extra',
+            'ineed-pillow': 'Necesito una almohada',
+            'ineed-socks': 'Necesito calcetines',
+            'q-yes': 'Sí',
+            'q-no': 'No',
+            'q-stop': 'Alto / Detente',
+            'q-wait': 'Espera a que termine',
+            'q-misunderstood': 'Me malinterpretaste',
+            'q-dont-understand': 'No entiendo',
+            'q-speak-slowly': 'Habla despacio por favor',
+            'q-thanks': 'Gracias',
+            'q-love': 'Te quiero',
+            'q-hold-hand': 'Toma mi mano',
+            'q-stay-talk': 'Quédate / habla conmigo',
+            'q-come-later': 'Vuelve más tarde'
           },
           paramOptions: {
-            'p-pain-part': {
+            'iam-pain': {
               '1': [
-                { icon: '🧠', text: 'la cabeza' }, { icon: '❤️', text: 'el pecho' },
-                { icon: '🤢', text: 'el estómago' }, { icon: '🦴', text: 'la espalda' },
-                { icon: '💪', text: 'el brazo' }, { icon: '🦵', text: 'la pierna' },
-                { icon: '🗣️', text: 'la garganta' }
+                { icon: '🧠', text: 'Cabeza / Cara' }, { icon: '🗣️', text: 'Garganta / Cuello' },
+                { icon: '❤️', text: 'Pecho' }, { icon: '🤢', text: 'Estómago' },
+                { icon: '🦴', text: 'Espalda / Cintura' }, { icon: '💪', text: 'Brazo' },
+                { icon: '🦵', text: 'Pierna' }, { icon: '🩹', text: 'Herida' },
+                { icon: '🧍', text: 'Todo el cuerpo' }
               ]
             },
-            'n-need-item': {
+            'iam-hungry-thirsty': {
               '1': [
-                { icon: '💧', text: 'agua' }, { icon: '🛏️', text: 'una manta' },
-                { icon: '🚽', text: 'ir al baño' }, { icon: '💊', text: 'medicación' },
-                { icon: '🛋️', text: 'una almohada' }, { icon: '🧻', text: 'pañuelos' }
+                { icon: '🍽️', text: 'hambre' },
+                { icon: '💧', text: 'sed' }
               ]
             },
-            'n-room-state': {
+            'iam-hot-cold': {
               '1': [
-                { icon: '🥵', text: 'calurosa' }, { icon: '🥶', text: 'fría' },
-                { icon: '☀️', text: 'iluminada' }, { icon: '🌙', text: 'oscura' },
-                { icon: '🔊', text: 'ruidosa' }
+                { icon: '🥵', text: 'calor' },
+                { icon: '🥶', text: 'frío' }
               ]
             },
-            'n-room-action': {
+            'iam-emotion': {
               '1': [
-                { icon: '🔓', text: 'abra' }, { icon: '🔒', text: 'cierre' },
-                { icon: '💡', text: 'encienda' }, { icon: '⭕', text: 'apague' },
-                { icon: '⚙️', text: 'ajuste' }
-              ],
-              '2': [
-                { icon: '💡', text: 'la luz' }, { icon: '🪟', text: 'la cortina' },
-                { icon: '❄️', text: 'el aire / ventilador' }, { icon: '🛏️', text: 'la cama' },
-                { icon: '📺', text: 'la TV' }
+                { icon: '😨', text: 'asustado' }, { icon: '😰', text: 'ansioso' },
+                { icon: '😠', text: 'enojado' }, { icon: '😤', text: 'frustrado' },
+                { icon: '😢', text: 'triste' }
               ]
             },
-            'm-move-obj-dir': {
+            'iwant-water-ice': {
               '1': [
-                { icon: '🛋️', text: 'la almohada' }, { icon: '🛌', text: 'mi cuerpo' },
-                { icon: '🧠', text: 'mi cabeza' }, { icon: '🦵', text: 'mi pierna' },
-                { icon: '💪', text: 'mi brazo' }, { icon: '🛏️', text: 'la cama' }
-              ],
-              '2': [
-                { icon: '⬆️', text: 'arriba' }, { icon: '⬇️', text: 'abajo' },
-                { icon: '⬅️', text: 'la izquierda' }, { icon: '➡️', text: 'la derecha' },
-                { icon: '⏫', text: 'adelante' }, { icon: '⏬', text: 'atrás' }
+                { icon: '💧', text: 'agua' },
+                { icon: '🧊', text: 'hielo' }
               ]
             },
-            'm-turn-dir': {
+            'iwant-position': {
               '1': [
-                { icon: '⬆️', text: 'arriba' }, { icon: '⬇️', text: 'abajo' },
-                { icon: '⬅️', text: 'la izquierda' }, { icon: '➡️', text: 'la derecha' },
-                { icon: '⏫', text: 'adelante' }, { icon: '⏬', text: 'atrás' }
+                { icon: '🪑', text: 'sentarme' }, { icon: '🛌', text: 'acostarme' },
+                { icon: '⬅️', text: 'girar a la izquierda' }, { icon: '➡️', text: 'girar a la derecha' },
+                { icon: '🚶', text: 'levantarme de la cama' }
+              ]
+            },
+            'iwant-bed-head': {
+              '1': [
+                { icon: '⬆️', text: 'más alta' }, { icon: '⬇️', text: 'más baja' }
+              ]
+            },
+            'iwant-lights': {
+              '1': [
+                { icon: '💡', text: 'encendidas' }, { icon: '🌙', text: 'apagadas' }
               ]
             }
           }
@@ -2523,7 +2692,7 @@
           optionsBadge: '▸ Options',
           frequentEmpty: 'Touchez un bouton pour parler : vos 10 phrases les plus utilisées (avec option choisie) apparaîtront ici automatiquement.',
           frequentRemove: 'Retirer des Fréquents',
-          categories: { all: 'Tout', frequent: '★ Fréquents', pain: 'Urgent / Douleur', needs: 'Besoins', movement: 'Mouvement', responses: 'Réponses', custom: 'Personnalisé' },
+          categories: { all: 'Tout', frequent: '★ Fréquents', iam: 'JE SUIS...', iwant: 'JE VEUX...', isee: 'JE VEUX VOIR...', ineed: "J'AI BESOIN...", quick: 'Contrôles et Social', custom: 'Personnalisé' },
           subLevel: {
             chooseTitle: 'Choisir une Option',
             stepOf: 'Étape {step} sur {total}',
@@ -2638,71 +2807,109 @@
             confirm: 'Confirmer'
           },
           phrases: {
-            'p-pain-part': "J'ai mal {1}.",
-            'p-breathe': 'Je respire mal',
-            'p-dizzy': "J'ai des vertiges / nausées",
-            'n-need-item': "J'ai besoin {1}.",
-            'n-room-state': 'La chambre est trop {1}.',
-            'n-room-action': 'Veuillez {1} {2}.',
-            'm-move-obj-dir': 'Veuillez déplacer {1} vers {2}.',
-            'm-turn-dir': "Veuillez m'aider à me tourner vers {1}.",
-            'r-yes': 'Oui',
-            'r-no': 'Non',
-            'r-thanks': 'Merci',
-            'r-wait': 'Veuillez patienter un instant'
+            'iam-sob': 'Je manque de souffle',
+            'iam-pain': "J'ai mal ({1}).",
+            'iam-choking': "J'étouffe",
+            'iam-nauseous': "J'ai la nausée",
+            'iam-dizzy': "J'ai des vertiges",
+            'iam-cant-move': 'Je ne peux pas bouger',
+            'iam-hungry-thirsty': "J'ai {1}.",
+            'iam-hot-cold': "J'ai {1}.",
+            'iam-tired': 'Je suis fatigué',
+            'iam-emotion': 'Je me sens {1}.',
+            'iwant-suction': 'Je veux être aspiré',
+            'iwant-lip': 'Je veux humidifier mes lèvres',
+            'iwant-water-ice': 'Je veux {1}.',
+            'iwant-position': 'Je veux {1}.',
+            'iwant-bed-head': 'Je veux la tête du lit {1}.',
+            'iwant-lights': 'Je veux les lumières {1}.',
+            'iwant-quiet': 'Je veux du calme',
+            'iwant-tv': 'Je veux la télé / télécommande',
+            'iwant-call-light': "Je veux la sonnette d'appel",
+            'iwant-sleep': 'Je veux dormir',
+            'iwant-comfort': 'Je veux être réconforté',
+            'iwant-home': 'Je veux rentrer chez moi',
+            'iwant-pray': 'Je veux prier',
+            'isee-doctor': 'Je veux voir le médecin',
+            'isee-nurse': "Je veux voir l'infirmière",
+            'isee-family': 'Je veux voir ma famille',
+            'isee-chaplain': "Je veux voir l'aumônier",
+            'ineed-suction': "J'ai besoin d'aspiration",
+            'ineed-pain-med': "J'ai besoin d'un antidouleur",
+            'ineed-wash-face': "J'ai besoin de laver / essuyer mon visage",
+            'ineed-cool-cloth': "J'ai besoin d'un linge frais",
+            'ineed-blow-nose': "J'ai besoin de me moucher",
+            'ineed-glasses': "J'ai besoin de mes lunettes",
+            'ineed-hearing-aid': "J'ai besoin de mon appareil auditif",
+            'ineed-dentures': "J'ai besoin de mon dentier",
+            'ineed-pen-paper': "J'ai besoin d'un stylo et de papier",
+            'ineed-phone': "J'ai besoin de mon téléphone",
+            'ineed-blanket': "J'ai besoin d'une couverture",
+            'ineed-pillow': "J'ai besoin d'un oreiller",
+            'ineed-socks': "J'ai besoin de chaussettes",
+            'q-yes': 'Oui',
+            'q-no': 'Non',
+            'q-stop': 'Arrêtez',
+            'q-wait': 'Attendez que je finisse',
+            'q-misunderstood': 'Vous avez mal compris',
+            'q-dont-understand': 'Je ne comprends pas',
+            'q-speak-slowly': "Parlez lentement s'il vous plaît",
+            'q-thanks': 'Merci',
+            'q-love': 'Je vous aime',
+            'q-hold-hand': 'Tiens-moi la main',
+            'q-stay-talk': 'Restez / parlez avec moi',
+            'q-come-later': 'Revenez plus tard'
           },
           paramOptions: {
-            'p-pain-part': {
+            'iam-pain': {
               '1': [
-                { icon: '🧠', text: 'à la tête' }, { icon: '❤️', text: 'à la poitrine' },
-                { icon: '🤢', text: 'au ventre' }, { icon: '🦴', text: 'au dos' },
-                { icon: '💪', text: 'au bras' }, { icon: '🦵', text: 'à la jambe' },
-                { icon: '🗣️', text: 'à la gorge' }
+                { icon: '🧠', text: 'Tête / Visage' }, { icon: '🗣️', text: 'Gorge / Cou' },
+                { icon: '❤️', text: 'Poitrine' }, { icon: '🤢', text: 'Ventre' },
+                { icon: '🦴', text: 'Dos / Taille' }, { icon: '💪', text: 'Bras' },
+                { icon: '🦵', text: 'Jambe' }, { icon: '🩹', text: 'Plaie' },
+                { icon: '🧍', text: 'Tout le corps' }
               ]
             },
-            'n-need-item': {
+            'iam-hungry-thirsty': {
               '1': [
-                { icon: '💧', text: "d'eau" }, { icon: '🛏️', text: "d'une couverture" },
-                { icon: '🚽', text: "d'aller aux toilettes" }, { icon: '💊', text: 'de médicaments' },
-                { icon: '🛋️', text: "d'un oreiller" }, { icon: '🧻', text: 'de mouchoirs' }
+                { icon: '🍽️', text: 'faim' },
+                { icon: '💧', text: 'soif' }
               ]
             },
-            'n-room-state': {
+            'iam-hot-cold': {
               '1': [
-                { icon: '🥵', text: 'chaude' }, { icon: '🥶', text: 'froide' },
-                { icon: '☀️', text: 'lumineuse' }, { icon: '🌙', text: 'sombre' },
-                { icon: '🔊', text: 'bruyante' }
+                { icon: '🥵', text: 'chaud' },
+                { icon: '🥶', text: 'froid' }
               ]
             },
-            'n-room-action': {
+            'iam-emotion': {
               '1': [
-                { icon: '🔓', text: 'ouvrir' }, { icon: '🔒', text: 'fermer' },
-                { icon: '💡', text: 'allumer' }, { icon: '⭕', text: 'éteindre' },
-                { icon: '⚙️', text: 'ajuster' }
-              ],
-              '2': [
-                { icon: '💡', text: 'la lumière' }, { icon: '🪟', text: 'le rideau' },
-                { icon: '❄️', text: 'la clim / ventilateur' }, { icon: '🛏️', text: 'le lit' },
-                { icon: '📺', text: 'la télé' }
+                { icon: '😨', text: 'effrayé' }, { icon: '😰', text: 'anxieux' },
+                { icon: '😠', text: 'en colère' }, { icon: '😤', text: 'frustré' },
+                { icon: '😢', text: 'triste' }
               ]
             },
-            'm-move-obj-dir': {
+            'iwant-water-ice': {
               '1': [
-                { icon: '🛋️', text: "l'oreiller" }, { icon: '🛌', text: 'mon corps' },
-                { icon: '🧠', text: 'ma tête' }, { icon: '🦵', text: 'ma jambe' },
-                { icon: '💪', text: 'mon bras' }, { icon: '🛏️', text: 'le lit' }
-              ],
-              '2': [
-                { icon: '⬆️', text: 'le haut' }, { icon: '⬇️', text: 'le bas' },
-                { icon: '⬅️', text: 'la gauche' }, { icon: '➡️', text: 'la droite' },
-                { icon: '⏫', text: "l'avant" }, { icon: '⏬', text: "l'arrière" }
+                { icon: '💧', text: "de l'eau" },
+                { icon: '🧊', text: 'de la glace' }
               ]
             },
-            'm-turn-dir': {
+            'iwant-position': {
               '1': [
-                { icon: '⬆️', text: 'le haut' }, { icon: '⬇️', text: 'le bas' },
-                { icon: '⬅️', text: 'la gauche' }, { icon: '➡️', text: 'la droite' },
-                { icon: '⏫', text: "l'avant" }, { icon: '⏬', text: "l'arrière" }
+                { icon: '🪑', text: "m'asseoir" }, { icon: '🛌', text: "m'allonger" },
+                { icon: '⬅️', text: 'me tourner à gauche' }, { icon: '➡️', text: 'me tourner à droite' },
+                { icon: '🚶', text: 'sortir du lit' }
+              ]
+            },
+            'iwant-bed-head': {
+              '1': [
+                { icon: '⬆️', text: 'plus haute' }, { icon: '⬇️', text: 'plus basse' }
+              ]
+            },
+            'iwant-lights': {
+              '1': [
+                { icon: '💡', text: 'allumées' }, { icon: '🌙', text: 'éteintes' }
               ]
             }
           }
@@ -2728,7 +2935,7 @@
           optionsBadge: '▸ 選択',
           frequentEmpty: 'ボタンを押して読み上げると、よく使う上位10件（選択した項目を含む）がここに自動で表示されます。',
           frequentRemove: 'よく使うから削除',
-          categories: { all: 'すべて', frequent: '★ よく使う', pain: '緊急・痛み', needs: '基本の要望', movement: '移動・体勢', responses: '返事', custom: 'カスタム' },
+          categories: { all: 'すべて', frequent: '★ よく使う', iam: '今の状態...', iwant: 'したいこと...', isee: '会いたい人...', ineed: '必要なもの...', quick: '基本操作・会話', custom: 'カスタム' },
           subLevel: {
             chooseTitle: '項目を選択',
             stepOf: 'ステップ {step} / {total}',
@@ -2843,71 +3050,109 @@
             confirm: '実行'
           },
           phrases: {
-            'p-pain-part': '{1}が痛いです。',
-            'p-breathe': '息が苦しいです',
-            'p-dizzy': 'めまい・吐き気がします',
-            'n-need-item': '{1}が必要です。',
-            'n-room-state': '部屋が{1}すぎます。',
-            'n-room-action': '{2}を{1}ください。',
-            'm-move-obj-dir': '{1}を{2}に動かしてください。',
-            'm-turn-dir': '{1}に向きを変えてください。',
-            'r-yes': 'はい',
-            'r-no': 'いいえ',
-            'r-thanks': 'ありがとうございます',
-            'r-wait': '少し待ってください'
+            'iam-sob': '息が苦しいです',
+            'iam-pain': '{1}が痛いです。',
+            'iam-choking': '喉に詰まっています・むせています',
+            'iam-nauseous': '吐き気がします・気分が悪いです',
+            'iam-dizzy': 'めまいがします',
+            'iam-cant-move': '動けません',
+            'iam-hungry-thirsty': '{1}です。',
+            'iam-hot-cold': '{1}です。',
+            'iam-tired': '疲れています',
+            'iam-emotion': '{1}気持ちです。',
+            'iwant-suction': '吸引してほしいです',
+            'iwant-lip': '唇を濡らしてほしいです',
+            'iwant-water-ice': '{1}がほしいです。',
+            'iwant-position': '{1}です。',
+            'iwant-bed-head': 'ベッドの頭側を{1}ください。',
+            'iwant-lights': '電気を{1}ください。',
+            'iwant-quiet': '静かにしてほしいです',
+            'iwant-tv': 'テレビ・リモコンがほしいです',
+            'iwant-call-light': 'ナースコールボタンがほしいです',
+            'iwant-sleep': '眠りたいです',
+            'iwant-comfort': 'そばで安心させてほしいです',
+            'iwant-home': '家に帰りたいです',
+            'iwant-pray': 'お祈りしたいです',
+            'isee-doctor': '先生に会いたいです',
+            'isee-nurse': '看護師さんに会いたいです',
+            'isee-family': '家族に会いたいです',
+            'isee-chaplain': 'チャプレン・心のケア担当に会いたいです',
+            'ineed-suction': '吸引が必要です',
+            'ineed-pain-med': '痛み止めが必要です',
+            'ineed-wash-face': '顔を洗いたい・拭いてほしいです',
+            'ineed-cool-cloth': '冷たいタオルが必要です',
+            'ineed-blow-nose': '鼻をかみたいです',
+            'ineed-glasses': '眼鏡が必要です',
+            'ineed-hearing-aid': '補聴器が必要です',
+            'ineed-dentures': '入れ歯が必要です',
+            'ineed-pen-paper': '紙とペンが必要です',
+            'ineed-phone': '携帯電話が必要です',
+            'ineed-blanket': '毛布をもう一枚ください',
+            'ineed-pillow': '枕が必要です',
+            'ineed-socks': '靴下が必要です',
+            'q-yes': 'はい',
+            'q-no': 'いいえ',
+            'q-stop': '止めてください',
+            'q-wait': '言い終わるまで待ってください',
+            'q-misunderstood': '誤解されています',
+            'q-dont-understand': 'わかりません',
+            'q-speak-slowly': 'ゆっくり話してください',
+            'q-thanks': 'ありがとうございます',
+            'q-love': '愛しています',
+            'q-hold-hand': '手を握ってください',
+            'q-stay-talk': 'そばにいて話してください',
+            'q-come-later': 'また後で来てください'
           },
           paramOptions: {
-            'p-pain-part': {
+            'iam-pain': {
               '1': [
-                { icon: '🧠', text: '頭' }, { icon: '❤️', text: '胸' },
-                { icon: '🤢', text: 'お腹' }, { icon: '🦴', text: '背中・腰' },
-                { icon: '💪', text: '腕' }, { icon: '🦵', text: '足' },
-                { icon: '🗣️', text: 'のど' }
+                { icon: '🧠', text: '頭・顔' }, { icon: '🗣️', text: 'のど・首' },
+                { icon: '❤️', text: '胸' }, { icon: '🤢', text: 'お腹' },
+                { icon: '🦴', text: '背中・腰' }, { icon: '💪', text: '腕' },
+                { icon: '🦵', text: '足' }, { icon: '🩹', text: '傷口' },
+                { icon: '🧍', text: '全身' }
               ]
             },
-            'n-need-item': {
+            'iam-hungry-thirsty': {
               '1': [
-                { icon: '💧', text: 'お水' }, { icon: '🛏️', text: '毛布' },
-                { icon: '🚽', text: 'トイレ' }, { icon: '💊', text: 'お薬' },
-                { icon: '🛋️', text: '枕' }, { icon: '🧻', text: 'ティッシュ' }
+                { icon: '🍽️', text: 'お腹が空きました' },
+                { icon: '💧', text: '喉が渇きました' }
               ]
             },
-            'n-room-state': {
+            'iam-hot-cold': {
               '1': [
-                { icon: '🥵', text: '暑' }, { icon: '🥶', text: '寒' },
-                { icon: '☀️', text: '明る' }, { icon: '🌙', text: '暗' },
-                { icon: '🔊', text: 'うるさ' }
+                { icon: '🥵', text: '暑い' },
+                { icon: '🥶', text: '寒い' }
               ]
             },
-            'n-room-action': {
+            'iam-emotion': {
               '1': [
-                { icon: '🔓', text: '開けて' }, { icon: '🔒', text: '閉めて' },
-                { icon: '💡', text: 'つけて' }, { icon: '⭕', text: '消して' },
-                { icon: '⚙️', text: '調整して' }
-              ],
-              '2': [
-                { icon: '💡', text: '電気' }, { icon: '🪟', text: 'カーテン' },
-                { icon: '❄️', text: 'エアコン' }, { icon: '🛏️', text: 'ベッド' },
-                { icon: '📺', text: 'テレビ' }
+                { icon: '😨', text: '怖い' }, { icon: '😰', text: '不安な' },
+                { icon: '😠', text: '怒っている' }, { icon: '😤', text: 'イライラする' },
+                { icon: '😢', text: '悲しい' }
               ]
             },
-            'm-move-obj-dir': {
+            'iwant-water-ice': {
               '1': [
-                { icon: '🛋️', text: '枕' }, { icon: '🛌', text: '体' },
-                { icon: '🧠', text: '頭' }, { icon: '🦵', text: '足' },
-                { icon: '💪', text: '腕' }, { icon: '🛏️', text: 'ベッド' }
-              ],
-              '2': [
-                { icon: '⬆️', text: '上' }, { icon: '⬇️', text: '下' },
-                { icon: '⬅️', text: '左' }, { icon: '➡️', text: '右' },
-                { icon: '⏫', text: '前' }, { icon: '⏬', text: '後ろ' }
+                { icon: '💧', text: 'お水' },
+                { icon: '🧊', text: '氷' }
               ]
             },
-            'm-turn-dir': {
+            'iwant-position': {
               '1': [
-                { icon: '⬆️', text: '上' }, { icon: '⬇️', text: '下' },
-                { icon: '⬅️', text: '左' }, { icon: '➡️', text: '右' },
-                { icon: '⏫', text: '前' }, { icon: '⏬', text: '後ろ' }
+                { icon: '🪑', text: '起き上がりたい' }, { icon: '🛌', text: '横になりたい' },
+                { icon: '⬅️', text: '左を向きたい' }, { icon: '➡️', text: '右を向きたい' },
+                { icon: '🚶', text: 'ベッドから出たい' }
+              ]
+            },
+            'iwant-bed-head': {
+              '1': [
+                { icon: '⬆️', text: '上げて' }, { icon: '⬇️', text: '下げて' }
+              ]
+            },
+            'iwant-lights': {
+              '1': [
+                { icon: '💡', text: 'つけて' }, { icon: '🌙', text: '消して' }
               ]
             }
           }
@@ -2933,7 +3178,7 @@
           optionsBadge: '▸ 선택',
           frequentEmpty: '버튼을 눌러 말하면 자주 사용하는 상위 10개 문구(선택한 옵션 포함)가 여기에 자동으로 표시됩니다.',
           frequentRemove: '자주 사용에서 제거',
-          categories: { all: '전체', frequent: '★ 자주 사용', pain: '긴급 / 통증', needs: '기본 요청', movement: '이동 / 자세', responses: '빠른 응답', custom: '사용자 지정' },
+          categories: { all: '전체', frequent: '★ 자주 사용', iam: '지금 상태...', iwant: '원해요...', isee: '보고 싶어요...', ineed: '필요해요...', quick: '빠른 응답 & 대화', custom: '사용자 지정' },
           subLevel: {
             chooseTitle: '항목 선택',
             stepOf: '{step} / {total} 단계',
@@ -3048,91 +3293,174 @@
             confirm: '확인'
           },
           phrases: {
-            'p-pain-part': '{1}이(가) 아파요.',
-            'p-breathe': '숨쉬기가 힘들어요',
-            'p-dizzy': '어지럽고 메스꺼워요',
-            'n-need-item': '{1}이(가) 필요해요.',
-            'n-room-state': '방이 너무 {1}.',
-            'n-room-action': '{2}을(를) {1} 주세요.',
-            'm-move-obj-dir': '{1}을(를) {2} 옮겨 주세요.',
-            'm-turn-dir': '{1} 돌아눕게 도와주세요.',
-            'r-yes': '네',
-            'r-no': '아니요',
-            'r-thanks': '감사합니다',
-            'r-wait': '잠시만 기다려 주세요'
+            'iam-sob': '숨이 차요',
+            'iam-pain': '{1}이(가) 아파요.',
+            'iam-choking': '숨이 막혀요 / 사레가 들렸어요',
+            'iam-nauseous': '속이 메스꺼워요',
+            'iam-dizzy': '어지러워요',
+            'iam-cant-move': '움직일 수 없어요',
+            'iam-hungry-thirsty': '{1}.',
+            'iam-hot-cold': '{1}.',
+            'iam-tired': '피곤해요',
+            'iam-emotion': '{1}.',
+            'iwant-suction': '석션을 받고 싶어요',
+            'iwant-lip': '입술을 적시고 싶어요',
+            'iwant-water-ice': '{1} 주세요.',
+            'iwant-position': '{1}.',
+            'iwant-bed-head': '침대 머리를 {1} 주세요.',
+            'iwant-lights': '불을 {1} 주세요.',
+            'iwant-quiet': '조용히 해 주세요',
+            'iwant-tv': 'TV / 리모컨을 원해요',
+            'iwant-call-light': '호출 버튼을 원해요',
+            'iwant-sleep': '자고 싶어요',
+            'iwant-comfort': '위로받고 싶어요',
+            'iwant-home': '집에 가고 싶어요',
+            'iwant-pray': '기도하고 싶어요',
+            'isee-doctor': '의사 선생님을 보고 싶어요',
+            'isee-nurse': '간호사님을 보고 싶어요',
+            'isee-family': '가족을 보고 싶어요',
+            'isee-chaplain': '원목 / 영적 돌봄 선생님을 보고 싶어요',
+            'ineed-suction': '석션이 필요해요',
+            'ineed-pain-med': '진통제가 필요해요',
+            'ineed-wash-face': '세수 / 얼굴을 닦고 싶어요',
+            'ineed-cool-cloth': '시원한 수건이 필요해요',
+            'ineed-blow-nose': '코를 풀고 싶어요',
+            'ineed-glasses': '안경이 필요해요',
+            'ineed-hearing-aid': '보청기가 필요해요',
+            'ineed-dentures': '틀니가 필요해요',
+            'ineed-pen-paper': '펜과 종이가 필요해요',
+            'ineed-phone': '휴대폰이 필요해요',
+            'ineed-blanket': '담요가 더 필요해요',
+            'ineed-pillow': '베개가 필요해요',
+            'ineed-socks': '양말이 필요해요',
+            'q-yes': '네',
+            'q-no': '아니요',
+            'q-stop': '멈춰 주세요',
+            'q-wait': '끝날 때까지 기다려 주세요',
+            'q-misunderstood': '오해하셨어요',
+            'q-dont-understand': '이해가 안 돼요',
+            'q-speak-slowly': '천천히 말씀해 주세요',
+            'q-thanks': '감사합니다',
+            'q-love': '사랑해요',
+            'q-hold-hand': '손을 잡아 주세요',
+            'q-stay-talk': '곁에 있어 / 이야기해 주세요',
+            'q-come-later': '나중에 다시 와 주세요'
           },
           paramOptions: {
-            'p-pain-part': {
+            'iam-pain': {
               '1': [
-                { icon: '🧠', text: '머리' }, { icon: '❤️', text: '가슴' },
-                { icon: '🤢', text: '배' }, { icon: '🦴', text: '허리/등' },
-                { icon: '💪', text: '팔' }, { icon: '🦵', text: '다리' },
-                { icon: '🗣️', text: '목' }
+                { icon: '🧠', text: '머리 / 얼굴' }, { icon: '🗣️', text: '목 / 목구멍' },
+                { icon: '❤️', text: '가슴' }, { icon: '🤢', text: '배' },
+                { icon: '🦴', text: '허리 / 등' }, { icon: '💪', text: '팔' },
+                { icon: '🦵', text: '다리' }, { icon: '🩹', text: '상처 부위' },
+                { icon: '🧍', text: '온몸' }
               ]
             },
-            'n-need-item': {
+            'iam-hungry-thirsty': {
               '1': [
-                { icon: '💧', text: '물' }, { icon: '🛏️', text: '담요' },
-                { icon: '🚽', text: '화장실' }, { icon: '💊', text: '약' },
-                { icon: '🛋️', text: '베개' }, { icon: '🧻', text: '휴지' }
+                { icon: '🍽️', text: '배고파요' },
+                { icon: '💧', text: '목말라요' }
               ]
             },
-            'n-room-state': {
+            'iam-hot-cold': {
               '1': [
-                { icon: '🥵', text: '더워요' }, { icon: '🥶', text: '추워요' },
-                { icon: '☀️', text: '밝아요' }, { icon: '🌙', text: '어두워요' },
-                { icon: '🔊', text: '시끄러워요' }
+                { icon: '🥵', text: '더워요' },
+                { icon: '🥶', text: '추워요' }
               ]
             },
-            'n-room-action': {
+            'iam-emotion': {
               '1': [
-                { icon: '🔓', text: '열어' }, { icon: '🔒', text: '닫아' },
-                { icon: '💡', text: '켜' }, { icon: '⭕', text: '꺼' },
-                { icon: '⚙️', text: '조절해' }
-              ],
-              '2': [
-                { icon: '💡', text: '불' }, { icon: '🪟', text: '커튼' },
-                { icon: '❄️', text: '에어컨 / 선풍기' }, { icon: '🛏️', text: '침대' },
-                { icon: '📺', text: 'TV' }
+                { icon: '😨', text: '무서워요' }, { icon: '😰', text: '불안해요' },
+                { icon: '😠', text: '화나요' }, { icon: '😤', text: '답답해요' },
+                { icon: '😢', text: '슬퍼요' }
               ]
             },
-            'm-move-obj-dir': {
+            'iwant-water-ice': {
               '1': [
-                { icon: '🛋️', text: '베개' }, { icon: '🛌', text: '제 몸' },
-                { icon: '🧠', text: '제 머리' }, { icon: '🦵', text: '제 다리' },
-                { icon: '💪', text: '제 팔' }, { icon: '🛏️', text: '침대' }
-              ],
-              '2': [
-                { icon: '⬆️', text: '위로' }, { icon: '⬇️', text: '아래로' },
-                { icon: '⬅️', text: '왼쪽으로' }, { icon: '➡️', text: '오른쪽으로' },
-                { icon: '⏫', text: '앞으로' }, { icon: '⏬', text: '뒤로' }
+                { icon: '💧', text: '물' },
+                { icon: '🧊', text: '얼음' }
               ]
             },
-            'm-turn-dir': {
+            'iwant-position': {
               '1': [
-                { icon: '⬆️', text: '위로' }, { icon: '⬇️', text: '아래로' },
-                { icon: '⬅️', text: '왼쪽으로' }, { icon: '➡️', text: '오른쪽으로' },
-                { icon: '⏫', text: '앞으로' }, { icon: '⏬', text: '뒤로' }
+                { icon: '🪑', text: '일어나 앉고 싶어요' }, { icon: '🛌', text: '눕고 싶어요' },
+                { icon: '⬅️', text: '왼쪽으로 돌고 싶어요' }, { icon: '➡️', text: '오른쪽으로 돌고 싶어요' },
+                { icon: '🚶', text: '침대에서 나오고 싶어요' }
+              ]
+            },
+            'iwant-bed-head': {
+              '1': [
+                { icon: '⬆️', text: '높여' }, { icon: '⬇️', text: '낮춰' }
+              ]
+            },
+            'iwant-lights': {
+              '1': [
+                { icon: '💡', text: '켜' }, { icon: '🌙', text: '꺼' }
               ]
             }
           }
         }
       };
 
-      // Built-in expression definitions (6 parameterized + 6 direct-speak)
+      // Built-in expression definitions (ICU Standard: I AM, I WANT, I WANT TO SEE, I NEED, Quick Controls & Social)
       const DEFAULT_PHRASE_DEFS = [
-        { id: 'p-pain-part', icon: '😣', category: 'pain', isDefault: true },
-        { id: 'p-breathe', icon: '😮‍💨', category: 'pain', isDefault: true },
-        { id: 'p-dizzy', icon: '🤢', category: 'pain', isDefault: true },
-        { id: 'n-need-item', icon: '🤲', category: 'needs', isDefault: true },
-        { id: 'n-room-state', icon: '🌡️', category: 'needs', isDefault: true },
-        { id: 'n-room-action', icon: '⚙️', category: 'needs', isDefault: true },
-        { id: 'm-move-obj-dir', icon: '↕️', category: 'movement', isDefault: true },
-        { id: 'm-turn-dir', icon: '🔄', category: 'movement', isDefault: true },
-        { id: 'r-yes', icon: '✅', category: 'responses', isDefault: true },
-        { id: 'r-no', icon: '❌', category: 'responses', isDefault: true },
-        { id: 'r-thanks', icon: '🙏', category: 'responses', isDefault: true },
-        { id: 'r-wait', icon: '✋', category: 'responses', isDefault: true }
+        // I AM... (Medical / Urgent, Basic Comfort, Emotional)
+        { id: 'iam-sob', icon: '😮‍💨', category: 'iam', isDefault: true },
+        { id: 'iam-pain', icon: '⚡', category: 'iam', isDefault: true },
+        { id: 'iam-choking', icon: '😫', category: 'iam', isDefault: true },
+        { id: 'iam-nauseous', icon: '🤢', category: 'iam', isDefault: true },
+        { id: 'iam-dizzy', icon: '😵', category: 'iam', isDefault: true },
+        { id: 'iam-cant-move', icon: '🛑', category: 'iam', isDefault: true },
+        { id: 'iam-hungry-thirsty', icon: '🍽️', category: 'iam', isDefault: true },
+        { id: 'iam-hot-cold', icon: '🌡️', category: 'iam', isDefault: true },
+        { id: 'iam-tired', icon: '😴', category: 'iam', isDefault: true },
+        { id: 'iam-emotion', icon: '😟', category: 'iam', isDefault: true },
+        // I WANT... (Clinical Care, Positioning, Environment, Comfort & Rest)
+        { id: 'iwant-suction', icon: '🗣️', category: 'iwant', isDefault: true },
+        { id: 'iwant-lip', icon: '👄', category: 'iwant', isDefault: true },
+        { id: 'iwant-water-ice', icon: '💧', category: 'iwant', isDefault: true },
+        { id: 'iwant-position', icon: '🔄', category: 'iwant', isDefault: true },
+        { id: 'iwant-bed-head', icon: '🛏️', category: 'iwant', isDefault: true },
+        { id: 'iwant-lights', icon: '💡', category: 'iwant', isDefault: true },
+        { id: 'iwant-quiet', icon: '🤫', category: 'iwant', isDefault: true },
+        { id: 'iwant-tv', icon: '📺', category: 'iwant', isDefault: true },
+        { id: 'iwant-call-light', icon: '🔔', category: 'iwant', isDefault: true },
+        { id: 'iwant-sleep', icon: '🛌', category: 'iwant', isDefault: true },
+        { id: 'iwant-comfort', icon: '🤗', category: 'iwant', isDefault: true },
+        { id: 'iwant-home', icon: '🏠', category: 'iwant', isDefault: true },
+        { id: 'iwant-pray', icon: '🙏', category: 'iwant', isDefault: true },
+        // I WANT TO SEE... (People)
+        { id: 'isee-doctor', icon: '👨‍⚕️', category: 'isee', isDefault: true },
+        { id: 'isee-nurse', icon: '👩‍⚕️', category: 'isee', isDefault: true },
+        { id: 'isee-family', icon: '👨‍👩‍👧', category: 'isee', isDefault: true },
+        { id: 'isee-chaplain', icon: '🕊️', category: 'isee', isDefault: true },
+        // I NEED... (Medical & Hygiene, Sensory & Personal, Bedding & Clothing)
+        { id: 'ineed-suction', icon: '🗣️', category: 'ineed', isDefault: true },
+        { id: 'ineed-pain-med', icon: '💊', category: 'ineed', isDefault: true },
+        { id: 'ineed-wash-face', icon: '🧻', category: 'ineed', isDefault: true },
+        { id: 'ineed-cool-cloth', icon: '🧊', category: 'ineed', isDefault: true },
+        { id: 'ineed-blow-nose', icon: '🤧', category: 'ineed', isDefault: true },
+        { id: 'ineed-glasses', icon: '👓', category: 'ineed', isDefault: true },
+        { id: 'ineed-hearing-aid', icon: '👂', category: 'ineed', isDefault: true },
+        { id: 'ineed-dentures', icon: '🦷', category: 'ineed', isDefault: true },
+        { id: 'ineed-pen-paper', icon: '📝', category: 'ineed', isDefault: true },
+        { id: 'ineed-phone', icon: '📱', category: 'ineed', isDefault: true },
+        { id: 'ineed-blanket', icon: '🛌', category: 'ineed', isDefault: true },
+        { id: 'ineed-pillow', icon: '🛋️', category: 'ineed', isDefault: true },
+        { id: 'ineed-socks', icon: '🧦', category: 'ineed', isDefault: true },
+        // Quick Controls & Social
+        { id: 'q-yes', icon: '✅', category: 'quick', isDefault: true },
+        { id: 'q-no', icon: '❌', category: 'quick', isDefault: true },
+        { id: 'q-stop', icon: '🛑', category: 'quick', isDefault: true },
+        { id: 'q-wait', icon: '✋', category: 'quick', isDefault: true },
+        { id: 'q-misunderstood', icon: '❓', category: 'quick', isDefault: true },
+        { id: 'q-dont-understand', icon: '🤔', category: 'quick', isDefault: true },
+        { id: 'q-speak-slowly', icon: '🐢', category: 'quick', isDefault: true },
+        { id: 'q-thanks', icon: '🙏', category: 'quick', isDefault: true },
+        { id: 'q-love', icon: '❤️', category: 'quick', isDefault: true },
+        { id: 'q-hold-hand', icon: '🤝', category: 'quick', isDefault: true },
+        { id: 'q-stay-talk', icon: '💬', category: 'quick', isDefault: true },
+        { id: 'q-come-later', icon: '🕒', category: 'quick', isDefault: true }
       ];
 
       const CURATED_EMOJIS = [
@@ -3142,10 +3470,11 @@
       ];
 
       const CATEGORY_STYLES = {
-        pain: { card: 'cat-pain', dot: '#f59e0b' },
-        needs: { card: 'cat-needs', dot: '#0ea5e9' },
-        movement: { card: 'cat-movement', dot: '#6366f1' },
-        responses: { card: 'cat-responses', dot: '#10b981' },
+        iam: { card: 'cat-iam', dot: '#f59e0b' },
+        iwant: { card: 'cat-iwant', dot: '#0ea5e9' },
+        isee: { card: 'cat-isee', dot: '#ec4899' },
+        ineed: { card: 'cat-ineed', dot: '#6366f1' },
+        quick: { card: 'cat-quick', dot: '#10b981' },
         custom: { card: 'cat-custom', dot: '#8b5cf6' }
       };
 
@@ -3159,11 +3488,11 @@
       };
 
       const STORAGE_KEYS = {
-        PHRASES: 'carespeak_phrases_v3',
+        PHRASES: 'carespeak_phrases_v4',
+        PHRASES_LEGACY_V3: 'carespeak_phrases_v3',
         SETTINGS: 'carespeak_settings_v3',
         CATEGORIES: 'carespeak_categories_v3',
-        USAGE: 'carespeak_usage_v1',
-        MIGRATED_MOVEMENT: 'carespeak_migrated_movement_v1'
+        USAGE: 'carespeak_usage_v1'
       };
 
       const PAGE_ZOOM_STEPS = [0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0];
@@ -3753,19 +4082,6 @@
             const parsedPhrases = JSON.parse(savedPhrases);
             if (Array.isArray(parsedPhrases) && parsedPhrases.length > 0) {
               phrases = parsedPhrases;
-              // One-time migration: add new default Movement phrases for existing users without overwriting customizations
-              if (!localStorage.getItem(STORAGE_KEYS.MIGRATED_MOVEMENT)) {
-                const movementDefaults = buildDefaultPhrases().filter((p) => p.category === 'movement');
-                let added = false;
-                movementDefaults.forEach((defPhrase) => {
-                  if (!phrases.some((existing) => existing.id === defPhrase.id)) {
-                    phrases.push(defPhrase);
-                    added = true;
-                  }
-                });
-                if (added) savePhrases();
-                localStorage.setItem(STORAGE_KEYS.MIGRATED_MOVEMENT, '1');
-              }
               return;
             }
           }
@@ -3773,11 +4089,35 @@
           console.error('Failed to load phrases:', err);
         }
 
+        // First load on v4: start with the redefined ICU default board and preserve any user-created custom buttons from v3
         phrases = buildDefaultPhrases();
         try {
-          localStorage.setItem(STORAGE_KEYS.MIGRATED_MOVEMENT, '1');
+          const legacyRaw = localStorage.getItem(STORAGE_KEYS.PHRASES_LEGACY_V3);
+          if (legacyRaw) {
+            const legacyParsed = JSON.parse(legacyRaw);
+            if (Array.isArray(legacyParsed)) {
+              const legacyCatMap = {
+                pain: 'iam',
+                needs: 'ineed',
+                care: 'ineed',
+                movement: 'iwant',
+                family: 'isee',
+                responses: 'quick'
+              };
+              const userCustomButtons = legacyParsed
+                .filter((p) => p && !p.isDefault)
+                .map((p) => ({
+                  ...p,
+                  category: legacyCatMap[p.category] || p.category || 'custom'
+                }));
+              if (userCustomButtons.length > 0) {
+                phrases = phrases.concat(userCustomButtons);
+              }
+            }
+          }
+          savePhrases();
         } catch (err) {
-          // Ignore storage quota errors
+          // Ignore storage errors
         }
       }
 
@@ -4614,10 +4954,11 @@
         const tabItems = [
           { id: 'all', name: cats.all },
           { id: 'frequent', name: cats.frequent },
-          { id: 'pain', name: cats.pain },
-          { id: 'needs', name: cats.needs },
-          { id: 'movement', name: cats.movement },
-          { id: 'responses', name: cats.responses },
+          { id: 'iam', name: cats.iam },
+          { id: 'iwant', name: cats.iwant },
+          { id: 'isee', name: cats.isee },
+          { id: 'ineed', name: cats.ineed },
+          { id: 'quick', name: cats.quick },
           { id: 'custom', name: cats.custom },
           ...customCategories.map((c) => ({ id: c.id, name: c.name }))
         ];
@@ -4820,10 +5161,11 @@
       function renderCategoryPicker() {
         const cats = t().categories;
         const allOptions = [
-          { id: 'pain', name: cats.pain, dot: CATEGORY_STYLES.pain.dot, isCustom: false },
-          { id: 'needs', name: cats.needs, dot: CATEGORY_STYLES.needs.dot, isCustom: false },
-          { id: 'movement', name: cats.movement, dot: CATEGORY_STYLES.movement.dot, isCustom: false },
-          { id: 'responses', name: cats.responses, dot: CATEGORY_STYLES.responses.dot, isCustom: false },
+          { id: 'iam', name: cats.iam, dot: CATEGORY_STYLES.iam.dot, isCustom: false },
+          { id: 'iwant', name: cats.iwant, dot: CATEGORY_STYLES.iwant.dot, isCustom: false },
+          { id: 'isee', name: cats.isee, dot: CATEGORY_STYLES.isee.dot, isCustom: false },
+          { id: 'ineed', name: cats.ineed, dot: CATEGORY_STYLES.ineed.dot, isCustom: false },
+          { id: 'quick', name: cats.quick, dot: CATEGORY_STYLES.quick.dot, isCustom: false },
           { id: 'custom', name: cats.custom, dot: CATEGORY_STYLES.custom.dot, isCustom: false },
           ...customCategories.map((c) => ({
             id: c.id,
