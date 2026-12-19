@@ -499,6 +499,21 @@
     /* Category Tabs */
     .tabs-nav { padding-top: 1rem; padding-bottom: 0.5rem; }
     .tabs-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .category-select-wrap {
+      display: none;
+      width: 100%;
+    }
+    .category-select-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      padding-left: 0.125rem;
+    }
+    .category-select {
+      background-color: var(--bg-surface);
+      border-color: var(--border-strong);
+      font-weight: 700;
+    }
     .tab-btn {
       flex: 1 1 auto;
       text-align: center;
@@ -1061,16 +1076,16 @@
         gap: 1.25rem;
       }
     }
-
-    @media (min-width: 1024px) {
-      .container-main {
-        max-width: 1180px;
-        padding-left: max(2rem, env(safe-area-inset-left));
-        padding-right: max(2rem, env(safe-area-inset-right));
+    /* Zoom >= 125% on Phone Screens: Switch Category Tabs to Dropdown & Hide Original Buttons */
+    @media (max-width: 767px) {
+      html.zoom-gte-125 .tabs-list {
+        display: none;
       }
-      .call-nurse-btn { min-height: 94px; }
-      .phrase-card,
-      .add-card-btn { min-height: 170px; }
+      html.zoom-gte-125 .category-select-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+      }
     }
 
     /* High Zoom (>= 150%) on Phone Screens: 1 Button Per Row for All */
@@ -1095,14 +1110,6 @@
         width: 100%;
         flex: none;
         justify-content: center;
-      }
-      html.zoom-high .tabs-list {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-      }
-      html.zoom-high .tab-btn {
-        width: 100%;
-        text-align: center;
       }
       html.zoom-high .phrase-card,
       html.zoom-high .add-card-btn {
@@ -1142,12 +1149,12 @@
         flex: none;
       }
       .tabs-list {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
+        display: none;
       }
-      .tab-btn {
-        width: 100%;
-        text-align: center;
+      .category-select-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
       }
       .modal-footer,
       .modal-actions-row {
@@ -1299,6 +1306,10 @@
   <!-- ===================================================================== -->
   <nav aria-label="Phrase Categories" class="container-main tabs-nav">
     <div id="categoryTabs" class="tabs-list"></div>
+    <div id="categorySelectWrap" class="category-select-wrap">
+      <label id="categorySelectLabel" for="categorySelect" class="category-select-label">Category</label>
+      <select id="categorySelect" class="select-field category-select"></select>
+    </div>
   </nav>
 
   <!-- ===================================================================== -->
@@ -1705,6 +1716,7 @@
           optionsBadge: '▸ Options',
           frequentEmpty: 'Tap any button to speak — your top 10 most used phrases (with selected options) will appear here automatically.',
           frequentRemove: 'Remove from Frequent',
+          categoryLabel: 'Category',
           categories: { all: 'All', frequent: '★ Frequent', iam: 'I AM...', iwant: 'I WANT...', isee: 'I WANT TO SEE...', ineed: 'I NEED...', quick: 'Quick Controls & Social', custom: 'Custom' },
           subLevel: {
             chooseTitle: 'Choose Option',
@@ -1953,6 +1965,7 @@
           optionsBadge: '▸ 選項',
           frequentEmpty: '點按任何按鈕發聲後，你最常用嘅前 10 個語句（連同所選項目）會自動顯示喺度。',
           frequentRemove: '從常用移除',
+          categoryLabel: '分類',
           categories: { all: '全部', frequent: '★ 常用', iam: '我感到...', iwant: '我想...', isee: '我想見...', ineed: '我需要...', quick: '快速控制與交流', custom: '自訂' },
           subLevel: {
             chooseTitle: '選擇項目',
@@ -2201,6 +2214,7 @@
           optionsBadge: '▸ 选项',
           frequentEmpty: '点击任意按钮播报后，您最常用的前 10 个短语（含所选选项）会自动显示在这里。',
           frequentRemove: '从常用移除',
+          categoryLabel: '分类',
           categories: { all: '全部', frequent: '★ 常用', iam: '我感到...', iwant: '我想...', isee: '我想见...', ineed: '我需要...', quick: '快速控制与交流', custom: '自定义' },
           subLevel: {
             chooseTitle: '选择项目',
@@ -2449,6 +2463,7 @@
           optionsBadge: '▸ Opciones',
           frequentEmpty: 'Toca cualquier botón para hablar: tus 10 frases más usadas (con la opción elegida) aparecerán aquí automáticamente.',
           frequentRemove: 'Quitar de Frecuentes',
+          categoryLabel: 'Categoría',
           categories: { all: 'Todos', frequent: '★ Frecuentes', iam: 'ESTOY / SIENTO...', iwant: 'QUIERO...', isee: 'QUIERO VER A...', ineed: 'NECESITO...', quick: 'Controles y Social', custom: 'Personalizado' },
           subLevel: {
             chooseTitle: 'Elegir Opción',
@@ -2692,6 +2707,7 @@
           optionsBadge: '▸ Options',
           frequentEmpty: 'Touchez un bouton pour parler : vos 10 phrases les plus utilisées (avec option choisie) apparaîtront ici automatiquement.',
           frequentRemove: 'Retirer des Fréquents',
+          categoryLabel: 'Catégorie',
           categories: { all: 'Tout', frequent: '★ Fréquents', iam: 'JE SUIS...', iwant: 'JE VEUX...', isee: 'JE VEUX VOIR...', ineed: "J'AI BESOIN...", quick: 'Contrôles et Social', custom: 'Personnalisé' },
           subLevel: {
             chooseTitle: 'Choisir une Option',
@@ -2935,6 +2951,7 @@
           optionsBadge: '▸ 選択',
           frequentEmpty: 'ボタンを押して読み上げると、よく使う上位10件（選択した項目を含む）がここに自動で表示されます。',
           frequentRemove: 'よく使うから削除',
+          categoryLabel: 'カテゴリー',
           categories: { all: 'すべて', frequent: '★ よく使う', iam: '今の状態...', iwant: 'したいこと...', isee: '会いたい人...', ineed: '必要なもの...', quick: '基本操作・会話', custom: 'カスタム' },
           subLevel: {
             chooseTitle: '項目を選択',
@@ -3178,6 +3195,7 @@
           optionsBadge: '▸ 선택',
           frequentEmpty: '버튼을 눌러 말하면 자주 사용하는 상위 10개 문구(선택한 옵션 포함)가 여기에 자동으로 표시됩니다.',
           frequentRemove: '자주 사용에서 제거',
+          categoryLabel: '카테고리',
           categories: { all: '전체', frequent: '★ 자주 사용', iam: '지금 상태...', iwant: '원해요...', isee: '보고 싶어요...', ineed: '필요해요...', quick: '빠른 응답 & 대화', custom: '사용자 지정' },
           subLevel: {
             chooseTitle: '항목 선택',
@@ -3586,6 +3604,8 @@
 
         // Navigation & Main Grid
         categoryTabs: $('categoryTabs'),
+        categorySelectLabel: $('categorySelectLabel'),
+        categorySelect: $('categorySelect'),
         phraseGrid: $('phraseGrid'),
 
         // Sub-Level Option Picker Modal
@@ -4733,6 +4753,7 @@
         const rawZoom = Number(settings.pageZoom) || 1.0;
         const zoom = Math.min(maxZoom, Math.max(minZoom, rawZoom));
         settings.pageZoom = zoom;
+        document.documentElement.classList.toggle('zoom-gte-125', zoom >= 1.25 - 0.001);
         document.documentElement.classList.toggle('zoom-high', zoom >= 1.5 - 0.001);
 
         // Use native CSS zoom (same reflowing behavior as Chrome zoom) with rem-root fallback
@@ -4792,7 +4813,7 @@
 
         // Sticky Call Nurse Button
         el.callNurseText.textContent = tr.callNurse;
-
+        if (el.categorySelectLabel) el.categorySelectLabel.textContent = tr.categoryLabel;
         // Banners
         el.nurseAlertTitle.textContent = tr.nurseAlertTitle;
         el.nurseAlertDesc.textContent = tr.nurseAlertDesc;
@@ -4964,6 +4985,8 @@
         ];
 
         el.categoryTabs.innerHTML = '';
+        if (el.categorySelect) el.categorySelect.innerHTML = '';
+
         tabItems.forEach((item) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -4979,84 +5002,190 @@
           });
 
           el.categoryTabs.appendChild(btn);
+
+          if (el.categorySelect) {
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            opt.textContent = item.name;
+            el.categorySelect.appendChild(opt);
+          }
+        });
+
+        if (el.categorySelect) {
+          el.categorySelect.value = activeCategory;
+        }
+      }
+
+      function renderPhraseImagePreview() {
+        const tr = t().phraseModal;
+        if (isSafeImageDataUrl(selectedImageIcon)) {
+          el.phraseImagePreview.src = selectedImageIcon;
+          el.phraseImagePreviewWrap.classList.remove('hidden');
+          el.uploadIconLabel.textContent = tr.changeImage;
+        } else {
+          el.phraseImagePreview.src = '';
+          el.phraseImagePreviewWrap.classList.add('hidden');
+          el.uploadIconLabel.textContent = tr.uploadImage;
+        }
+      }
+
+      function renderNewCategoryColors() {
+        if (!el.newCategoryColorGrid) return;
+        el.newCategoryColorGrid.innerHTML = '';
+        Object.entries(CUSTOM_COLOR_PALETTE).forEach(([colorKey, styleObj]) => {
+          const isSelected = selectedNewCatColor === colorKey;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSelected ? 'color-swatch-btn selected' : 'color-swatch-btn';
+          btn.style.backgroundColor = styleObj.dot;
+          btn.setAttribute('aria-label', colorKey);
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.addEventListener('click', () => {
+            selectedNewCatColor = colorKey;
+            renderNewCategoryColors();
+          });
+          el.newCategoryColorGrid.appendChild(btn);
+        });
+      }
+
+      function renderCategoryPicker() {
+        if (!el.categoryPicker) return;
+        const cats = t().categories;
+        const builtIn = [
+          { id: 'iam', name: cats.iam, dot: CATEGORY_STYLES.iam.dot, isCustom: false },
+          { id: 'iwant', name: cats.iwant, dot: CATEGORY_STYLES.iwant.dot, isCustom: false },
+          { id: 'isee', name: cats.isee, dot: CATEGORY_STYLES.isee.dot, isCustom: false },
+          { id: 'ineed', name: cats.ineed, dot: CATEGORY_STYLES.ineed.dot, isCustom: false },
+          { id: 'quick', name: cats.quick, dot: CATEGORY_STYLES.quick.dot, isCustom: false },
+          { id: 'custom', name: cats.custom, dot: CATEGORY_STYLES.custom.dot, isCustom: false }
+        ];
+        const userCats = customCategories.map((c) => ({
+          id: c.id,
+          name: c.name,
+          dot: (CUSTOM_COLOR_PALETTE[c.color] || CUSTOM_COLOR_PALETTE.teal).dot,
+          isCustom: true
+        }));
+
+        const allCats = [...builtIn, ...userCats];
+        el.categoryPicker.innerHTML = '';
+
+        allCats.forEach((cat) => {
+          const isSelected = selectedModalCategory === cat.id;
+          const wrap = document.createElement('div');
+          wrap.className = 'cat-item-wrap';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSelected ? 'cat-radio-box selected' : 'cat-radio-box';
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.innerHTML = `
+            <span style="display:flex;align-items:center;gap:0.5rem;min-width:0;">
+              <span style="width:12px;height:12px;border-radius:9999px;background:${cat.dot};flex-shrink:0;" aria-hidden="true"></span>
+              <span class="truncate">${escapeHTML(cat.name)}</span>
+            </span>
+            ${isSelected ? '<span class="cat-check-badge" aria-hidden="true">✓</span>' : ''}
+          `;
+          btn.addEventListener('click', () => {
+            selectedModalCategory = cat.id;
+            renderCategoryPicker();
+          });
+          wrap.appendChild(btn);
+
+          if (cat.isCustom) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'cat-delete-btn';
+            delBtn.setAttribute('aria-label', `Delete category ${cat.name}`);
+            delBtn.textContent = '✕';
+            delBtn.addEventListener('click', () => {
+              customCategories = customCategories.filter((c) => c.id !== cat.id);
+              phrases = phrases.map((p) => (p.category === cat.id ? { ...p, category: 'custom' } : p));
+              if (activeCategory === cat.id) activeCategory = 'all';
+              if (selectedModalCategory === cat.id) selectedModalCategory = 'custom';
+              saveCategories();
+              savePhrases();
+              renderCategoryTabs();
+              renderCategoryPicker();
+              renderGrid();
+            });
+            wrap.appendChild(delBtn);
+          }
+
+          el.categoryPicker.appendChild(wrap);
         });
       }
 
       function renderGrid() {
+        if (!el.phraseGrid) return;
         const tr = t();
         el.phraseGrid.innerHTML = '';
 
-        // Dedicated Top 10 Frequently Used view (one-tap speak with pre-selected options)
+        // Top 10 Frequently Used view (including pre-selected options)
         if (activeCategory === 'frequent') {
-          const topItems = getTopFrequentEntries(10);
-
-          if (!topItems.length) {
+          const topEntries = getTopFrequentEntries(10);
+          if (!topEntries.length) {
             const emptyBox = document.createElement('div');
             emptyBox.className = 'frequent-empty-box col-span-full';
             emptyBox.innerHTML = `
-              <span style="font-size:2rem;line-height:1;" aria-hidden="true">⭐</span>
-              <p class="wrap-anywhere" style="font-size:0.95rem;font-weight:700;max-width:440px;">${escapeHTML(tr.frequentEmpty)}</p>
+              <span style="font-size:2rem;" aria-hidden="true">★</span>
+              <p class="wrap-anywhere" style="font-size:0.95rem;font-weight:700;max-width:460px;">${escapeHTML(tr.frequentEmpty)}</p>
             `;
             el.phraseGrid.appendChild(emptyBox);
+            updateSpeakingHighlight();
             return;
           }
 
-          topItems.forEach(({ entry, phrase, displayText, spokenText }) => {
-            const cardId = `freq:${entry.key}`;
+          topEntries.forEach(({ entry, phrase, displayText, spokenText }) => {
             const card = document.createElement('div');
             card.className = `phrase-card ${getCategoryCardClass(phrase.category)}`;
-            card.setAttribute('data-card-id', cardId);
-            if (cardId === activeSpeakingId) {
-              card.classList.add('speaking-active');
-            }
+            card.setAttribute('data-card-id', entry.key);
 
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'phrase-card-btn';
-            const iconHTML = isSafeImageDataUrl(phrase.imageIcon)
+            const hasImg = isSafeImageDataUrl(phrase.imageIcon);
+            const iconMarkup = hasImg
               ? `<img src="${phrase.imageIcon}" alt="" class="phrase-card-img" aria-hidden="true" />`
               : `<span class="scaled-card-icon" aria-hidden="true">${escapeHTML(phrase.icon || '💬')}</span>`;
 
-            btn.innerHTML = `
+            const mainBtn = document.createElement('button');
+            mainBtn.type = 'button';
+            mainBtn.className = 'phrase-card-btn';
+            mainBtn.innerHTML = `
               ${!isEditMode ? `<span class="freq-count-badge" aria-hidden="true">×${entry.count}</span>` : ''}
-              ${iconHTML}
+              ${iconMarkup}
               <span class="scaled-card-label wrap-anywhere">${escapeHTML(displayText)}</span>
             `;
 
-            btn.addEventListener('click', () => {
-              if (isEditMode) {
-                openPhraseModal(phrase);
-                return;
-              }
+            mainBtn.addEventListener('click', () => {
+              if (isEditMode) return;
               recordPhraseUsage(phrase, entry.selections, displayText, spokenText);
-              speakPhrase(spokenText, displayText, phrase.icon, cardId, phrase.imageIcon || '');
+              speakPhrase(spokenText, displayText, phrase.icon, entry.key, phrase.imageIcon || '');
             });
 
-            card.appendChild(btn);
+            card.appendChild(mainBtn);
 
             if (isEditMode) {
-              const controls = document.createElement('div');
-              controls.className = 'card-edit-controls';
+              const ctrls = document.createElement('div');
+              ctrls.className = 'card-edit-controls';
 
-              const removeFreqBtn = document.createElement('button');
-              removeFreqBtn.type = 'button';
-              removeFreqBtn.className = 'card-ctrl-btn';
-              removeFreqBtn.setAttribute('aria-label', `${tr.frequentRemove}: ${displayText}`);
-              removeFreqBtn.style.color = 'var(--rose-700)';
-              removeFreqBtn.textContent = '✕';
-              removeFreqBtn.addEventListener('click', (e) => {
+              const remBtn = document.createElement('button');
+              remBtn.type = 'button';
+              remBtn.className = 'card-ctrl-btn';
+              remBtn.setAttribute('aria-label', `${tr.frequentRemove}: ${displayText}`);
+              remBtn.textContent = '🗑️';
+              remBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 delete frequentUsage[entry.key];
                 saveUsage();
                 renderGrid();
               });
 
-              controls.appendChild(removeFreqBtn);
-              card.appendChild(controls);
+              ctrls.appendChild(remBtn);
+              card.appendChild(ctrls);
             }
 
             el.phraseGrid.appendChild(card);
           });
+
+          updateSpeakingHighlight();
           return;
         }
 
@@ -5073,24 +5202,22 @@
           const card = document.createElement('div');
           card.className = `phrase-card ${getCategoryCardClass(phrase.category)}`;
           card.setAttribute('data-card-id', phrase.id);
-          if (phrase.id === activeSpeakingId) {
-            card.classList.add('speaking-active');
-          }
 
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'phrase-card-btn';
-          const iconHTML = isSafeImageDataUrl(phrase.imageIcon)
+          const hasImg = isSafeImageDataUrl(phrase.imageIcon);
+          const iconMarkup = hasImg
             ? `<img src="${phrase.imageIcon}" alt="" class="phrase-card-img" aria-hidden="true" />`
             : `<span class="scaled-card-icon" aria-hidden="true">${escapeHTML(phrase.icon || '💬')}</span>`;
 
-          btn.innerHTML = `
-            ${hasParams && !isEditMode ? `<span class="options-badge">${escapeHTML(tr.optionsBadge)}</span>` : ''}
-            ${iconHTML}
+          const mainBtn = document.createElement('button');
+          mainBtn.type = 'button';
+          mainBtn.className = 'phrase-card-btn';
+          mainBtn.innerHTML = `
+            ${hasParams && !isEditMode ? `<span class="options-badge" aria-hidden="true">${escapeHTML(tr.optionsBadge)}</span>` : ''}
+            ${iconMarkup}
             <span class="scaled-card-label wrap-anywhere">${hasParams ? formatLabelWithPlaceholdersHTML(label) : escapeHTML(label)}</span>
           `;
 
-          btn.addEventListener('click', () => {
+          mainBtn.addEventListener('click', () => {
             if (isEditMode) {
               openPhraseModal(phrase);
               return;
@@ -5103,16 +5230,16 @@
             }
           });
 
-          card.appendChild(btn);
+          card.appendChild(mainBtn);
 
           if (isEditMode) {
-            const controls = document.createElement('div');
-            controls.className = 'card-edit-controls';
+            const ctrls = document.createElement('div');
+            ctrls.className = 'card-edit-controls';
 
             const editBtn = document.createElement('button');
             editBtn.type = 'button';
             editBtn.className = 'card-ctrl-btn';
-            editBtn.setAttribute('aria-label', `${tr.edit} ${label}`);
+            editBtn.setAttribute('aria-label', `${tr.edit}: ${label}`);
             editBtn.textContent = '✏️';
             editBtn.addEventListener('click', (e) => {
               e.stopPropagation();
@@ -5122,25 +5249,21 @@
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
             delBtn.className = 'card-ctrl-btn';
-            delBtn.setAttribute('aria-label', `${tr.confirm.deleteTitle} ${label}`);
-            delBtn.style.color = 'var(--rose-700)';
+            delBtn.setAttribute('aria-label', `${tr.confirm.deleteTitle}: ${label}`);
             delBtn.textContent = '🗑️';
             delBtn.addEventListener('click', (e) => {
               e.stopPropagation();
-              openConfirmModal(
-                tr.confirm.deleteTitle,
-                tr.confirm.deleteMsg.replace('{text}', label),
-                () => {
-                  phrases = phrases.filter((p) => p.id !== phrase.id);
-                  savePhrases();
-                  renderGrid();
-                }
-              );
+              const msg = tr.confirm.deleteMsg.replace('{text}', label);
+              openConfirmModal(tr.confirm.deleteTitle, msg, () => {
+                phrases = phrases.filter((p) => p.id !== phrase.id);
+                savePhrases();
+                renderGrid();
+              });
             });
 
-            controls.appendChild(editBtn);
-            controls.appendChild(delBtn);
-            card.appendChild(controls);
+            ctrls.appendChild(editBtn);
+            ctrls.appendChild(delBtn);
+            card.appendChild(ctrls);
           }
 
           el.phraseGrid.appendChild(card);
@@ -5156,113 +5279,8 @@
         `;
         addCard.addEventListener('click', () => openPhraseModal(null));
         el.phraseGrid.appendChild(addCard);
-      }
 
-      function renderCategoryPicker() {
-        const cats = t().categories;
-        const allOptions = [
-          { id: 'iam', name: cats.iam, dot: CATEGORY_STYLES.iam.dot, isCustom: false },
-          { id: 'iwant', name: cats.iwant, dot: CATEGORY_STYLES.iwant.dot, isCustom: false },
-          { id: 'isee', name: cats.isee, dot: CATEGORY_STYLES.isee.dot, isCustom: false },
-          { id: 'ineed', name: cats.ineed, dot: CATEGORY_STYLES.ineed.dot, isCustom: false },
-          { id: 'quick', name: cats.quick, dot: CATEGORY_STYLES.quick.dot, isCustom: false },
-          { id: 'custom', name: cats.custom, dot: CATEGORY_STYLES.custom.dot, isCustom: false },
-          ...customCategories.map((c) => ({
-            id: c.id,
-            name: c.name,
-            dot: (CUSTOM_COLOR_PALETTE[c.color] || CUSTOM_COLOR_PALETTE.teal).dot,
-            isCustom: true
-          }))
-        ];
-
-        el.categoryPicker.innerHTML = '';
-        allOptions.forEach((opt) => {
-          const isSelected = selectedModalCategory === opt.id;
-          const itemWrap = document.createElement('div');
-          itemWrap.className = 'cat-item-wrap';
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = isSelected ? 'cat-radio-box selected' : 'cat-radio-box';
-          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-
-          const leftWrap = document.createElement('div');
-          leftWrap.style.cssText = 'display:flex;align-items:center;gap:0.5rem;min-width:0;flex:1;';
-          leftWrap.innerHTML = `
-            <span style="width:14px;height:14px;border-radius:9999px;background:${opt.dot};flex-shrink:0;" aria-hidden="true"></span>
-            <span class="truncate">${escapeHTML(opt.name)}</span>
-          `;
-          btn.appendChild(leftWrap);
-
-          if (isSelected) {
-            const check = document.createElement('span');
-            check.className = 'cat-check-badge';
-            check.setAttribute('aria-hidden', 'true');
-            check.textContent = '✓';
-            btn.appendChild(check);
-          }
-
-          btn.addEventListener('click', () => {
-            selectedModalCategory = opt.id;
-            renderCategoryPicker();
-          });
-
-          itemWrap.appendChild(btn);
-
-          // Sibling delete button (avoids nesting interactive controls inside <button>)
-          if (opt.isCustom) {
-            const delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'cat-delete-btn';
-            delBtn.setAttribute('aria-label', `Remove ${opt.name}`);
-            delBtn.textContent = '✕';
-            delBtn.addEventListener('click', () => {
-              customCategories = customCategories.filter((c) => c.id !== opt.id);
-              phrases = phrases.map((p) => (p.category === opt.id ? { ...p, category: 'custom' } : p));
-              if (activeCategory === opt.id) activeCategory = 'all';
-              if (selectedModalCategory === opt.id) selectedModalCategory = 'custom';
-              saveCategories();
-              savePhrases();
-              renderCategoryTabs();
-              renderCategoryPicker();
-              renderGrid();
-            });
-            itemWrap.appendChild(delBtn);
-          }
-
-          el.categoryPicker.appendChild(itemWrap);
-        });
-      }
-
-      function renderNewCategoryColors() {
-        el.newCategoryColorGrid.innerHTML = '';
-        Object.entries(CUSTOM_COLOR_PALETTE).forEach(([colorKey, palette]) => {
-          const isSelected = selectedNewCatColor === colorKey;
-          const swatch = document.createElement('button');
-          swatch.type = 'button';
-          swatch.className = isSelected ? 'color-swatch-btn selected' : 'color-swatch-btn';
-          swatch.style.background = palette.dot;
-          swatch.setAttribute('aria-label', `Color ${colorKey}`);
-          swatch.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-          swatch.addEventListener('click', () => {
-            selectedNewCatColor = colorKey;
-            renderNewCategoryColors();
-          });
-          el.newCategoryColorGrid.appendChild(swatch);
-        });
-      }
-
-      function renderPhraseImagePreview() {
-        const tr = t().phraseModal;
-        if (isSafeImageDataUrl(selectedImageIcon)) {
-          el.phraseImagePreview.src = selectedImageIcon;
-          el.phraseImagePreviewWrap.classList.remove('hidden');
-          el.uploadIconLabel.textContent = tr.changeImage;
-        } else {
-          el.phraseImagePreview.removeAttribute('src');
-          el.phraseImagePreviewWrap.classList.add('hidden');
-          el.uploadIconLabel.textContent = tr.uploadImage;
-        }
+        updateSpeakingHighlight();
       }
 
       function renderEmojiPicker() {
@@ -5518,7 +5536,7 @@
           el.phraseSpokenInput.value = '';
           selectedEmoji = '💬';
           selectedImageIcon = '';
-          selectedModalCategory = activeCategory !== 'all' ? activeCategory : 'custom';
+          selectedModalCategory = (activeCategory !== 'all' && activeCategory !== 'frequent') ? activeCategory : 'custom';
         }
 
         renderCategoryPicker();
@@ -5748,6 +5766,13 @@
       });
 
       el.callNurseBtn.addEventListener('click', triggerCallNurse);
+      if (el.categorySelect) {
+        el.categorySelect.addEventListener('change', (e) => {
+          activeCategory = e.target.value || 'all';
+          renderCategoryTabs();
+          renderGrid();
+        });
+      }
       el.dismissNurseBannerBtn.addEventListener('click', () => {
         el.nurseAlertBanner.classList.add('hidden');
       });
